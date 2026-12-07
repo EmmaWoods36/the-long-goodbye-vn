@@ -438,6 +438,9 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
 
 
 #menuWrap .hotspot{margin:0!important;padding:0!important}
+.menu-toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:200;max-width:min(420px,86vw);padding:16px 22px;border-radius:18px;background:rgba(20,9,28,.94);border:1px solid rgba(255,155,205,.55);box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 24px rgba(255,155,205,.25);color:#ffd7ec;font-family:Arial,sans-serif;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.menu-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,sans-serif}
 /* V5.7.42 menu keeps the art's 16:9 shape (letterboxed) so it never stretches; hotspots stay aligned */
 #menu.screen.active{display:flex!important;align-items:center!important;justify-content:center!important;background:#0d0712!important}
 #menuWrap.menu-wrap{
@@ -472,7 +475,7 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
     <button class='hotspot' title='Hiroshi Route' onclick="startRoute('hiroshi')" style='left:55.7%;top:45.7%;width:13.2%;height:33.5%;'></button>
     <button class='hotspot' title='Tommy Route' onclick="startRoute('tommy')" style='left:69.6%;top:45.7%;width:13.6%;height:33.5%;'></button>
     <button class='hotspot' title='Secret Kenji Route' onclick="kenjiMenuClick()" style='left:83.9%;top:45.7%;width:13.7%;height:33.5%;'></button>
-    <button class='hotspot' title='True Ending' onclick="showEndings()" style='left:54.0%;top:93.0%;width:13.0%;height:6.0%;'></button>
+    <button class='hotspot' title='True Ending' onclick="openTrueEnding()" style='left:54.0%;top:93.0%;width:13.0%;height:6.0%;'></button>
     <button class='hotspot' title='Continue Last Save' onclick="show('saves');renderSaves()" style='left:67.7%;top:93.0%;width:15.3%;height:6.0%;'></button>
     <button class='hotspot' title='Prologue Recap' onclick="show('about')" style='left:83.9%;top:93.0%;width:13.7%;height:6.0%;'></button>
   
@@ -16033,11 +16036,25 @@ function showCheatUnlockPopup(){
     '<button onclick="document.getElementById(\'cheatUnlockPopup\').remove()">'+(ja?'閉じる':'Close')+'</button></div>';
 }
 
-function unlockTrueEnding(){
-  const t=currentLang()==='ja'?'トゥルーエンド：自分を選ぶ':'True Ending: Choose Yourself';
-  const b=currentLang()==='ja'?'アイリは、愛されることを自分の価値の証明にするのをやめる。彼女は平穏を選び、物語を書き、次の時代へ自分自身として歩いていく。':'Airi stops treating love as proof she is worth choosing. She chooses peace, writes the story, and walks into the next era as herself.';
-  unlockEnding(t,b,[],'TRUE_CHOOSE_YOURSELF');
+const TRUE_ENDING_ID='END_TOMMY_TRUE';
+function openTrueEnding(){
+  const ja=currentLang()==='ja';
+  const earned=read('endings',[]).find(e=>e.id===TRUE_ENDING_ID);
+  if(!earned){showMenuToast(ja?'トゥルーエンドはまだ解放されていません。':"You haven't unlocked the True Ending yet.");return;}
+  const src=(ja?(ENDING_COPY_JA[TRUE_ENDING_ID]||ENDING_COPY[TRUE_ENDING_ID]):ENDING_COPY[TRUE_ENDING_ID])||[earned.title,earned.text];
+  const keys=((earned.assets&&earned.assets.length)?earned.assets:endingAssetsFor(ENDING_COPY[TRUE_ENDING_ID][0])).filter(k=>CG_ART[k]);
+  document.getElementById('endingTitle').textContent=displayText(src[0]);
+  renderEndingArt(keys);
+  document.getElementById('endingText').innerHTML=renderEndingCopy(displayText(src[1]));
+  show('ending');
 }
+function showMenuToast(msg){
+  let t=document.getElementById('menuToast');
+  if(!t){t=document.createElement('div');t.id='menuToast';t.className='menu-toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);
+}
+// Clean up the menu-only ending the old True Ending button handed out for free.
+(function(){try{const arr=read('endings',[]);const kept=arr.filter(e=>e.id!=='TRUE_CHOOSE_YOURSELF');if(kept.length!==arr.length)store('endings',kept);}catch(e){}})();
 function routeEnd(code){
   GameAudio.playSFX('ending');
   GameAudio.playBGM('sad',scene);
