@@ -15893,9 +15893,9 @@ function go(next,d,idx){lastChoice={scene,index:(typeof idx==='number'?idx:-1)};
 // === TOMMY GATES (restore-endings) ===
 // Gate 1 = Tommy confesses at the interruption. Gate 2 = Airi picks "Choose Tommy" and the
 // relationship can become a marriage. All four stats must meet the bar. Bars are tuned per route to
-// roughly 70% (confession) and 90% (marriage) of the best balanced run the script allows, so each
+// roughly 70% (confession) and 85% (marriage) of the best balanced run the script allows, so each
 // marriage is reachable only on a near-perfect run. See TLG_GATE_NOTES in the PR.
-const TOMMY_GATES = {"ren": {"confession": {"self": 94, "honesty": 42, "gravity": 68, "tommyRisk": 45}, "marriage": {"self": 118, "honesty": 67, "gravity": 95, "tommyRisk": 67}}, "harrison": {"confession": {"self": 37, "honesty": 16, "gravity": 19, "tommyRisk": 12}, "marriage": {"self": 48, "honesty": 21, "gravity": 25, "tommyRisk": 16}}, "marcus": {"confession": {"self": 62, "honesty": 28, "gravity": 35, "tommyRisk": 32}, "marriage": {"self": 81, "honesty": 36, "gravity": 45, "tommyRisk": 41}}};
+const TOMMY_GATES = {"ren": {"confession": {"self": 94, "honesty": 42, "gravity": 68, "tommyRisk": 45}, "marriage": {"self": 112, "honesty": 63, "gravity": 90, "tommyRisk": 63}}, "harrison": {"confession": {"self": 37, "honesty": 16, "gravity": 19, "tommyRisk": 12}, "marriage": {"self": 45, "honesty": 20, "gravity": 23, "tommyRisk": 15}}, "marcus": {"confession": {"self": 62, "honesty": 28, "gravity": 35, "tommyRisk": 32}, "marriage": {"self": 76, "honesty": 34, "gravity": 42, "tommyRisk": 39}}};
 const TOMMY_MARRIAGE_ENDING = {ren:'END_SECRET_DREAM_WEDDING', harrison:'END_SECRET_HOUSE_IN_HYOGO', marcus:'END_SECRET_OUR_LITTLE_BOY'};
 function meetsBar(bar){return bar && Object.keys(bar).every(k=>(stats[k]||0)>=bar[k]);}
 function checkTommy(){
