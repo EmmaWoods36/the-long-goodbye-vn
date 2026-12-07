@@ -480,7 +480,7 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
 <section id='musicRoom' class='screen'><div class='panel'><div id='musicRoomContent'></div><button class='secondary' onclick="show('menu')" style='margin-top:1rem;'>Back to Main Menu</button></div></section>
 <section id='cgs' class='screen'><div class='panel'><h1 id='cgsScreenTitle'>Unlocked CGs</h1><p id='cgsIntro' class='small'>Play scenes to unlock route CGs, character shots, interruptions, bad endings, and secret endings.</p><div class='unlock-grid' id='cgGrid'></div><button id='cgsBackBtn' class='secondary' onclick="show('menu')">Back</button></div></section>
 <section id='about' class='screen'><div class='panel'><h1>Prologue Recap</h1><p>Airi thought love was enough. It never was. This non-canon route simulator lets you test the six routes, unlock endings, collect CGs, and watch Tommy ruin things with suspicious efficiency.</p><p>The bones are already here: Ren’s clarity, Harrison’s peace, Marcus’s heat, Hiroshi’s temporary sparkle, Kenji’s quiet home, and Tommy’s longest maybe. V5.7.14 keeps the route mechanics intact, preserves the Ren Osaka asset reuse, adds Marcus bridge scenes, adds Ren’s good-terms bittersweet ending, and updates the route/menu/CG asset mapping in a controlled pass.</p><p class='small'>Finalization pass: Marcus pacing bridges, Ren good-terms bittersweet ending, friend-council check-ins, route-card/menu isolation, and controlled asset replacements.</p><button onclick="show('routes');renderRoutes()">Choose Route</button><button class='secondary' onclick="show('menu')">Back</button></div></section>
-<section id='cheatCode' class='screen'><div class='panel'><p>Ultra Hidden File</p><h1>Enter Cheat Code</h1><p id='cheatIntro'>A route that should not exist can only open after the game knows you survived the truth first.</p><input id='cheatCodeInput' maxlength='40' placeholder='Enter code' style='text-transform:uppercase;letter-spacing:.08em;'><div><button onclick="submitCheatCode()">Submit Code</button><button class='secondary' onclick="show('menu')">Back</button></div><p id='cheatFeedback' class='small' style='margin-top:14px;white-space:pre-line;'></p></div></section>
+<section id='cheatCode' class='screen'><div class='panel'><p>Ultra Hidden File</p><h1>Enter Cheat Code</h1><p id='cheatIntro'>A route that should not exist can only open after the game knows you survived the truth first.</p><input id='cheatCodeInput' maxlength='40' placeholder='Enter code' style='text-transform:uppercase;letter-spacing:.08em;'><div><button onclick="submitCheatCode()">Submit Code</button><button class='secondary' onclick="show('routes')">Back</button></div><p id='cheatFeedback' class='small' style='margin-top:14px;white-space:pre-line;'></p></div></section>
 <section id='settings' class='screen'><div class='panel'><h1 id='settingsTitle'>Settings</h1><p id='settingsIntro'>Language can be switched between English and Japanese. The Japanese story script is structured as a separate duplicate script so it can be fully translated instead of patched line-by-line.</p><div id='settingsLangMount'></div>
 <div id='audioSettings' style='margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);'>
 <h3 style='margin-bottom:1rem;'>♪ Audio Settings</h3>
@@ -11574,6 +11574,9 @@ const UI_TEXT = {
     play:'プレイ', reveal:'ルート解放', secretLocked:'隠しルート？？？', routeCheatTitle:'ウルトラ隠しファイル解放', routeCheatBody:'トミー結婚エンドをすべてクリアしました。不可能なファイルが開けるようになりました。', enterCode:'コード入力', lockedCg:'未解放', lockedCgNote:'対応するシーンまたはエンディングを見ると解放されます。', kenjiRevealTitle:'隠しルート解放', kenjiRevealName:'佐藤 健司', kenjiRevealTags:'静か・懐かしい・帰る場所', kenjiRevealBody:'健司のカードが表示されるようになりました。これ以降、メインメニューとルート選択で隠しカードは解放済みとして表示されます。', kenjiRevealStartBtn:'健司ルートを始める', kenjiRevealBackBtn:'ルート選択へ戻る', saveLoadTitle:'セーブ／ロード', saveLoadIntro:'セーブスロットは20個あります。セーブデータはこのブラウザの localStorage に保存されます。', savesBackBtn:'戻る', slotLabel:'スロット', emptySlot:'空き', playerLabel:'プレイヤー', saveButton:'セーブ', loadButton:'ロード', clearButton:'消去', startBeforeSave:'ルートを開始してからセーブしてください。', noEndings:'まだエンディングは解放されていません。', noCgs:'表示できるCGはまだありません。'
   }
 };
+
+Object.assign(UI_TEXT.en,{endingUnlockedLabel:'Ending Unlocked',endingChooseRouteBtn:'Choose Another Route',endingUnlockedEndingsBtn:'Unlocked Endings',endingUnlockedCgsBtn:'Unlocked CGs',endingMainMenuBtn:'Main Menu',endingsBackBtn:'Back to Main Menu',endingsScreenTitle:'Unlocked Endings',kenjiLockedHint:'Finish the other five routes to reveal this one ({n}/5).',cheatStillLocked:'This file is still locked.',cheatWrongCode:'That code does not open this file.'});
+Object.assign(UI_TEXT.ja,{endingUnlockedLabel:'エンディング解放',endingChooseRouteBtn:'別のルートを選ぶ',endingUnlockedEndingsBtn:'解放済みエンディング',endingUnlockedCgsBtn:'解放済みCG',endingMainMenuBtn:'メインメニュー',endingsBackBtn:'メインメニューへ戻る',endingsScreenTitle:'解放済みエンディング',kenjiLockedHint:'他の5ルートをクリアすると解放されます（{n}/5）。',cheatStillLocked:'このファイルはまだ開けません。',cheatWrongCode:'そのコードではこのファイルは開きません。'});
 function currentLang(){return read('lang','en');}
 function activeData(){return currentLang()==='ja'?DATA_JA:DATA_EN;}
 function ui(k){const L=currentLang();return (UI_TEXT[L]&&UI_TEXT[L][k])||UI_TEXT.en[k]||k;}
@@ -13822,9 +13825,10 @@ const SCENE_LINE_ASSETS = {
 };
 const END_ASSETS = {
   "Secret Ending: Dream Wedding": [
-    "tommy_festival_secret_kiss"
+    "secret_dream_wedding"
   ],
   "Secret Ending: House in Hyogo": [
+    "secret_dream_wedding",
     "secret_house_in_hyogo"
   ],
   "Secret Ending: Our Little Boy": [
@@ -15760,8 +15764,8 @@ function show(id){
 }
 function showNameSetup(){show('nameSetup');setTimeout(()=>document.getElementById('playerNameInput').focus(),50);}
 function setPlayerNameAndGo(){const v=(document.getElementById('playerNameInput').value||'Airi').trim()||'Airi';store('playerName',v);show('routes');renderRoutes();}
-function kenjiUnlocked(){return read('kenjiUnlocked',false);}
-function revealKenji(){store('kenjiUnlocked',true);show('kenjiReveal');}
+function kenjiUnlocked(){return read('kenjiRevealed',false);}
+function revealKenji(){if(!kenjiEligible()){show('routes');return;}store('kenjiRevealed',true);show('kenjiReveal');}
 function kenjiMenuClick(){kenjiUnlocked()?startRoute('kenji'):revealKenji();}
 
 function displayText(t){
@@ -15836,7 +15840,7 @@ function completeTyping(){clearTimeout(typingTimer);document.getElementById('lin
 function showChoices(){
   GameAudio.playSFX('choice');
   const s=activeData()[route].scenes[scene];const box=document.getElementById('choices');box.innerHTML='';
-  (s[3]||[]).forEach(c=>{const b=document.createElement('button');b.className='choice';b.textContent=displayText(c[0]);b.onclick=()=>go(c[1],c[2]||{});box.appendChild(b);});
+  (s[3]||[]).forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=displayText(c[0]);b.onclick=()=>go(c[1],c[2]||{},i);box.appendChild(b);});
   document.getElementById('advanceRow').style.display='none';
   const img=document.getElementById('stageImg');if(img&&img.getAttribute('src'))img.style.display='block';
 }
@@ -15884,19 +15888,32 @@ function startRoute(r){
 }
 
 function applyDelta(d){Object.entries(d||{}).forEach(([k,v])=>{stats[k]=(stats[k]||0)+Number(v||0);});}
-function go(next,d){applyDelta(d);if(next==='CHECK_TOMMY')return checkTommy();if(next==='CHOOSE_TOMMY')return chooseTommy();if(next==='CHOOSE_SELF')return chooseSelf();if(next&&next.startsWith('END_'))return routeEnd(next);scene=next;render();}
+let lastChoice={scene:null,index:-1};
+function go(next,d,idx){lastChoice={scene,index:(typeof idx==='number'?idx:-1)};applyDelta(d);if(next==='CHECK_TOMMY')return checkTommy();if(next==='CHOOSE_TOMMY')return chooseTommy();if(next==='CHOOSE_SELF')return chooseSelf();if(next&&next.startsWith('END_'))return routeEnd(next);scene=next;render();}
+// === TOMMY GATES (restore-endings) ===
+// Gate 1 = Tommy confesses at the interruption. Gate 2 = Airi picks "Choose Tommy" and the
+// relationship can become a marriage. All four stats must meet the bar. Bars are tuned per route to
+// roughly 70% (confession) and 90% (marriage) of the best balanced run the script allows, so each
+// marriage is reachable only on a near-perfect run. See TLG_GATE_NOTES in the PR.
+const TOMMY_GATES = {"ren": {"confession": {"self": 94, "honesty": 42, "gravity": 68, "tommyRisk": 45}, "marriage": {"self": 118, "honesty": 67, "gravity": 95, "tommyRisk": 67}}, "harrison": {"confession": {"self": 37, "honesty": 16, "gravity": 19, "tommyRisk": 12}, "marriage": {"self": 48, "honesty": 21, "gravity": 25, "tommyRisk": 16}}, "marcus": {"confession": {"self": 62, "honesty": 28, "gravity": 35, "tommyRisk": 32}, "marriage": {"self": 81, "honesty": 36, "gravity": 45, "tommyRisk": 41}}};
+const TOMMY_MARRIAGE_ENDING = {ren:'END_SECRET_DREAM_WEDDING', harrison:'END_SECRET_HOUSE_IN_HYOGO', marcus:'END_SECRET_OUR_LITTLE_BOY'};
+function meetsBar(bar){return bar && Object.keys(bar).every(k=>(stats[k]||0)>=bar[k]);}
 function checkTommy(){
   const D=activeData();
   const confessionScene = route + '_tommy';
   const dodgeScene = route + '_tommy_dodge';
-  if((stats.tommyRisk||0)+(stats.honesty||0) >= 30 && D[route].scenes[confessionScene]){scene=confessionScene;}
+  const g=TOMMY_GATES[route];
+  if(g && meetsBar(g.confession) && D[route].scenes[confessionScene]){scene=confessionScene;}
   else if(D[route].scenes[dodgeScene]){scene=dodgeScene;}
-  else if(D[route].scenes[confessionScene]){scene=confessionScene;}
   else return routeEnd('END_'+route.toUpperCase());
   render();
 }
-function chooseTommy(){end('Tommy Variant: Back to You','Airi chooses Tommy in a route that was never supposed to be his. It feels powerful for one second, then terrifying, because choosing Tommy has never been the same thing as being chosen clearly.');}
-function chooseSelf(){end('Mini True Ending: No One This Time','Airi steps out of the triangle before it becomes another room she cannot breathe in. She chooses herself, and the story keeps going.');}
+function chooseTommy(){
+  const g=TOMMY_GATES[route];
+  if(g && meetsBar(g.marriage) && TOMMY_MARRIAGE_ENDING[route]) return routeEnd(TOMMY_MARRIAGE_ENDING[route]);
+  return routeEnd('END_TOMMY_BACK_TO_YOU');
+}
+function chooseSelf(){return routeEnd('END_MINI_TRUE');}
 
 const ENDING_COPY = {
   END_REN:['Ren Good Ending: Chosen Every Day','Ren chooses Airi clearly, and Airi chooses the love that does not require begging.'],
@@ -15933,38 +15950,113 @@ const ENDING_COPY_JA = {
   END_TOMMY_ULTRA_HIDDEN:['トミーウルトラ隠しエンド：ありえないファイル','すべてのエンディングの後。すべての「もしかしたら」の後。すべての別れの形の後で、隠しファイルが開く。']
 };
 
+
+// === ENDING RESTORATION (restore-endings) ===
+Object.assign(ENDING_COPY, {"END_REN_BAD": ["Ren Bad Ending: The Door She Left Open", "Ren chose Airi clearly, but Airi kept leaving emotional space open for Tommy. The relationship loses oxygen slowly."], "END_REN_ALMOST": ["Ren Bittersweet Ending: Almost Over Him", "Ren loved her and chose her, but Tommy’s emotional gravity kept haunting the relationship. Some truths arrived. Some arrived too late."], "END_HARRISON_RIGHT_MAN": ["Harrison Bittersweet Ending: The Right Man, Wrong Life", "He made home feel possible, but Airi still had somewhere else to go."], "END_MARCUS_CHEMISTRY": ["Marcus Bad Ending: Chemistry Is Not a Home", "Airi keeps confusing intensity with safety. Marcus wants her, Tommy haunts her, and nobody gets steady ground."], "END_MARCUS_ALMOST": ["Marcus Bittersweet Ending: Almost Enough Fire", "The chemistry was real. The love mattered. Growth arrived too slowly."], "END_HIROSHI_NEUTRAL": ["Hiroshi Neutral Ending: Your Prince?", "Hiroshi is fun, but Tommy’s boyfriend-audit message makes Airi realize her heart is still crowded."], "END_HIROSHI_BAD": ["Hiroshi Bad Ending: Stayed Too Long", "Airi mistakes attention for attachment and stays past the expiration date. The fedora could not save this one."], "END_KENJI_BITTERSWEET": ["Kenji Bittersweet Ending: Too Precious to Risk", "Some maybes are gentle. That does not make them painless."], "END_KENJI_BAD": ["Kenji Bad Ending: Backup Plan", "Kenji sees it before Airi can explain it. He loves her too much to become a bandage."], "END_TOMMY_HEARTBREAK": ["Tommy Heartbreak Ending: Almost Is Not Enough", "She was not nothing. But she was not his girlfriend either."], "END_TOMMY_FOREVER_MAYBE": ["Tommy Ending: Forever Maybe", "He stayed close enough for her to feel loved, and far enough to deny it."], "END_SECRET_DREAM_WEDDING": ["Secret Ending: Dream Wedding", "Airi chooses cleanly before the fantasy turns into another betrayal. Ren gets the truth, not a disappearing act. Tommy finally chooses her out loud, in front of the life he used to keep separate.\n\nIn this impossible file, the wedding comes first: cherry blossoms, trembling hands, vows that do not hide behind jokes, and a love that is finally visible to everyone."], "END_SECRET_HOUSE_IN_HYOGO": ["Secret Ending: House in Hyogo", "Airi breaks up with Harrison cleanly. Not cruelly. Not dramatically. Cleanly. She tells the truth before the fantasy can turn into another betrayal, and for once, the story does not punish her for wanting what she wants.\n\nTommy does not let her carry the confession alone. He calls Harrison what he was: real. He does not pretend he was an obstacle. He does not ask her to erase the life she almost chose. He only says, with a voice that finally stops hiding, that he wants to build the next one with her.\n\nThe first miracle is not the wedding. It is the clarity.\n\nHe tells his family. He does not soften her into a friend. He does not introduce her sideways. He says her name like it belongs beside his. There are hard conversations. There are silences that could have become old wounds. But in this file, Tommy stays. He answers. He chooses her in front of the people whose approval once felt impossible.\n\nThe wedding happens in spring, under cherry blossoms that look too pretty to be real. Airi wears white and tries not to cry before the ceremony even starts. Tommy sees her and forgets how to breathe. For once, everyone can see it. No almost. No maybe. No invisible thread she has to prove exists.\n\nWhen he says his vows, he does not make them clever. He does not hide behind jokes or music or silence. He says he is sorry for every year he made her guess. He says he loves her. He says he should have said it sooner. He says he will spend the rest of his life making sure she never has to wonder again.\n\nAiri believes him.\n\nLater, they buy a small house in Hyogo. Not a mansion. Not a perfect drama set. Just a warm little house with too many windows, a kitchen that always smells like dinner, a piano against the wall, and a garden that becomes ridiculous every spring.\n\nAt first, Airi still waits for the other shoe to drop. She catches herself listening for distance in his voice. She checks for the old pattern in quiet rooms. But Tommy keeps coming home. He keeps saying what he means. He keeps choosing her in small, boring, ordinary ways until ordinary starts feeling like safety.\n\nThey have a child. A tiny, loud, dramatic little person who somehow gets Airi’s face and Tommy’s stubbornness. Tommy plays piano softly when the baby refuses to sleep. Airi laughs the first time she sees him pacing the hallway at 3 a.m., whispering promises to someone too small to understand them.\n\nYears pass. The house fills with shoes by the door, rice in the cooker, half-finished songs, school bags, family photos, and the kind of love that stops needing to be chased because it is already there.\n\nSometimes, Airi thinks about the other endings. The ones where she chose herself. The ones where she chose someone easier. The one that was real.\n\nBut this is not the canon file.\n\nThis is the impossible fantasy. The hidden route. The ending that only exists after the player threads the needle between love and self-respect.\n\nIn this version, Tommy does not almost choose her.\n\nHe chooses her.\n\nEvery day.\n\nAnd Airi, finally, gets to stop wondering what it would have felt like to be loved by him out loud."], "END_SECRET_OUR_LITTLE_BOY": ["Secret Ending: Our Little Boy", "Airi stops treating love like a disaster she has to survive. Tommy chooses her clearly, then keeps choosing her in the boring, daily ways that actually matter.\n\nYears later, their son Haruki runs through the living room speaking English and Japanese, loved by both sides of his family. The fantasy is not just romance. It is peace with shoes by the door and rice in the cooker."], "END_TOMMY_BACK_TO_YOU": ["Tommy Variant: Back to You", "Airi chooses Tommy in a route that was never supposed to be his. It feels powerful for one second, then terrifying, because choosing Tommy has never been the same thing as being chosen clearly."], "END_MINI_TRUE": ["Mini True Ending: No One This Time", "Airi steps out of the triangle before it becomes another room she cannot breathe in. She chooses herself, and the story keeps going."]});
+Object.assign(ENDING_COPY_JA, {"END_REN_BAD": ["蓮バッドエンド：閉じなかった扉", "閉じなかった扉から、トミーの曖昧さが関係の中へ入り込み続ける。"], "END_REN_ALMOST": ["蓮ビタースイートエンド：もう少しで彼を越えられた", "アイリは明確な愛へ向かう。それでも、古い痛みは最後の雨のようにしばらく残る。"], "END_HARRISON_RIGHT_MAN": ["ハリソンビタースイートエンド：正しい人、違う人生", "彼は正しい人だった。けれど、二人の人生は同じ場所へ続いていなかった。"], "END_MARCUS_CHEMISTRY": ["マーカスバッドエンド：相性だけでは家にならない", "惹かれ合うことはできた。でも、そこに安心して帰れる場所は作れなかった。"], "END_MARCUS_ALMOST": ["マーカスビタースイートエンド：炎はあと少し足りなかった", "熱は本物だった。けれど、恋を家にするには、炎だけでは少し足りなかった。"], "END_HIROSHI_NEUTRAL": ["ひろしニュートラルエンド：君の王子様？", "ひろしは一時的な輝きだった。トミーの嫉妬は、その輝きに古い影を落とした。"], "END_HIROSHI_BAD": ["ひろしバッドエンド：長く居すぎた", "終わるべき章に長く留まりすぎて、アイリは欲しがられることと居場所を混同してしまう。"], "END_KENJI_BITTERSWEET": ["健司ビタースイートエンド：大切すぎて賭けられない", "大切すぎるから、今は恋に変えられない。けれど、その優しさは失われない。"], "END_KENJI_BAD": ["健司バッドエンド：代わりの選択肢", "健司を本当の選択ではなく、誰かの代わりにしようとした瞬間、優しさは重荷になる。"], "END_TOMMY_HEARTBREAK": ["トミー失恋エンド：『ほとんど』では足りない", "優しさは本物だった。でも拒絶も本物だった。アイリは、その両方を認めるしかない。"], "END_TOMMY_FOREVER_MAYBE": ["トミーエンド：永遠のメイビー", "答えは最後まで形にならない。だからこそ、痛みだけが形を持ち続ける。"], "END_SECRET_DREAM_WEDDING": ["秘密エンド：夢の結婚式", "夢のような結婚式は、選ばれた可能性のひとつとして解放された。"], "END_SECRET_HOUSE_IN_HYOGO": ["秘密エンド：兵庫の家", "兵庫の家で、別の未来が静かに息づいている。"], "END_SECRET_OUR_LITTLE_BOY": ["秘密エンド：私たちの小さな男の子", "もしも、の先にある小さな家族の記憶。"], "END_TOMMY_BACK_TO_YOU": ["トミー分岐エンド：あなたのもとへ戻る", "アイリは、本来トミーのものではなかったルートでトミーを選ぶ。一瞬だけ強くなれた気がする。でも次の瞬間には怖くなる。トミーを選ぶことは、彼に明確に選ばれることと同じではなかったから。"], "END_MINI_TRUE": ["ミニ真エンド：今回は誰も選ばない", "アイリは、その三角関係がまた息のできない部屋になる前に抜け出す。彼女は自分自身を選び、物語は続いていく。"]});
+// Explicit narrative choices always beat stat totals. Keyed by scene, then by choice index ('*' = any choice).
+const ENDING_OVERRIDES = {
+  ren_kyoto_stay:{'*':'END_REN_BAD'},
+  ren_truth_lie:{'*':'END_REN_BAD'},
+  ren_truth_deflect:{'*':'END_REN_BAD'},
+  ren_truth_unsure:{'*':'END_REN_ALMOST'},
+  hiroshi_dad:{1:'END_HIROSHI_BAD'},
+  kenji_choice_dont_know:{'*':'END_KENJI_BITTERSWEET'},
+  kenji_confess:{3:'END_KENJI_BAD'},
+  tommy_planetarium_rejection:{1:'END_TOMMY_HEARTBREAK'},
+  tommy_festival_rejection:{1:'END_TOMMY_FOREVER_MAYBE'}
+};
+// Stat-based resolution restored from the June 9, 2026 build (commit 6eb5d29). Harrison, Marcus and Hiroshi
+// numbers are retuned to today's script, where the June 9 numbers left one ending unreachable in each.
+function resolveEnding(code){
+  const o=ENDING_OVERRIDES[lastChoice.scene];
+  if(o){const hit=o[lastChoice.index]||o['*']; if(hit) return hit;}
+  const s=k=>stats[k]||0;
+  switch(code){
+    case 'END_REN':
+      if(s('gravity')>=30) return 'END_REN_BAD';
+      if(s('self')>=35&&s('a')>=30&&s('b')>=25&&s('honesty')>=20) return 'END_REN';
+      return 'END_REN_ALMOST';
+    case 'END_HARRISON_GOOD':
+      if(s('gravity')>=30) return 'END_HARRISON';
+      if(s('self')>=75&&s('b')>=72) return 'END_HARRISON_GOOD'; // June 9: self 35 / b 28 (Right Man was unreachable)
+      return 'END_HARRISON_RIGHT_MAN';
+    case 'END_MARCUS':
+      if(s('gravity')>=30) return 'END_MARCUS_CHEMISTRY';
+      if(s('b')>=87&&s('self')>=98) return 'END_MARCUS'; // June 9: b 28 / self 25 (Almost Enough Fire was unreachable)
+      return 'END_MARCUS_ALMOST';
+    case 'END_HIROSHI':
+      if(s('gravity')>=15) return 'END_HIROSHI_NEUTRAL'; // June 9: gravity 20, checked after good (Neutral was unreachable)
+      if(s('b')>=25&&s('self')>=18) return 'END_HIROSHI';
+      return 'END_HIROSHI_BAD';
+    case 'END_KENJI':
+      if(s('gravity')>=25||s('self')<25) return 'END_KENJI_BAD';
+      if(s('a')>=30&&s('b')>=30&&s('self')>=35) return 'END_KENJI';
+      return 'END_KENJI_BITTERSWEET';
+  }
+  return code;
+}
+// Persistent progress: routes finished (any ending), marriage achievements, cheat unlock.
+const MARRIAGE_IDS=['END_SECRET_DREAM_WEDDING','END_SECRET_HOUSE_IN_HYOGO','END_SECRET_OUR_LITTLE_BOY'];
+const KENJI_PREREQ=['ren','harrison','marcus','hiroshi','tommy'];
+function completedRoutes(){return read('completedRoutes',[]);}
+function markRouteComplete(r){if(!r)return;const a=completedRoutes();if(!a.includes(r)){a.push(r);store('completedRoutes',a);}}
+function kenjiEligible(){const a=completedRoutes();return KENJI_PREREQ.every(r=>a.includes(r));}
+function marriagesEarned(){return read('marriages',[]);}
+function cheatUnlocked(){return read('cheatUnlocked',false);}
+function recordMarriage(id){
+  if(!MARRIAGE_IDS.includes(id))return;
+  const m=marriagesEarned(); if(!m.includes(id)){m.push(id);store('marriages',m);}
+  if(MARRIAGE_IDS.every(x=>m.includes(x)) && !cheatUnlocked()){store('cheatUnlocked',true);setTimeout(showCheatUnlockPopup,600);}
+}
+function showCheatUnlockPopup(){
+  const ja=currentLang()==='ja';
+  let el=document.getElementById('cheatUnlockPopup');
+  if(!el){el=document.createElement('div');el.id='cheatUnlockPopup';el.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,4,18,.82);';document.body.appendChild(el);}
+  el.innerHTML='<div class="panel" style="max-width:520px;text-align:center;padding:28px;">'+
+    '<p class="small">'+(ja?'ウルトラ隠しファイル':'Ultra Hidden File')+'</p>'+
+    '<h1>'+(ja?'新しいファイルが現れました。':'A new file has appeared.')+'</h1>'+
+    '<p>'+(ja?'存在してはいけないルートのコードを解放しました。':'You have unlocked the code for the route that should not exist.')+'</p>'+
+    '<h2 style="letter-spacing:.12em;margin:18px 0;">NO MORE MAYBE</h2>'+
+    '<p class="small">'+(ja?'ルート選択画面の一番下から入力できます。':'Enter it at the bottom of the Choose Your Route screen.')+'</p>'+
+    '<button onclick="document.getElementById(\'cheatUnlockPopup\').remove()">'+(ja?'閉じる':'Close')+'</button></div>';
+}
+
 function unlockTrueEnding(){
   const t=currentLang()==='ja'?'トゥルーエンド：自分を選ぶ':'True Ending: Choose Yourself';
   const b=currentLang()==='ja'?'アイリは、愛されることを自分の価値の証明にするのをやめる。彼女は平穏を選び、物語を書き、次の時代へ自分自身として歩いていく。':'Airi stops treating love as proof she is worth choosing. She chooses peace, writes the story, and walks into the next era as herself.';
-  unlockEnding(t,b,[]);
+  unlockEnding(t,b,[],'TRUE_CHOOSE_YOURSELF');
 }
 function routeEnd(code){
   GameAudio.playSFX('ending');
   GameAudio.playBGM('sad',scene);
+  code=resolveEnding(code);
   const en=ENDING_COPY[code]||['Ending: '+code,'This ending is unlocked.'];
   const source=currentLang()==='ja'?(ENDING_COPY_JA[code]||en):en;
-  end(source[0],source[1],en[0]);
+  end(source[0],source[1],en[0],code);
 }
 
 function endingAssetsFor(title){return (END_ASSETS[title]||[]).filter(k=>CG_ART[k]);}
 function renderEndingArt(keys){const wrap=document.getElementById('endingArt');wrap.innerHTML='';(keys||[]).forEach((k,i)=>{const frame=document.createElement('div');frame.className='ending-frame';frame.innerHTML='<img src="'+CG_ART[k]+'" alt="'+escapeHtml(assetTitle(k))+'"><div class="caption">'+(i+1)+'. '+escapeHtml(assetTitle(k))+'</div>';wrap.appendChild(frame);});}
 function renderEndingCopy(txt){return displayText(txt).split(/\n\s*\n/).map(p=>'<p>'+escapeHtml(p)+'</p>').join('');}
-function end(t,txt,assetLookupTitle=t){const title=displayText(t);const body=displayText(txt);const assets=endingAssetsFor(assetLookupTitle);assets.forEach(k=>unlockCG(assetTitle(k)));unlockEnding(title,body,assets);document.getElementById('endingTitle').textContent=title;renderEndingArt(assets);document.getElementById('endingText').innerHTML=renderEndingCopy(body);show('ending');}
+function end(t,txt,assetLookupTitle=t,id){const title=displayText(t);const body=displayText(txt);const assets=endingAssetsFor(assetLookupTitle);assets.forEach(k=>unlockCG(assetTitle(k)));markRouteComplete(route);if(id)recordMarriage(id);unlockEnding(title,body,assets,id);document.getElementById('endingTitle').textContent=title;renderEndingArt(assets);document.getElementById('endingText').innerHTML=renderEndingCopy(body);show('ending');}
 
 function unlockCG(title){let arr=read('cgs',[]);if(!arr.includes(title)){arr.push(title);store('cgs',arr);}}
-function unlockEnding(title,text,assets){let arr=read('endings',[]);if(!arr.find(e=>e.title===title)){arr.push({title,text,assets,date:new Date().toLocaleString()});store('endings',arr);}}
+function unlockEnding(title,text,assets,id){let arr=read('endings',[]);if(!arr.find(e=>(id&&e.id===id)||e.title===title)){arr.push({id,title,text,assets,date:new Date().toLocaleString()});store('endings',arr);}}
 function renderRoutes(){
   const g=document.getElementById('routeGrid');g.innerHTML='';
-  Object.keys(routeNames).forEach(r=>{const locked=(r==='kenji'&&!kenjiUnlocked());const d=document.createElement('div');d.className='card';const title=locked?ui('secretLocked'):routeDisplayName(r);const imgKey=locked?(currentLang()==='ja'&&CG_ART['secret_route_locked_card_jp']?'secret_route_locked_card_jp':'secret_route_locked_card'):ROUTE_COVER[r];const cover=(imgKey&&CG_ART[imgKey])?'<img class="route-card-img" src="'+CG_ART[imgKey]+'" alt="'+escapeHtml(title)+'">':'';const btn=locked?'<button onclick="revealKenji()">'+ui('reveal')+'</button>':'<button onclick="startRoute(\''+r+'\')">'+ui('play')+'</button>';d.innerHTML=cover+'<h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(routeTagDisplay(r))+'</p>'+btn;g.appendChild(d);});
+  Object.keys(routeNames).forEach(r=>{const locked=(r==='kenji'&&!kenjiUnlocked());const d=document.createElement('div');d.className='card';const title=locked?ui('secretLocked'):routeDisplayName(r);const imgKey=locked?(currentLang()==='ja'&&CG_ART['secret_route_locked_card_jp']?'secret_route_locked_card_jp':'secret_route_locked_card'):ROUTE_COVER[r];const cover=(imgKey&&CG_ART[imgKey])?'<img class="route-card-img" src="'+CG_ART[imgKey]+'" alt="'+escapeHtml(title)+'">':'';const done=KENJI_PREREQ.filter(x=>completedRoutes().includes(x)).length;const btn=locked?(kenjiEligible()?'<button onclick="revealKenji()">'+ui('reveal')+'</button>':'<p class="small">'+ui('kenjiLockedHint').replace('{n}',done)+'</p><button disabled style="opacity:.5;cursor:not-allowed">'+ui('reveal')+'</button>'):'<button onclick="startRoute(\''+r+'\')">'+ui('play')+'</button>';d.innerHTML=cover+'<h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(locked?'':routeTagDisplay(r))+'</p>'+btn;g.appendChild(d);});
+  const cp=document.getElementById('routeCheatPrompt');
+  if(cp){if(cheatUnlocked()){cp.style.display='block';cp.innerHTML='<h3>'+escapeHtml(ui('routeCheatTitle'))+'</h3><p>'+escapeHtml(ui('routeCheatBody'))+'</p><button onclick="showCheatCodeScreen()">'+escapeHtml(ui('enterCode'))+'</button>';}else{cp.style.display='none';cp.innerHTML='';}}
 }
 function renderSaves(){let saves=read('saves',Array(20).fill(null));let g=document.getElementById('saveGrid');if(!g)return;g.innerHTML='';for(let i=0;i<20;i++){let s=saves[i];let d=document.createElement('div');d.className='slot '+(!s?'empty':'');d.innerHTML=s?'<b>'+ui('slotLabel')+' '+(i+1)+'</b><p>'+escapeHtml(routeDisplayName(s.route))+'<br>'+ui('playerLabel')+': '+escapeHtml(s.playerName||'Airi')+'<br>'+escapeHtml(s.scene)+'<br>'+escapeHtml(s.date)+'</p>':'<b>'+ui('slotLabel')+' '+(i+1)+'</b><p>'+ui('emptySlot')+'</p>';d.innerHTML+='<button onclick="saveSlot('+i+')">'+ui('saveButton')+'</button>'+(s?'<button onclick="loadSlot('+i+')">'+ui('loadButton')+'</button><button class="secondary" onclick="clearSlot('+i+')">'+ui('clearButton')+'</button>':'');g.appendChild(d);}}
 function saveSlot(i){if(!route||!scene){alert(ui('startBeforeSave'));return}let saves=read('saves',Array(20).fill(null));saves[i]={route,scene,stats:{...stats},playerName:playerName(),date:new Date().toLocaleString()};store('saves',saves);renderSaves();}
 function loadSlot(i){let s=read('saves',Array(20).fill(null))[i];if(!s)return;route=s.route;scene=s.scene;stats=s.stats||{a:0,b:0,self:0,gravity:0,honesty:0,tommyRisk:0};if(s.playerName)store('playerName',s.playerName);show('game');render();}
 function clearSlot(i){let saves=read('saves',Array(20).fill(null));saves[i]=null;store('saves',saves);renderSaves();}
-function showEndings(){let arr=read('endings',[]);let g=document.getElementById('endingGrid');g.innerHTML=arr.length?'':'<p>'+ui('noEndings')+'</p>';arr.forEach(x=>{let keys=(x.assets&&x.assets.length?x.assets:(END_ASSETS[x.title]||[])).filter(k=>CG_ART[k]);let thumb=keys.length?'<img class="cg-thumb" src="'+CG_ART[keys[0]]+'" alt="'+escapeHtml(x.title)+'">':'';let d=document.createElement('div');d.className='card';d.innerHTML=thumb+'<h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(x.text||'')+'</p>';g.appendChild(d);});show('endings');}
+function showEndings(){let arr=read('endings',[]);let g=document.getElementById('endingGrid');g.innerHTML=arr.length?'':'<p>'+ui('noEndings')+'</p>';arr.forEach(x=>{if(x.id&&ENDING_COPY[x.id]){const src=currentLang()==='ja'?(ENDING_COPY_JA[x.id]||ENDING_COPY[x.id]):ENDING_COPY[x.id];x={...x,title:displayText(src[0]),text:displayText(src[1])};}let keys=(x.assets&&x.assets.length?x.assets:(END_ASSETS[x.title]||[])).filter(k=>CG_ART[k]);let thumb=keys.length?'<img class="cg-thumb" src="'+CG_ART[keys[0]]+'" alt="'+escapeHtml(x.title)+'">':'';let d=document.createElement('div');d.className='card';d.innerHTML=thumb+'<h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(String(x.text||'').split(/\n\s*\n/)[0])+'</p>';g.appendChild(d);});show('endings');}
 function showCGs(){let unlocked=read('cgs',[]);let g=document.getElementById('cgGrid');g.innerHTML='';GALLERY_ORDER.forEach(item=>{const k=item.key;const title=assetTitle(k);const isUnlocked=unlocked.includes(title)||unlocked.includes(item.title)||ROUTE_COVER && Object.values(ROUTE_COVER).includes(k);let d=document.createElement('div');d.className='card';d.innerHTML=isUnlocked?'<img class="cg-thumb" src="'+CG_ART[k]+'" alt="'+escapeHtml(title)+'"><h3>'+escapeHtml(title)+'</h3><p class="small">'+escapeHtml(ASSET_META[k]?.route||'')+'</p>':'<div class="cg-thumb locked">'+ui('lockedCg')+'</div><h3>'+escapeHtml(title)+'</h3><p class="small">'+ui('lockedCgNote')+'</p>';g.appendChild(d);});if(!g.children.length)g.innerHTML='<p>'+ui('noCgs')+'</p>';show('cgs');}
 function showCheatCodeScreen(){show('cheatCode');document.getElementById('cheatCodeInput').value='';document.getElementById('cheatFeedback').textContent='Enter the earned code. Hint: no more ____.';}
-function submitCheatCode(){const entered=(document.getElementById('cheatCodeInput').value||'').trim().toUpperCase().replace(/\s+/g,' ');const f=document.getElementById('cheatFeedback');if(entered!==CHEAT_CODE){f.textContent='That code does not open this file.';return;}if(!(activeData().tommy&&activeData().tommy.scenes.tommy_cheat_festival_confession)){f.textContent='Code accepted, but the hidden scene is not in this script build yet.';return;}route='tommy';scene='tommy_cheat_festival_confession';stats={a:0,b:0,self:99,gravity:99,honesty:99,tommyRisk:99};show('game');render();}
+function submitCheatCode(){const entered=(document.getElementById('cheatCodeInput').value||'').trim().toUpperCase().replace(/\s+/g,' ');const f=document.getElementById('cheatFeedback');if(!cheatUnlocked()){f.textContent=ui('cheatStillLocked');return;}if(entered!==CHEAT_CODE){f.textContent=ui('cheatWrongCode');return;}if(!(activeData().tommy&&activeData().tommy.scenes.tommy_cheat_festival_confession)){f.textContent='Code accepted, but the hidden scene is not in this script build yet.';return;}route='tommy';scene='tommy_cheat_festival_confession';stats={a:0,b:0,self:99,gravity:99,honesty:99,tommyRisk:99};show('game');render();}
 
 function startSplashTimer(){
   const splash=document.getElementById('splash');
@@ -16003,7 +16095,7 @@ const GameAudio={
     ],
     romantic:[
       {src:'assets/audio/bgm/swinging_sweet.ogg',name:'Swinging Sweet',artist:'hernandack',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/short-loops-background-music-pack'},
-      {src:'assets/audio/bgm/emotional_piano.wav',name:'Emotional Piano',artist:'extenz',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/emotional-piano-loop'},
+      {src:'assets/audio/bgm/emotional_piano.ogg',name:'Emotional Piano',artist:'extenz',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/emotional-piano-loop'},
       {src:'assets/audio/bgm/peaceful_intro.ogg',name:'Peaceful Intro',artist:'Eric Matyas',license:'CC-BY (soundimage.org)',url:'https://opengameart.org/content/peaceful-intro-looping'},
       {src:'assets/audio/bgm/jrpg_piano.mp3',name:'JRPG Piano',artist:'CC (OpenGameArt)',license:'CC (OpenGameArt)',url:'https://opengameart.org/content/jrpg-piano'},
     ],
@@ -16014,7 +16106,7 @@ const GameAudio={
       {src:'assets/audio/bgm/jrpg_piano.mp3',name:'JRPG Piano',artist:'CC (OpenGameArt)',license:'CC (OpenGameArt)',url:'https://opengameart.org/content/jrpg-piano'},
     ],
     sad:[
-      {src:'assets/audio/bgm/emotional_piano.wav',name:'Emotional Piano',artist:'extenz',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/emotional-piano-loop'},
+      {src:'assets/audio/bgm/emotional_piano.ogg',name:'Emotional Piano',artist:'extenz',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/emotional-piano-loop'},
       {src:'assets/audio/bgm/wintery_loop.wav',name:'Wintery',artist:'Emma MA',license:'Public Domain (OpenGameArt)',url:'https://opengameart.org/content/wintery-loop'},
       {src:'assets/audio/bgm/peaceful_intro.ogg',name:'Peaceful Intro',artist:'Eric Matyas',license:'CC-BY (soundimage.org)',url:'https://opengameart.org/content/peaceful-intro-looping'},
     ],
