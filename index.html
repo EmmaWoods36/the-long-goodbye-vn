@@ -436,6 +436,17 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
   transform:translateX(-50%)!important;
 }
 
+
+#menuWrap .hotspot{margin:0!important;padding:0!important}
+/* V5.7.42 menu keeps the art's 16:9 shape (letterboxed) so it never stretches; hotspots stay aligned */
+#menu.screen.active{display:flex!important;align-items:center!important;justify-content:center!important;background:#0d0712!important}
+#menuWrap.menu-wrap{
+  width:min(100vw, calc(100dvh * 1672 / 941))!important;
+  height:min(100dvh, calc(100vw * 941 / 1672))!important;
+  min-height:0!important;
+  margin:0!important;
+  background-size:100% 100%!important;
+}
 </style>
 </head>
 <body>
@@ -448,22 +459,22 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
 
 <section id='menu' class='screen'>
   <div id='menuWrap' class='menu-wrap'>
-    <button class='hotspot' title='New Game' onclick="showNameSetup()" style='left:2.4%;top:35.5%;width:20.3%;height:7.2%;'></button>
-    <button class='hotspot' title='Load Game' onclick="show('saves');renderSaves()" style='left:2.4%;top:44.0%;width:20.3%;height:6.2%;'></button>
-    <button class='hotspot' title='Routes' onclick="show('routes');renderRoutes()" style='left:2.4%;top:51.5%;width:20.3%;height:6.2%;'></button>
-    <button class='hotspot' title='CG Gallery' onclick="showCGs()" style='left:2.4%;top:59.0%;width:20.3%;height:6.2%;'></button>
-    <button class='hotspot' title='Music Room' onclick="GameAudio.init();GameAudio.showMusicRoom();" style='left:2.4%;top:66.5%;width:20.3%;height:6.2%;'></button>
-    <button class='hotspot' title='Extras' onclick="showEndings()" style='left:2.4%;top:74.0%;width:20.3%;height:6.2%;'></button>
-    <button class='hotspot' title='Settings' onclick="show('settings')" style='left:2.4%;top:81.6%;width:20.3%;height:6.2%;'></button>
-    <button class='hotspot' title='Ren Route' onclick="startRoute('ren')" style='left:58.0%;top:18.0%;width:12.7%;height:27.5%;'></button>
-    <button class='hotspot' title='Harrison Route' onclick="startRoute('harrison')" style='left:71.6%;top:18.0%;width:12.7%;height:27.5%;'></button>
-    <button class='hotspot' title='Marcus Route' onclick="startRoute('marcus')" style='left:85.2%;top:18.0%;width:12.7%;height:27.5%;'></button>
-    <button class='hotspot' title='Hiroshi Route' onclick="startRoute('hiroshi')" style='left:58.0%;top:47.4%;width:12.7%;height:27.5%;'></button>
-    <button class='hotspot' title='Tommy Route' onclick="startRoute('tommy')" style='left:71.6%;top:47.4%;width:12.7%;height:27.5%;'></button>
-    <button class='hotspot' title='Secret Kenji Route' onclick="kenjiMenuClick()" style='left:85.2%;top:47.4%;width:12.7%;height:27.5%;'></button>
-    <button class='hotspot' title='True Ending' onclick="unlockTrueEnding();showEndings();" style='left:57.6%;top:89.0%;width:13.2%;height:6.2%;'></button>
-    <button class='hotspot' title='Continue Last Save' onclick="show('saves');renderSaves()" style='left:72.3%;top:89.0%;width:12.7%;height:6.2%;'></button>
-    <button class='hotspot' title='Prologue Recap' onclick="show('about')" style='left:86.0%;top:89.0%;width:12.5%;height:6.2%;'></button>
+    <button class='hotspot' title='New Game' onclick="showNameSetup()" style='left:2.4%;top:37.0%;width:19.8%;height:7.2%;'></button>
+    <button class='hotspot' title='Load Game' onclick="show('saves');renderSaves()" style='left:2.4%;top:45.2%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' title='Routes' onclick="show('routes');renderRoutes()" style='left:2.4%;top:52.3%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' title='CG Gallery' onclick="showCGs()" style='left:2.4%;top:59.4%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' title='Music Room' onclick="GameAudio.init();GameAudio.showMusicRoom();" style='left:2.4%;top:66.5%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' title='Extras' onclick="showEndings()" style='left:2.4%;top:73.6%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' title='Settings' onclick="show('settings')" style='left:2.4%;top:80.6%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' title='Ren Route' onclick="startRoute('ren')" style='left:55.7%;top:3.2%;width:13.2%;height:41.2%;'></button>
+    <button class='hotspot' title='Harrison Route' onclick="startRoute('harrison')" style='left:69.6%;top:3.2%;width:13.6%;height:41.2%;'></button>
+    <button class='hotspot' title='Marcus Route' onclick="startRoute('marcus')" style='left:83.9%;top:3.2%;width:13.7%;height:41.2%;'></button>
+    <button class='hotspot' title='Hiroshi Route' onclick="startRoute('hiroshi')" style='left:55.7%;top:45.7%;width:13.2%;height:33.5%;'></button>
+    <button class='hotspot' title='Tommy Route' onclick="startRoute('tommy')" style='left:69.6%;top:45.7%;width:13.6%;height:33.5%;'></button>
+    <button class='hotspot' title='Secret Kenji Route' onclick="kenjiMenuClick()" style='left:83.9%;top:45.7%;width:13.7%;height:33.5%;'></button>
+    <button class='hotspot' title='True Ending' onclick="showEndings()" style='left:54.0%;top:93.0%;width:13.0%;height:6.0%;'></button>
+    <button class='hotspot' title='Continue Last Save' onclick="show('saves');renderSaves()" style='left:67.7%;top:93.0%;width:15.3%;height:6.0%;'></button>
+    <button class='hotspot' title='Prologue Recap' onclick="show('about')" style='left:83.9%;top:93.0%;width:13.7%;height:6.0%;'></button>
   
     <div class='lang-toggle menu-inner-lang-toggle' aria-label='Language Toggle'>
     <button id='langEnBtn' onclick="setLanguage('en')">EN</button>
@@ -11594,9 +11605,9 @@ function applyLanguageUI(){
 }
 function updateMenuArt(){
   const wrap=document.getElementById('menuWrap');if(!wrap)return;const L=currentLang();const unlocked=kenjiUnlocked&&kenjiUnlocked();
-  let file='assets/menu_locked_secret.jpg';
-  if(unlocked) file='assets/menu_unlocked_kenji.jpg';
-  if(L==='ja') file=unlocked?'assets/menu_locked_secret_jp.jpg':'assets/menu_unlocked_kenji_jp.jpg'; // JP menu art filenames are reversed in the uploaded asset set: locked state uses menu_unlocked_kenji_jp.jpg; unlocked state uses menu_locked_secret_jp.jpg.
+  // Filenames now match their contents in both languages: *_locked_secret* = silhouette card, *_unlocked_kenji* = Kenji card.
+  const suffix=L==='ja'?'_jp':'';
+  const file='assets/'+(unlocked?'menu_unlocked_kenji':'menu_locked_secret')+suffix+'.jpg';
   wrap.style.backgroundImage="url('"+file+"')";
 }
 
