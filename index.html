@@ -39,6 +39,8 @@ h1,h2,h3{margin:0 0 10px;color:#ffd7ec}p{line-height:1.55}.small{font-family:Ari
 .sprite.pos-center.show{transform:translateX(-50%) scale(1)}
 .sprite.pos-right{right:2%;transform:translateX(8%) scale(.85)}
 .sprite.pos-right.show{transform:translateX(0) scale(.85)}
+.sprite-layer.framed .sprite:not(.unframed){bottom:auto!important;right:auto!important;transform:none!important;max-width:none!important;object-fit:fill}
+.sprite-layer.framed .sprite.pos-left:not(.unframed),.sprite-layer.framed .sprite.pos-right:not(.unframed){transform:none!important}
 .stage-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:none;background:#0d0712;z-index:5}
 .cg-label,#cg{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .dialogue{padding:18px;background:rgba(20,10,28,.78);cursor:pointer}
@@ -438,6 +440,19 @@ html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
 
 
 #menuWrap .hotspot{margin:0!important;padding:0!important}
+.hud-hidden .status-row,.hud-hidden .hud-help{display:none!important}
+.hud-help{width:min(1000px,92vw);margin:10px auto 0;font-family:Arial,sans-serif;font-size:13px;color:#ffd7ec}
+.hud-help summary{cursor:pointer;color:var(--pink);font-weight:bold;list-style:none;display:inline-block;padding:4px 10px;border:1px solid rgba(255,176,215,.32);border-radius:999px}
+.hud-help summary::-webkit-details-marker{display:none}
+.hud-help dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0 0;padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,176,215,.25);border-radius:14px}
+.hud-help dt{color:var(--pink);font-weight:bold}.hud-help dd{margin:0}.hud-help p{grid-column:1/-1;margin:4px 0 0;opacity:.8}
+@media(max-width:720px){.hud-help dl{grid-template-columns:1fr}.hud-help dd{margin-bottom:6px}}
+.menu-live{position:absolute;z-index:3;pointer-events:none;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.32em;padding-left:.2cqw;overflow:hidden;white-space:nowrap;font-family:'Cinzel','Trajan Pro','Cormorant Garamond',Georgia,'Times New Roman',serif}
+.menu-live b{font-weight:500;letter-spacing:.07em;font-size:.8cqw;line-height:1;color:#f2cddd;text-shadow:0 0 6px rgba(255,140,190,.35)}
+.menu-live span{font-size:.68cqw;line-height:1;color:#d9bccb;letter-spacing:.02em;font-family:Georgia,'Times New Roman',serif}
+#menuWrap{container-type:size}
+body.lang-ja .menu-live b{letter-spacing:.04em;font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:.86cqw}
+body.lang-ja .menu-live span{font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:.66cqw}
 .menu-toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:200;max-width:min(420px,86vw);padding:16px 22px;border-radius:18px;background:rgba(20,9,28,.94);border:1px solid rgba(255,155,205,.55);box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 24px rgba(255,155,205,.25);color:#ffd7ec;font-family:Arial,sans-serif;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .menu-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,sans-serif}
@@ -462,23 +477,26 @@ body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,
 
 <section id='menu' class='screen'>
   <div id='menuWrap' class='menu-wrap'>
-    <button class='hotspot' title='New Game' onclick="showNameSetup()" style='left:2.4%;top:37.0%;width:19.8%;height:7.2%;'></button>
-    <button class='hotspot' title='Load Game' onclick="show('saves');renderSaves()" style='left:2.4%;top:45.2%;width:19.8%;height:5.8%;'></button>
-    <button class='hotspot' title='Routes' onclick="show('routes');renderRoutes()" style='left:2.4%;top:52.3%;width:19.8%;height:5.8%;'></button>
-    <button class='hotspot' title='CG Gallery' onclick="showCGs()" style='left:2.4%;top:59.4%;width:19.8%;height:5.8%;'></button>
-    <button class='hotspot' title='Music Room' onclick="GameAudio.init();GameAudio.showMusicRoom();" style='left:2.4%;top:66.5%;width:19.8%;height:5.8%;'></button>
-    <button class='hotspot' title='Extras' onclick="showEndings()" style='left:2.4%;top:73.6%;width:19.8%;height:5.8%;'></button>
-    <button class='hotspot' title='Settings' onclick="show('settings')" style='left:2.4%;top:80.6%;width:19.8%;height:5.8%;'></button>
-    <button class='hotspot' title='Ren Route' onclick="startRoute('ren')" style='left:55.7%;top:3.2%;width:13.2%;height:41.2%;'></button>
-    <button class='hotspot' title='Harrison Route' onclick="startRoute('harrison')" style='left:69.6%;top:3.2%;width:13.6%;height:41.2%;'></button>
-    <button class='hotspot' title='Marcus Route' onclick="startRoute('marcus')" style='left:83.9%;top:3.2%;width:13.7%;height:41.2%;'></button>
-    <button class='hotspot' title='Hiroshi Route' onclick="startRoute('hiroshi')" style='left:55.7%;top:45.7%;width:13.2%;height:33.5%;'></button>
-    <button class='hotspot' title='Tommy Route' onclick="startRoute('tommy')" style='left:69.6%;top:45.7%;width:13.6%;height:33.5%;'></button>
-    <button class='hotspot' title='Secret Kenji Route' onclick="kenjiMenuClick()" style='left:83.9%;top:45.7%;width:13.7%;height:33.5%;'></button>
-    <button class='hotspot' title='True Ending' onclick="openTrueEnding()" style='left:54.0%;top:93.0%;width:13.0%;height:6.0%;'></button>
-    <button class='hotspot' title='Continue Last Save' onclick="show('saves');renderSaves()" style='left:67.7%;top:93.0%;width:15.3%;height:6.0%;'></button>
-    <button class='hotspot' title='Prologue Recap' onclick="show('about')" style='left:83.9%;top:93.0%;width:13.7%;height:6.0%;'></button>
+    <button class='hotspot' data-menu='newGame' title='New Game' aria-label='New Game' onclick="showNameSetup()" style='left:2.4%;top:37.0%;width:19.8%;height:7.2%;'></button>
+    <button class='hotspot' data-menu='loadGame' title='Load Game' aria-label='Load Game' onclick="show('saves');renderSaves()" style='left:2.4%;top:45.2%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' data-menu='routes' title='Routes' aria-label='Routes' onclick="show('routes');renderRoutes()" style='left:2.4%;top:52.3%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' data-menu='cg' title='CG Gallery' aria-label='CG Gallery' onclick="showCGs()" style='left:2.4%;top:59.4%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' data-menu='music' title='Music Room' aria-label='Music Room' onclick="GameAudio.init();GameAudio.showMusicRoom();" style='left:2.4%;top:66.5%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' data-menu='extras' title='Extras' aria-label='Extras' onclick="showEndings()" style='left:2.4%;top:73.6%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' data-menu='settings' title='Settings' aria-label='Settings' onclick="show('settings')" style='left:2.4%;top:80.6%;width:19.8%;height:5.8%;'></button>
+    <button class='hotspot' data-menu='ren' title='Ren Route' aria-label='Ren Route' onclick="startRoute('ren')" style='left:55.7%;top:3.2%;width:13.2%;height:41.2%;'></button>
+    <button class='hotspot' data-menu='harrison' title='Harrison Route' aria-label='Harrison Route' onclick="startRoute('harrison')" style='left:69.6%;top:3.2%;width:13.6%;height:41.2%;'></button>
+    <button class='hotspot' data-menu='marcus' title='Marcus Route' aria-label='Marcus Route' onclick="startRoute('marcus')" style='left:83.9%;top:3.2%;width:13.7%;height:41.2%;'></button>
+    <button class='hotspot' data-menu='hiroshi' title='Hiroshi Route' aria-label='Hiroshi Route' onclick="startRoute('hiroshi')" style='left:55.7%;top:45.7%;width:13.2%;height:33.5%;'></button>
+    <button class='hotspot' data-menu='tommy' title='Tommy Route' aria-label='Tommy Route' onclick="startRoute('tommy')" style='left:69.6%;top:45.7%;width:13.6%;height:33.5%;'></button>
+    <button class='hotspot' data-menu='secret' title='Secret Route' aria-label='Secret Route' onclick="kenjiMenuClick()" style='left:83.9%;top:45.7%;width:13.7%;height:33.5%;'></button>
+    <button class='hotspot' data-menu='trueEnding' title='True Ending' aria-label='True Ending' onclick="openTrueEnding()" style='left:54.0%;top:93.0%;width:13.0%;height:6.0%;'></button>
+    <button class='hotspot' data-menu='continue' title='Continue Last Save' aria-label='Continue Last Save' onclick="show('saves');renderSaves()" style='left:67.7%;top:93.0%;width:15.3%;height:6.0%;'></button>
+    <button class='hotspot' data-menu='prologue' title='Prologue Recap' aria-label='Prologue Recap' onclick="show('about')" style='left:83.9%;top:93.0%;width:13.7%;height:6.0%;'></button>
   
+    <div class='menu-live' id='menuLiveTrue' aria-hidden='true' style='left:58.3%;top:93.75%;width:7.9%;height:4.45%;--bg:rgb(30,15,24)'><b></b><span></span></div>
+    <div class='menu-live' id='menuLiveContinue' aria-hidden='true' style='left:71.4%;top:93.75%;width:11.3%;height:4.45%;--bg:rgb(9,9,19)'><b></b><span></span></div>
+    <div class='menu-live' id='menuLivePrologue' aria-hidden='true' style='left:87.6%;top:93.75%;width:9.7%;height:4.45%;--bg:rgb(8,8,19)'><b></b><span></span></div>
     <div class='lang-toggle menu-inner-lang-toggle' aria-label='Language Toggle'>
     <button id='langEnBtn' onclick="setLanguage('en')">EN</button>
     <button id='langJaBtn' onclick="setLanguage('ja')">和</button>
@@ -489,7 +507,7 @@ body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,
 
 <section id='nameSetup' class='screen'><div class='panel'><h1 id='nameTitle'>New Game</h1><p id='nameIntro'>Enter the name you want the boys and friends to call the main character. Canon/default name is <b>Airi</b>.</p><input id='playerNameInput' maxlength='24' placeholder='Airi'><div><button id='nameConfirmBtn' onclick="setPlayerNameAndGo()">Confirm Name</button><button id='nameCanonBtn' class='secondary' onclick="document.getElementById('playerNameInput').value='Airi';setPlayerNameAndGo()">Use Canon Name: Airi</button><button id='nameBackBtn' class='secondary' onclick="show('menu')">Back</button></div><p id='nameNote' class='small'>This replaces visible “Airi” dialogue text with your chosen name.</p></div></section>
 <section id='routes' class='screen'><div class='panel'><h1 id='routesTitle'>Choose Your Route</h1><p id='routesIntro'>Pick a route. Each route starts with a short character opening before the choices begin.</p><div class='route-grid' id='routeGrid'></div><div id='routeCheatPrompt' class='card' style='display:none;margin-top:18px;'></div><button id='routesBackBtn' class='secondary' onclick="show('menu')">Back to Main Menu</button></div><div class='lang-toggle page-lang-toggle' aria-label='Language Toggle'><button id='routesLangEnBtn' onclick="setLanguage('en')">EN</button><button id='routesLangJaBtn' onclick="setLanguage('ja')">和</button></div></section>
-<section id='saves' class='screen'><div class='panel'><h1 id='savesTitle'>Save / Load</h1><p id='savesIntro'>20 save slots. Saves are stored in this browser with localStorage.</p><div class='slot-grid' id='saveGrid'></div><button id='savesBackBtn' class='secondary' onclick="show('menu')">Back</button></div><div class='lang-toggle page-lang-toggle' aria-label='Language Toggle'><button id='savesLangEnBtn' onclick="setLanguage('en')">EN</button><button id='savesLangJaBtn' onclick="setLanguage('ja')">和</button></div></section>
+<section id='saves' class='screen'><div class='panel'><h1 id='savesTitle'>Save / Load</h1><p id='savesIntro'>20 save slots. Saves are stored in this browser with localStorage.</p><div class='slot-grid' id='saveGrid'></div><button id='savesBackBtn' class='secondary' onclick="savesBack()">Back</button></div><div class='lang-toggle page-lang-toggle' aria-label='Language Toggle'><button id='savesLangEnBtn' onclick="setLanguage('en')">EN</button><button id='savesLangJaBtn' onclick="setLanguage('ja')">和</button></div></section>
 <section id='endings' class='screen'><div class='panel'><h1 id='endingsScreenTitle'>Unlocked Endings</h1><div class='unlock-grid' id='endingGrid'></div><button id='endingsBackBtn' class='secondary' onclick="show('menu')">Back</button></div></section>
 <section id='musicRoom' class='screen'><div class='panel'><div id='musicRoomContent'></div><button class='secondary' onclick="show('menu')" style='margin-top:1rem;'>Back to Main Menu</button></div></section>
 <section id='cgs' class='screen'><div class='panel'><h1 id='cgsScreenTitle'>Unlocked CGs</h1><p id='cgsIntro' class='small'>Play scenes to unlock route CGs, character shots, interruptions, bad endings, and secret endings.</p><div class='unlock-grid' id='cgGrid'></div><button id='cgsBackBtn' class='secondary' onclick="show('menu')">Back</button></div></section>
@@ -504,7 +522,7 @@ body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,
 <button id='settingsBackBtn' class='secondary' onclick="show('menu')">Back to Main Menu</button></div></section>
 <section id='kenjiReveal' class='screen'><div class='panel'><h1 id='kenjiRevealTitle'>Secret Route Unlocked</h1><div class='route-grid'><div class='card'><img class='route-card-img' src='assets/kenji_character_card.jpg' alt='Kenji Sato character card'><h2 id='kenjiRevealName'>Kenji Sato</h2><p><b id='kenjiRevealTags'>Quiet • Familiar • Home</b></p><p id='kenjiRevealBody'>His picture is now viewable. The secret card will stay revealed on the main menu and route select from now on.</p><button id='kenjiRevealStartBtn' onclick="startRoute('kenji')">Start Kenji Route</button><button id='kenjiRevealBackBtn' class='secondary' onclick="show('routes');renderRoutes()">Back to Routes</button></div></div></div></section>
 
-<section id='game' class='screen'><div class='status-row'><div class='stat'><b id='stat1name'>Affection</b><span id='stat1'>0</span></div><div class='stat'><b id='stat2name'>Route Stat</b><span id='stat2'>0</span></div><div class='stat'><b id='selfName'>Self Respect</b><span id='self'>0</span></div><div class='stat'><b id='gravityName'>Tommy Gravity</b><span id='gravity'>0</span></div><div class='stat'><b id='honestyName'>Tommy Honesty</b><span id='honesty'>0</span></div></div><div class='vn-stage'><div id='bg' class='bg'><img id='bgImg' class='bg-img' alt=''><div id='spriteLayer' class='sprite-layer'></div><img id='stageImg' class='stage-img' alt='Scene art'><div id='cg' class='cg-label'></div></div><div class='dialogue' onclick='advanceText()'><div id='speaker' class='name'></div><div id='line' class='text'></div></div><div id='advanceRow' class='advance-row'><button id='nextBtn' onclick='advanceText()'>Next ▸</button></div><div id='choices' class='choices'></div></div><div class='panel small'><span id='gameHint' class='small'>Tap the dialogue box or Next to advance text.</span><br><button id='gameSaveBtn' onclick="show('saves');renderSaves()">Save / Load</button><button id='gameRouteBtn' class='secondary' onclick="show('routes');renderRoutes()">Route Select</button><button id='gameMenuBtn' class='secondary' onclick="show('menu')">Main Menu</button><div class='lang-toggle game-lang-toggle' aria-label='Language Toggle'><button id='gameLangEnBtn' onclick="setLanguage('en')">EN</button><button id='gameLangJaBtn' onclick="setLanguage('ja')">和</button></div></div></section>
+<section id='game' class='screen'><details id='hudHelp' class='hud-help'><summary id='hudHelpSummary'>What do these mean?</summary><dl id='hudHelpBody'></dl></details><div class='status-row'><div class='stat'><b id='stat1name'>Affection</b><span id='stat1'>0</span></div><div class='stat'><b id='stat2name'>Route Stat</b><span id='stat2'>0</span></div><div class='stat'><b id='selfName'>Self Respect</b><span id='self'>0</span></div><div class='stat'><b id='gravityName'>Tommy Gravity</b><span id='gravity'>0</span></div><div class='stat'><b id='honestyName'>Tommy Honesty</b><span id='honesty'>0</span></div></div><div class='vn-stage'><div id='bg' class='bg'><img id='bgImg' class='bg-img' alt=''><div id='spriteLayer' class='sprite-layer'></div><img id='stageImg' class='stage-img' alt='Scene art'><div id='cg' class='cg-label'></div></div><div class='dialogue' onclick='advanceText()'><div id='speaker' class='name'></div><div id='line' class='text'></div></div><div id='advanceRow' class='advance-row'><button id='nextBtn' onclick='advanceText()'>Next ▸</button></div><div id='choices' class='choices'></div></div><div class='panel small'><span id='gameHint' class='small'>Tap the dialogue box or Next to advance text.</span><br><button id='gameSaveBtn' onclick="savesFromGame=true;show('saves');renderSaves()">Save / Load</button><button id='gameRouteBtn' class='secondary' onclick="show('routes');renderRoutes()">Route Select</button><button id='gameMenuBtn' class='secondary' onclick="show('menu')">Main Menu</button><button id='hudToggleBtn' class='secondary' onclick="toggleHud()" aria-pressed='false'>Show stats</button><div class='lang-toggle game-lang-toggle' aria-label='Language Toggle'><button id='gameLangEnBtn' onclick="setLanguage('en')">EN</button><button id='gameLangJaBtn' onclick="setLanguage('ja')">和</button></div></div></section>
 <section id='ending' class='screen'><div class='panel'><p id='endingUnlockedLabel'>Ending Unlocked</p><h1 id='endingTitle'></h1><div id='endingArt' class='ending-art'></div><div id='endingText' class='ending-copy'></div><button id='endingChooseRouteBtn' onclick="show('routes');renderRoutes()">Choose Another Route</button><button id='endingUnlockedEndingsBtn' onclick="showEndings()">Unlocked Endings</button><button id='endingUnlockedCgsBtn' onclick="showCGs()">Unlocked CGs</button><button id='endingMainMenuBtn' class='secondary' onclick="show('menu')">Main Menu</button></div></section>
 
 <script>
@@ -11594,7 +11612,7 @@ Object.assign(UI_TEXT.ja,{endingUnlockedLabel:'エンディング解放',endingC
 function currentLang(){return read('lang','en');}
 function activeData(){return currentLang()==='ja'?DATA_JA:DATA_EN;}
 function ui(k){const L=currentLang();return (UI_TEXT[L]&&UI_TEXT[L][k])||UI_TEXT.en[k]||k;}
-function setLanguage(lang){store('lang',lang==='ja'?'ja':'en');applyLanguageUI();renderRoutes();if(document.getElementById('saveGrid'))renderSaves();if(route&&scene)render();}
+function setLanguage(lang){store('lang',lang==='ja'?'ja':'en');applyLanguageUI();renderRoutes();if(document.getElementById('saveGrid'))renderSaves();if(route&&scene)redrawGameInPlace();}
 function setTextById(id,value,html=false){const el=document.getElementById(id);if(!el)return;if(html)el.innerHTML=value;else el.textContent=value;}
 function applyLanguageUI(){
   const L=currentLang();document.documentElement.lang=L==='ja'?'ja':'en';document.title=L==='ja'?'長いお別れ':'The Long Goodbye';document.body.classList.toggle('lang-ja',L==='ja');
@@ -11606,12 +11624,41 @@ function applyLanguageUI(){
   setTextById('selfName',ui('selfName'));setTextById('gravityName',ui('gravityName'));setTextById('honestyName',ui('honestyName'));setTextById('nextBtn',ui('nextBtn'));setTextById('gameHint',ui('gameHint'));setTextById('gameSaveBtn',ui('gameSaveBtn'));setTextById('gameRouteBtn',ui('gameRouteBtn'));setTextById('gameMenuBtn',ui('gameMenuBtn'));
   updateMenuArt();
 }
+const MENU_LABELS={
+  en:{newGame:'New Game',loadGame:'Load Game',routes:'Routes',cg:'CG Gallery',music:'Music Room',extras:'Extras',settings:'Settings',
+      ren:'Ren Tachibana route',harrison:'Harrison Parker route',marcus:'Marcus Cole route',hiroshi:'Hiroshi Tanaka route',tommy:'Tommy Mori route',
+      secret:'Secret route (locked)',secretOpen:'Kenji Sato route',trueEnding:'True Ending',continue:'Continue last save',prologue:'Prologue recap'},
+  ja:{newGame:'ニューゲーム',loadGame:'ロード',routes:'ルート',cg:'CGギャラリー',music:'ミュージックルーム',extras:'エクストラ',settings:'設定',
+      ren:'立花 蓮ルート',harrison:'ハリソン・パーカールート',marcus:'マーカス・コールルート',hiroshi:'田中 ひろしルート',tommy:'森 トミールート',
+      secret:'シークレットルート（未解放）',secretOpen:'佐藤 健司ルート',trueEnding:'トゥルーエンド',continue:'つづきから再開',prologue:'プロローグを振り返る'}
+};
+function latestSave(){
+  const saves=read('saves',[]);let best=null,bestI=-1;
+  (saves||[]).forEach((sv,i)=>{if(!sv)return;const t=sv.ts||Date.parse(sv.date)||0;if(!best||t>=((best.ts||Date.parse(best.date)||0)))best=sv,bestI=i;});
+  return best?{save:best,slot:bestI+1}:null;
+}
+function updateMenuLive(){
+  const ja=currentLang()==='ja';
+  const set=(id,title,cap)=>{const el=document.getElementById(id);if(!el)return;el.querySelector('b').textContent=title;el.querySelector('span').textContent=cap;};
+  const earned=read('endings',[]).some(e=>e.id===TRUE_ENDING_ID);
+  set('menuLiveTrue',ja?'トゥルーエンド':'TRUE ENDING',earned?(ja?'自分自身を選ぶ。':'Choose yourself.'):(ja?'真実を解き明かす。':'Unlock the truth.'));
+  const ls=latestSave();
+  const cap=ls?((ja?'スロット':'Slot ')+ls.slot+(ja?'・':' · ')+routeDisplayName(ls.save.route)):(ja?'セーブデータなし':'No saves yet');
+  set('menuLiveContinue',ja?'つづきから再開':'CONTINUE LAST SAVE',cap);
+  set('menuLivePrologue',ja?'プロローグを振り返る':'PROLOGUE RECAP',ja?'物語のはじまりを見る。':'Rewatch the beginning.');
+}
 function updateMenuArt(){
   const wrap=document.getElementById('menuWrap');if(!wrap)return;const L=currentLang();const unlocked=kenjiUnlocked&&kenjiUnlocked();
-  // Filenames now match their contents in both languages: *_locked_secret* = silhouette card, *_unlocked_kenji* = Kenji card.
+  // Filenames match their contents in both languages: *_locked_secret* = silhouette card, *_unlocked_kenji* = Kenji card.
   const suffix=L==='ja'?'_jp':'';
   const file='assets/'+(unlocked?'menu_unlocked_kenji':'menu_locked_secret')+suffix+'.jpg';
   wrap.style.backgroundImage="url('"+file+"')";
+  const labels=MENU_LABELS[L]||MENU_LABELS.en;
+  wrap.querySelectorAll('.hotspot[data-menu]').forEach(b=>{
+    let k=b.dataset.menu;if(k==='secret'&&unlocked)k='secretOpen';
+    const t=labels[k]||k;b.title=t;b.setAttribute('aria-label',t);
+  });
+  if(typeof TRUE_ENDING_ID!=='undefined')updateMenuLive();
 }
 
 const CG_ART = {
@@ -13984,6 +14031,8 @@ const BG_IMAGES = {
   aquarium: 'assets/bg/aquarium.png',
   university: 'assets/bg/university.png',
   riverside_night: 'assets/bg/riverside_night.png',
+  // Establishing shot for the Osaka Castle boat ride. Drop the art at this path; until then it falls back to osaka_castle.
+  osaka_castle_boat: 'assets/bg/osaka_castle_boat.png',
 };
 const SPRITE_IMAGES = {
   ren: {
@@ -14363,16 +14412,85 @@ const SCENE_LINE_SPRITES = {
 };
 
 // === SPRITE ENGINE FUNCTIONS ===
+const SPRITE_FRAMING = {"assets/sprites/friends/camille_neutral.png":[1086,941,0.3561,0.75,0.488],"assets/sprites/friends/camille_smile.png":[1086,941,0.3542,0.75,0.4871],"assets/sprites/friends/jade_neutral.png":[1086,941,0.3859,0.66,0.4843],"assets/sprites/friends/jade_smile.png":[1086,941,0.3862,0.66,0.4876],"assets/sprites/friends/tessa_neutral.png":[1086,941,0.5203,0.85,0.4328],"assets/sprites/friends/tessa_smile.png":[1086,941,0.5203,0.85,0.4273],"assets/sprites/harrison/harrison_neutral.png":[941,1086,0.1354,0.1548,0.4649],"assets/sprites/harrison/harrison_party_serious.png":[1086,941,0.3583,0.6,0.4572],"assets/sprites/harrison/harrison_party_smile.png":[1086,941,0.3262,0.6,0.4319],"assets/sprites/harrison/harrison_serious.png":[941,1086,0.1177,0.1576,0.4607],"assets/sprites/harrison/harrison_smile.png":[941,1086,0.1263,0.1683,0.4522],"assets/sprites/harrison/harrison_soft.png":[941,1086,0.1313,0.1755,0.4644],"assets/sprites/hiroshi/hiroshi_neutral.png":[941,1086,0.1157,0.1596,0.4851],"assets/sprites/hiroshi/hiroshi_sad.png":[1024,998,0.1336,0.1701,0.4683],"assets/sprites/hiroshi/hiroshi_serious.png":[1024,998,0.1218,0.1559,0.479],"assets/sprites/hiroshi/hiroshi_smile.png":[940,1086,0.1126,0.1564,0.4702],"assets/sprites/kenji/kenji_casual_neutral.png":[1086,941,0.3284,0.66,0.4498],"assets/sprites/kenji/kenji_neutral.png":[941,1086,0.1328,0.1764,0.4655],"assets/sprites/kenji/kenji_serious.png":[941,1086,0.1348,0.1683,0.4756],"assets/sprites/kenji/kenji_smile.png":[941,1086,0.1336,0.171,0.4655],"assets/sprites/kenji/kenji_soft.png":[940,1086,0.1256,0.1674,0.475],"assets/sprites/marcus/marcus_dinner_serious.png":[1086,941,0.3498,0.6,0.512],"assets/sprites/marcus/marcus_dinner_smile.png":[1086,941,0.3274,0.6,0.5285],"assets/sprites/marcus/marcus_dinner_tense.png":[1086,941,0.288,0.6,0.5092],"assets/sprites/marcus/marcus_neutral.png":[1024,998,0.1235,0.1723,0.5176],"assets/sprites/marcus/marcus_serious.png":[941,1086,0.112,0.163,0.5414],"assets/sprites/marcus/marcus_smile.png":[1024,998,0.1173,0.1643,0.5039],"assets/sprites/marcus/marcus_tense.png":[1024,998,0.0985,0.1373,0.5479],"assets/sprites/ren/ren_casual_neutral.png":[1086,941,0.3619,0.62,0.4595],"assets/sprites/ren/ren_casual_serious.png":[1086,941,0.35,0.62,0.4797],"assets/sprites/ren/ren_casual_smile.png":[1086,941,0.3437,0.62,0.4622],"assets/sprites/ren/ren_casual_soft.png":[1086,941,0.3683,0.62,0.4733],"assets/sprites/ren/ren_home_neutral.png":[1086,941,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_serious.png":[1086,941,0.3744,0.5,0.4825],"assets/sprites/ren/ren_neutral.png":[1024,998,0.2142,0.2835,0.4731],"assets/sprites/ren/ren_sad.png":[1024,998,0.221,0.2845,0.4785],"assets/sprites/ren/ren_serious.png":[1024,998,0.2335,0.2796,0.4771],"assets/sprites/ren/ren_smile.png":[1024,998,0.2047,0.2845,0.4673],"assets/sprites/ren/ren_soft.png":[1024,998,0.2118,0.2816,0.458],"assets/sprites/ren/ren_surprised.png":[1024,998,0.2266,0.2825,0.4731],"assets/sprites/tommy/tommy_flustered.png":[940,1086,0.1321,0.1444,0.4803],"assets/sprites/tommy/tommy_neutral.png":[940,1086,0.1111,0.1368,0.4729],"assets/sprites/tommy/tommy_nice_neutral.png":[1086,941,0.2185,0.42,0.448],"assets/sprites/tommy/tommy_nice_playful.png":[1086,941,0.2489,0.42,0.4494],"assets/sprites/tommy/tommy_nice_smile.png":[1086,941,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_soft.png":[1086,941,0.2442,0.42,0.4544],"assets/sprites/tommy/tommy_playful.png":[941,1086,0.1097,0.1713,0.4309],"assets/sprites/tommy/tommy_sad.png":[941,1086,0.1327,0.1666,0.4575],"assets/sprites/tommy/tommy_serious.png":[941,1086,0.1359,0.1703,0.4825],"assets/sprites/tommy/tommy_smile.png":[941,1086,0.117,0.159,0.4586],"assets/sprites/tommy/tommy_soft.png":[941,1086,0.1229,0.1619,0.4485],"assets/sprites/tommy/tommy_tense.png":[941,1086,0.1189,0.1476,0.4559]}; // [width,height,eyeLine,headHeight,headCenterX]: measured per sprite, verified against the eye-line target
+// === FRAMING MODES ===
+// torso:        dialogue default. Per-sprite crop so every face sits on the same eye line at the same size.
+// wide:         establishing shot. Full figure (or no figure) so the place reads.
+// illustration: CG scenes (stageImg). Always shown whole, never cropped, whatever is being said over them.
+const FRAMING_TARGET = {
+  one: {eye:.30, head:.36, x:{center:.5, left:.5, right:.5}},
+  two: {eye:.31, head:.30, x:{center:.5, left:.30, right:.70}}
+};
+const FRAMING_MAX_UPSCALE = 1.8;
+const FRAMING_HEAD_MAX = .55;       // a face never takes more than this much of the frame     // never blow a sprite up past this, so large screens stay sharp
+// Per-scene overrides: { mode:'wide' } for a whole scene.
+const SCENE_FRAMING = {};
+// Establishing shots: the listed lines show the background wide with nobody posed in it, then the
+// scene drops back to torso-up for the conversation.
+const SCENE_ESTABLISHING = {
+  tommy_castle_boat: {bg:'osaka_castle_boat', fallbackBg:'osaka_castle', lines:[0]}
+};
+let currentStagingSig = '';
+function stagingFor(sc, idx){
+  const pres=SCENE_PRESENTATION[sc]; if(!pres) return null;
+  let sprites=pres.sprites||[];
+  const ls=SCENE_LINE_SPRITES[sc];
+  if(ls){let best=-1;Object.keys(ls).forEach(k=>{const n=Number(k);if(n<=idx&&n>best)best=n;});if(best>=0)sprites=ls[String(best)];}
+  let bg=pres.bg, fallbackBg=null, mode=(SCENE_FRAMING[sc]&&SCENE_FRAMING[sc].mode)||'torso';
+  const est=SCENE_ESTABLISHING[sc];
+  if(est&&est.lines.includes(idx)){bg=est.bg;fallbackBg=est.fallbackBg||null;sprites=[];mode='wide';}
+  return {bg,fallbackBg,sprites,mode};
+}
+function applyStaging(st, force){
+  if(!st) return;
+  const sig=JSON.stringify(st);
+  if(!force && sig===currentStagingSig) return;
+  currentStagingSig=sig;
+  setBgImage(st.bg, st.fallbackBg);
+  const layer=document.getElementById('spriteLayer');
+  if(layer){layer.classList.toggle('framed',st.mode==='torso');layer.dataset.mode=st.mode;}
+  renderSprites(st.sprites);
+}
+function layoutSprites(){
+  const layer=document.getElementById('spriteLayer');
+  if(!layer||!layer.classList.contains('framed'))return;
+  const W=layer.clientWidth,H=layer.clientHeight;if(!W||!H)return;
+  const imgs=[...layer.querySelectorAll('img.sprite')];
+  const T=imgs.length>1?FRAMING_TARGET.two:FRAMING_TARGET.one;
+  imgs.forEach(img=>{
+    const m=SPRITE_FRAMING[img.dataset.src];
+    if(!m){img.classList.add('unframed');return;}
+    const [iw,ih,eye,head,cx]=m;
+    let k=T.head/head;                                   // sprite height in stage heights
+    k=Math.min(k,FRAMING_MAX_UPSCALE*ih/H);              // quality cap
+    let top=T.eye-eye*k;
+    if(top+k<1){                                         // would float above the bottom edge
+      const k2=(1-T.eye)/(1-eye);                        // grow until it reaches the bottom, eye line kept
+      if(k2*head<=FRAMING_HEAD_MAX){k=k2;top=T.eye-eye*k;}
+      else{k=Math.max(Math.min(FRAMING_HEAD_MAX/head,k2),1);top=1-k;} // tight close-up art: show as drawn
+    }
+    const hpx=k*H,wpx=hpx*iw/ih;
+    const x=(T.x[img.dataset.pos]||.5)*W-cx*wpx;
+    img.style.height=hpx+'px';img.style.width=wpx+'px';img.style.top=(top*H)+'px';img.style.left=x+'px';
+  });
+}
+(function(){
+  const start=()=>{const bg=document.getElementById('bg');if(bg&&window.ResizeObserver)new ResizeObserver(()=>layoutSprites()).observe(bg);};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 function getScenePresentation(sceneName) {
   return SCENE_PRESENTATION[sceneName] || null;
 }
-function setBgImage(bgKey) {
+function setBgImage(bgKey, fallbackKey) {
   const bgImg = document.getElementById('bgImg');
   if (!bgImg) return;
   if (bgKey && BG_IMAGES[bgKey]) {
     bgImg.src = BG_IMAGES[bgKey];
     bgImg.style.display = 'block';
-    bgImg.onerror = function(){ this.style.display='none'; };
+    bgImg.onerror = function(){
+      if (fallbackKey && BG_IMAGES[fallbackKey] && !this.src.endsWith(BG_IMAGES[fallbackKey])) { this.src = BG_IMAGES[fallbackKey]; return; }
+      this.style.display='none';
+    };
   } else {
     bgImg.removeAttribute('src');
     bgImg.style.display = 'none';
@@ -14390,10 +14508,13 @@ function renderSprites(sprites) {
     const exprKey = sp.outfit ? sp.outfit + '_' + sp.expr : sp.expr;
     const src = SPRITE_IMAGES[sp.id] && SPRITE_IMAGES[sp.id][exprKey];
     if (!src) return;
+    img.dataset.src = src; img.dataset.pos = sp.pos || 'center';
+    img.onload = layoutSprites;
     img.src = src;
     img.alt = sp.id + '_' + sp.expr;
     img.onerror = function(){ this.remove(); };
     layer.appendChild(img);
+    layoutSprites();
     // Trigger entrance animation
     requestAnimationFrame(() => { requestAnimationFrame(() => { img.classList.add('show'); }); });
   });
@@ -14404,6 +14525,7 @@ function clearStage() {
   const stageImg = document.getElementById('stageImg');
   if (bgImg) { bgImg.removeAttribute('src'); bgImg.style.display='none'; }
   if (layer) { layer.innerHTML=''; layer.style.display='none'; }
+  currentStagingSig='';
   if (stageImg) { stageImg.removeAttribute('src'); stageImg.style.display='none'; }
 }
 function setScenePresentation(sceneName) {
@@ -14413,19 +14535,15 @@ function setScenePresentation(sceneName) {
     clearStage();
     return false;
   }
-  // Sprite mode: hide CG layer, show bg + sprites
+  // Sprite mode: hide CG layer, show bg + sprites framed for the current line
   const stageImg = document.getElementById('stageImg');
   if (stageImg) { stageImg.removeAttribute('src'); stageImg.style.display='none'; }
-  setBgImage(pres.bg);
-  renderSprites(pres.sprites);
+  applyStaging(stagingFor(sceneName, lineIndex), true);
   return true;
 }
 function updateSpritesForLine() {
-  // Check for per-line sprite changes
-  const lineSprites = SCENE_LINE_SPRITES[scene];
-  if (lineSprites && lineSprites[String(lineIndex)]) {
-    renderSprites(lineSprites[String(lineIndex)]);
-  }
+  // Re-stage only when the line's staging actually changes (expression swap, establishing shot ending)
+  applyStaging(stagingFor(scene, lineIndex), false);
 }
 function dimSpritesForSpeaker(speakerName) {
   // Dim sprites that aren't the current speaker
@@ -15732,6 +15850,7 @@ let lineIndex = 0;
 let typingDone = true;
 let typingTimer = null;
 let currentFullText = "";
+let awaitingChoice = false; // true while the choice buttons for the current scene are on screen
 
 function store(k,v){localStorage.setItem('tlg_clean_'+k,JSON.stringify(v));}
 function read(k,d){try{const v=localStorage.getItem('tlg_clean_'+k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -15835,9 +15954,10 @@ function updateStageForLine(){
   const key = sceneLineAssetKey() || routeStartArtKey();
   if(key){setStageArt(key);unlockCG(assetTitle(key));}
 }
-function startType(text){
+function startType(text,opts){
+  opts=opts||{};
   clearTimeout(typingTimer);
-  updateStageForLine();
+  if(!opts.skipStage)updateStageForLine();
   const p=resolveLinePresentation(text);
   const speakerEl=document.getElementById('speaker');
   if(isNarrationSpeaker(p.speaker)){speakerEl.textContent='';speakerEl.classList.add('hidden');}
@@ -15846,19 +15966,36 @@ function startType(text){
   if(shouldRepeatSpeakerInDialogue(p.speaker,body,p.hadExplicitSpeaker))body=p.speaker+': '+body;
   body=displayText(body.replace(/^[:：]\s*/,'').trim());
   currentFullText=body;typingDone=false;
-  const el=document.getElementById('line');el.classList.add('typing');el.textContent='';let i=0;
+  const el=document.getElementById('line');
+  keepControlsInView();
+  if(opts.instant){el.classList.remove('typing');el.textContent=currentFullText;typingDone=true;return;}
+  el.classList.add('typing');el.textContent='';let i=0;
   function tick(){if(i>=currentFullText.length){typingDone=true;el.classList.remove('typing');return;}el.textContent+=currentFullText[i++];GameAudio.playSFX('blip');typingTimer=setTimeout(tick,14);}
   tick();
 }
 function completeTyping(){clearTimeout(typingTimer);document.getElementById('line').textContent=currentFullText;document.getElementById('line').classList.remove('typing');typingDone=true;}
-function showChoices(){
-  GameAudio.playSFX('choice');
+function showChoices(opts){
+  opts=opts||{};
+  awaitingChoice=true;
+  if(!opts.silent)GameAudio.playSFX('choice');
   const s=activeData()[route].scenes[scene];const box=document.getElementById('choices');box.innerHTML='';
   (s[3]||[]).forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=displayText(c[0]);b.onclick=()=>go(c[1],c[2]||{},i);box.appendChild(b);});
   document.getElementById('advanceRow').style.display='none';
   const img=document.getElementById('stageImg');if(img&&img.getAttribute('src'))img.style.display='block';
+  keepControlsInView();
 }
-function advanceText(){if(!route||!scene)return;if(!typingDone){completeTyping();return;}lineIndex++;if(lineIndex<lineParts.length)startType(lineParts[lineIndex]);else showChoices();}
+// Small screens: never make the player hunt below the fold for Next or the last choice.
+function keepControlsInView(){
+  const game=document.getElementById('game');if(!game||!game.classList.contains('active'))return;
+  requestAnimationFrame(()=>{
+    const box=document.getElementById('choices');const row=document.getElementById('advanceRow');
+    const target=(box&&box.lastElementChild&&awaitingChoice)?box.lastElementChild:row;
+    if(!target||target.offsetParent===null)return;
+    const r=target.getBoundingClientRect();
+    if(r.bottom>window.innerHeight-8||r.top<0)target.scrollIntoView({block:'end',behavior:'smooth'});
+  });
+}
+function advanceText(){if(!route||!scene)return;if(awaitingChoice)return;if(!typingDone){completeTyping();return;}lineIndex++;if(lineIndex<lineParts.length)startType(lineParts[lineIndex]);else showChoices();}
 
 function fadeOutStage(callback){
   const bg=document.getElementById('bg');
@@ -15872,8 +16009,10 @@ function fadeInStage(){
   if(!bg)return;
   bg.style.opacity='1';
 }
-function render(){
+function render(opts){
+  opts=opts||{};
   const D=activeData();const s=D[route].scenes[scene];if(!s){alert('Missing scene: '+scene);return;}
+  awaitingChoice=false;clearTimeout(typingTimer);
   GameAudio.playSFX('transition');
   const mood=GameAudio.getSceneMood(scene,route);GameAudio.playBGM(mood,scene);
   unlockCG(s[0]);
@@ -15882,16 +16021,88 @@ function render(){
   document.getElementById('stat1').textContent=stats.a||0;document.getElementById('stat2').textContent=stats.b||0;document.getElementById('self').textContent=stats.self||0;document.getElementById('gravity').textContent=stats.gravity||0;document.getElementById('honesty').textContent=stats.honesty||0;
   const meta=currentLang()==='ja'?(routeMetaJA[route]||D[route].meta):D[route].meta;document.getElementById('stat1name').textContent=meta[0];document.getElementById('stat2name').textContent=meta[1];
   document.getElementById('bg').className='bg';
+  updateHudUI();
   document.getElementById('choices').innerHTML='';document.getElementById('advanceRow').style.display='flex';
   lineParts=splitVNText(s[2]);lineIndex=0;
+  const restoring=opts.restore===true;
+  if(restoring)lineIndex=Math.max(0,Math.min(Number(opts.lineIndex)||0,lineParts.length-1));
+  if(restoring&&opts.awaitingChoice)lineIndex=lineParts.length-1;
   fadeOutStage(function(){
     // Try sprite presentation first; fall back to CG system
     if(!setScenePresentation(scene)){
       setStageArt(cover || (SCENE_ASSETS[scene]||[])[0] || '');
+      if(restoring)restoreCGForLine();
     }
-    startType(lineParts[0]);
+    startType(lineParts[lineIndex],{instant:restoring});
+    if(restoring&&opts.awaitingChoice)showChoices({silent:true});
     fadeInStage();
   });
+}
+// Restoring mid-scene: show the latest line-specific CG at or before the current line.
+function restoreCGForLine(){
+  const map=SCENE_LINE_ASSETS[scene]||{};let best=-1;
+  Object.keys(map).forEach(k=>{const n=Number(k);if(n<=lineIndex&&n>best)best=n;});
+  const key=best>=0?map[String(best)]:null;
+  if(key&&CG_ART[key])setStageArt(key);
+}
+// Language switch mid-scene: redraw the same line (or the same pending choice) in the new language.
+// Never advances, restarts, replays SFX, or touches stats/flags/unlocks.
+function redrawGameInPlace(){
+  if(!route||!scene)return;
+  const D=activeData();const s=D[route]&&D[route].scenes[scene];if(!s)return;
+  clearTimeout(typingTimer);
+  const meta=currentLang()==='ja'?(routeMetaJA[route]||D[route].meta):D[route].meta;
+  document.getElementById('stat1name').textContent=meta[0];document.getElementById('stat2name').textContent=meta[1];
+  lineParts=splitVNText(s[2]);
+  if(awaitingChoice)lineIndex=lineParts.length-1;
+  else lineIndex=Math.max(0,Math.min(lineIndex,lineParts.length-1));
+  startType(lineParts[lineIndex],{instant:true,skipStage:true});
+  if(awaitingChoice)showChoices({silent:true});
+  else{document.getElementById('choices').innerHTML='';document.getElementById('advanceRow').style.display='flex';}
+  if(typeof updateHudUI==='function')updateHudUI();
+}
+
+// === OPTIONAL STATS HUD ===
+// A display preference only (never a route flag). First-time players start with it hidden so the
+// dialogue and art lead; anyone who has reached an ending starts with it shown for replay.
+const HUD_HELP={
+  en:{title:'What do these mean?',foot:'Meters move with your choices. No single number decides the story.',
+    route:{ren:['How close Airi and Ren are growing.','How much they can rely on each other’s word.'],
+      harrison:['Whether Airi lets Harrison’s steadiness in.','How calm this feels next to the chaos she’s used to.'],
+      marcus:['The chemistry and heat between them.','Whether that heat is becoming something two adults can live with.'],
+      hiroshi:['How much his charm is working on her.','How clearly she sees what this really is.'],
+      tommy:['How warm things are between Airi and Tommy.','How clearly Tommy says what he means.'],
+      kenji:['How safe Airi feels with Kenji.','The small feelings slowly building between them.']},
+    self:'How much Airi is choosing herself.',gravity:'How strongly Tommy is still pulling at her, on any route.',honesty:'How much honesty there is between Airi and Tommy.',
+    show:'Show stats',hide:'Hide stats'},
+  ja:{title:'メーターの意味',foot:'メーターは選択によって動きます。ひとつの数字だけで物語が決まるわけではありません。',
+    route:{ren:['アイリと蓮の距離がどれだけ縮まっているか。','お互いの言葉をどれだけ信じられるか。'],
+      harrison:['ハリソンの誠実さを、アイリが受け入れられているか。','慣れた混乱に比べて、この関係がどれだけ穏やかか。'],
+      marcus:['ふたりの間の引力と熱。','その熱が、大人ふたりで続けられる関係に育っているか。'],
+      hiroshi:['彼の魅力がどれだけアイリに効いているか。','これが本当は何なのか、アイリがどれだけ見えているか。'],
+      tommy:['アイリとトミーの間のぬくもり。','トミーが本心をどれだけ言葉にしているか。'],
+      kenji:['健司といて、アイリがどれだけ安心できるか。','ゆっくり育っていく小さな想い。']},
+    self:'アイリがどれだけ自分自身を選べているか。',gravity:'どのルートにいても、トミーがどれだけアイリを引き寄せているか。',honesty:'アイリとトミーの間に、どれだけ正直さがあるか。',
+    show:'ステータスを表示',hide:'ステータスを隠す'}
+};
+function hudVisible(){
+  const pref=read('pref_hud',null);
+  if(pref==='show')return true;if(pref==='hide')return false;
+  return read('endings',[]).length>0;
+}
+function toggleHud(){store('pref_hud',hudVisible()?'hide':'show');updateHudUI();}
+function updateHudUI(){
+  const game=document.getElementById('game');if(!game)return;
+  const on=hudVisible();const L=currentLang()==='ja'?'ja':'en';const T=HUD_HELP[L];
+  game.classList.toggle('hud-hidden',!on);
+  const btn=document.getElementById('hudToggleBtn');if(btn){btn.textContent=on?T.hide:T.show;btn.setAttribute('aria-pressed',on?'true':'false');}
+  const sum=document.getElementById('hudHelpSummary');if(sum)sum.textContent=T.title;
+  const body=document.getElementById('hudHelpBody');
+  if(body&&route){
+    const D=activeData();const meta=L==='ja'?(routeMetaJA[route]||D[route].meta):D[route].meta;const r=T.route[route]||['',''];
+    const rows=[[meta[0],r[0]],[meta[1],r[1]],[ui('selfName'),T.self],[ui('gravityName'),T.gravity],[ui('honestyName'),T.honesty]];
+    body.innerHTML=rows.map(([k,v])=>'<dt>'+escapeHtml(displayText(k))+'</dt><dd>'+escapeHtml(displayText(v))+'</dd>').join('')+'<p class="small">'+escapeHtml(T.foot)+'</p>';
+  }
 }
 function startRoute(r){
   const D=activeData();if(!D[r]){alert('Missing route: '+r);return;}
@@ -16036,7 +16247,7 @@ function showCheatUnlockPopup(){
     '<button onclick="document.getElementById(\'cheatUnlockPopup\').remove()">'+(ja?'閉じる':'Close')+'</button></div>';
 }
 
-const TRUE_ENDING_ID='END_TOMMY_TRUE';
+var TRUE_ENDING_ID='END_TOMMY_TRUE';
 function openTrueEnding(){
   const ja=currentLang()==='ja';
   const earned=read('endings',[]).find(e=>e.id===TRUE_ENDING_ID);
@@ -16078,8 +16289,10 @@ function renderRoutes(){
   if(cp){if(cheatUnlocked()){cp.style.display='block';cp.innerHTML='<h3>'+escapeHtml(ui('routeCheatTitle'))+'</h3><p>'+escapeHtml(ui('routeCheatBody'))+'</p><button onclick="showCheatCodeScreen()">'+escapeHtml(ui('enterCode'))+'</button>';}else{cp.style.display='none';cp.innerHTML='';}}
 }
 function renderSaves(){let saves=read('saves',Array(20).fill(null));let g=document.getElementById('saveGrid');if(!g)return;g.innerHTML='';for(let i=0;i<20;i++){let s=saves[i];let d=document.createElement('div');d.className='slot '+(!s?'empty':'');d.innerHTML=s?'<b>'+ui('slotLabel')+' '+(i+1)+'</b><p>'+escapeHtml(routeDisplayName(s.route))+'<br>'+ui('playerLabel')+': '+escapeHtml(s.playerName||'Airi')+'<br>'+escapeHtml(s.scene)+'<br>'+escapeHtml(s.date)+'</p>':'<b>'+ui('slotLabel')+' '+(i+1)+'</b><p>'+ui('emptySlot')+'</p>';d.innerHTML+='<button onclick="saveSlot('+i+')">'+ui('saveButton')+'</button>'+(s?'<button onclick="loadSlot('+i+')">'+ui('loadButton')+'</button><button class="secondary" onclick="clearSlot('+i+')">'+ui('clearButton')+'</button>':'');g.appendChild(d);}}
-function saveSlot(i){if(!route||!scene){alert(ui('startBeforeSave'));return}let saves=read('saves',Array(20).fill(null));saves[i]={route,scene,stats:{...stats},playerName:playerName(),date:new Date().toLocaleString()};store('saves',saves);renderSaves();}
-function loadSlot(i){let s=read('saves',Array(20).fill(null))[i];if(!s)return;route=s.route;scene=s.scene;stats=s.stats||{a:0,b:0,self:0,gravity:0,honesty:0,tommyRisk:0};if(s.playerName)store('playerName',s.playerName);show('game');render();}
+let savesFromGame=false;
+function savesBack(){const back=savesFromGame&&route&&scene;savesFromGame=false;show(back?'game':'menu');}
+function saveSlot(i){if(!route||!scene){alert(ui('startBeforeSave'));return}let saves=read('saves',Array(20).fill(null));saves[i]={v:2,route,scene,lineIndex,awaitingChoice,stats:{...stats},playerName:playerName(),date:new Date().toLocaleString(),ts:Date.now()};store('saves',saves);renderSaves();}
+function loadSlot(i){let s=read('saves',Array(20).fill(null))[i];if(!s)return;savesFromGame=false;route=s.route;scene=s.scene;stats=s.stats||{a:0,b:0,self:0,gravity:0,honesty:0,tommyRisk:0};if(s.playerName)store('playerName',s.playerName);show('game');if(typeof s.lineIndex==='number')render({restore:true,lineIndex:s.lineIndex,awaitingChoice:!!s.awaitingChoice});else render();}
 function clearSlot(i){let saves=read('saves',Array(20).fill(null));saves[i]=null;store('saves',saves);renderSaves();}
 function showEndings(){let arr=read('endings',[]);let g=document.getElementById('endingGrid');g.innerHTML=arr.length?'':'<p>'+ui('noEndings')+'</p>';arr.forEach(x=>{if(x.id&&ENDING_COPY[x.id]){const src=currentLang()==='ja'?(ENDING_COPY_JA[x.id]||ENDING_COPY[x.id]):ENDING_COPY[x.id];x={...x,title:displayText(src[0]),text:displayText(src[1])};}let keys=(x.assets&&x.assets.length?x.assets:(END_ASSETS[x.title]||[])).filter(k=>CG_ART[k]);let thumb=keys.length?'<img class="cg-thumb" src="'+CG_ART[keys[0]]+'" alt="'+escapeHtml(x.title)+'">':'';let d=document.createElement('div');d.className='card';d.innerHTML=thumb+'<h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml(String(x.text||'').split(/\n\s*\n/)[0])+'</p>';g.appendChild(d);});show('endings');}
 function showCGs(){let unlocked=read('cgs',[]);let g=document.getElementById('cgGrid');g.innerHTML='';GALLERY_ORDER.forEach(item=>{const k=item.key;const title=assetTitle(k);const isUnlocked=unlocked.includes(title)||unlocked.includes(item.title)||ROUTE_COVER && Object.values(ROUTE_COVER).includes(k);let d=document.createElement('div');d.className='card';d.innerHTML=isUnlocked?'<img class="cg-thumb" src="'+CG_ART[k]+'" alt="'+escapeHtml(title)+'"><h3>'+escapeHtml(title)+'</h3><p class="small">'+escapeHtml(ASSET_META[k]?.route||'')+'</p>':'<div class="cg-thumb locked">'+ui('lockedCg')+'</div><h3>'+escapeHtml(title)+'</h3><p class="small">'+ui('lockedCgNote')+'</p>';g.appendChild(d);});if(!g.children.length)g.innerHTML='<p>'+ui('noCgs')+'</p>';show('cgs');}
@@ -16368,7 +16581,7 @@ document.addEventListener('DOMContentLoaded',()=>{applyLanguageUI();renderRoutes
     const choiceButtons=choicesBox?choicesBox.querySelectorAll('button.choice'):[];
     if(e.key===' '||e.key==='Enter'){
       e.preventDefault();
-      if(choiceButtons.length>0){choiceButtons[0].click();}
+      if(choiceButtons.length>0){const f=document.querySelector('#choices button.choice:focus');(f||choiceButtons[0]).click();}
       else{advanceText();}
     }else if(e.key==='ArrowUp'&&choiceButtons.length>1){
       e.preventDefault();
