@@ -11654,6 +11654,10 @@ function currentLang(){return read('lang','en');}
     CUT.forEach(k=>{const s=sc[k];if(!s)return;const parts=String(s[2]).split(/\n\s*\n/);
       if(parts.length>1&&/^(Narration|ナレーション)[:：]/.test(parts[parts.length-1].trim())){parts.pop();s[2]=parts.join('\n\n');}});}});
 })();
+// === HARRISON AFTER-PARTY BEAT (Dec 14) ===
+(function(){const add={en:"After the party, they end up at his place. Candles. Two glasses of wine nobody finishes.\n\n",ja:"パーティーのあと、二人は彼の部屋に戻る。キャンドル。誰も飲み干さないワインが二杯。\n\n"};
+  [[DATA_EN,'en'],[DATA_JA,'ja']].forEach(([D,L])=>{const sc=D&&D.harrison&&D.harrison.scenes;if(sc&&sc.harrison_job_offer)sc.harrison_job_offer[2]=add[L]+sc.harrison_job_offer[2];});
+})();
 // === QUIET FRIENDSHIP SCENES (Dec 14) ===
 // The friendship was real: he showed up, and he took care of her without making it about him.
 (function(){
@@ -11751,6 +11755,7 @@ function updateMenuArt(){
 }
 
 const CG_ART = {
+  "harrison_after_party_kiss": "assets/harrison_after_party_kiss.jpg",
   "tommy_riverside_walk": "assets/tommy_riverside_walk.jpg",
   "marcus_bittersweet_apart": "assets/marcus_bittersweet_apart.jpg",
   "tommy_route_opening_piano": "assets/tommy_route_opening_piano.jpg",
@@ -11947,6 +11952,11 @@ const CG_ART = {
   "route_start_kenji": "assets/route_start_kenji.jpg"
 };
 const ASSET_META = {
+  "harrison_after_party_kiss": {
+    "title": "Harrison · After the party",
+    "route": "Harrison Route",
+    "file": "harrison_after_party_kiss.jpg"
+  },
   "tommy_riverside_walk": {
     "title": "Tommy · Riverside walk",
     "route": "Tommy Route",
@@ -13515,10 +13525,7 @@ const SCENE_LINE_ASSETS = {
     "0": "harrison_white_party_latest",
     "6": "harrison_white_roses_latest"
   },
-  "harrison_job_offer": {
-    "0": "harrison_job_offer_airi_laptop",
-    "13": "harrison_job_offer_apartment_before_email"
-  },
+  "harrison_job_offer": {"0": "harrison_after_party_kiss", "1": "harrison_job_offer_airi_laptop", "14": "harrison_job_offer_apartment_before_email"},
   "tommy_karaoke": {
     "0": "tommy_karaoke_lilac_latest",
     "4": "tommy_hep5_karaoke_lilac"
@@ -14248,6 +14255,11 @@ function dimSpritesForSpeaker(speakerName) {
 }
 
 const GALLERY_ORDER = [
+  {
+    "key": "harrison_after_party_kiss",
+    "title": "Harrison · After the party",
+    "route": "Harrison Route"
+  },
   {
     "key": "tommy_riverside_walk",
     "title": "Tommy · Riverside walk",
