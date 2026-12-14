@@ -11646,6 +11646,14 @@ function currentLang(){return read('lang','en');}
     }
   });
 })();
+// === TRIMMED ENDING LINES (Dec 14) ===
+// Repetitive or meta closing narration removed; each scene now ends on the line before it.
+(function(){
+  const CUT=["ren_text_room_smile", "ren_ferris_confession_shy", "marcus_game_flirt", "marcus_game_define", "hiroshi_prince_why", "hiroshi_speed_fun", "ren_osaka_castle_day", "ren_tommy_bridal_cg", "ren_kyoto", "ren_sukiyaki_gift", "ren_motorcycle_hold_tight", "ren_festival_invite", "harrison_park_guarded", "ren_osaka_karaoke_day", "harrison_park_tease", "marcus_dinner_practical", "ren_kyoto_apologize"];
+  [DATA_EN,DATA_JA].forEach(D=>{for(const rt in D){const sc=D[rt]&&D[rt].scenes;if(!sc)continue;
+    CUT.forEach(k=>{const s=sc[k];if(!s)return;const parts=String(s[2]).split(/\n\s*\n/);
+      if(parts.length>1&&/^(Narration|ナレーション)[:：]/.test(parts[parts.length-1].trim())){parts.pop();s[2]=parts.join('\n\n');}});}});
+})();
 // === QUIET FRIENDSHIP SCENES (Dec 14) ===
 // The friendship was real: he showed up, and he took care of her without making it about him.
 (function(){
