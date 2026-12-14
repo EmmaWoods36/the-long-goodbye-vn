@@ -11610,6 +11610,21 @@ const UI_TEXT = {
 Object.assign(UI_TEXT.en,{endingUnlockedLabel:'Ending Unlocked',endingChooseRouteBtn:'Choose Another Route',endingUnlockedEndingsBtn:'Unlocked Endings',endingUnlockedCgsBtn:'Unlocked CGs',endingMainMenuBtn:'Main Menu',endingsBackBtn:'Back to Main Menu',endingsScreenTitle:'Unlocked Endings',kenjiLockedHint:'Finish the other five routes to reveal this one ({n}/5).',cheatStillLocked:'This file is still locked.',cheatWrongCode:'That code does not open this file.'});
 Object.assign(UI_TEXT.ja,{endingUnlockedLabel:'エンディング解放',endingChooseRouteBtn:'別のルートを選ぶ',endingUnlockedEndingsBtn:'解放済みエンディング',endingUnlockedCgsBtn:'解放済みCG',endingMainMenuBtn:'メインメニュー',endingsBackBtn:'メインメニューへ戻る',endingsScreenTitle:'解放済みエンディング',kenjiLockedHint:'他の5ルートをクリアすると解放されます（{n}/5）。',cheatStillLocked:'このファイルはまだ開けません。',cheatWrongCode:'そのコードではこのファイルは開きません。'});
 function currentLang(){return read('lang','en');}
+
+// === TRUE ENDING SCENE (the manga's ending) ===
+// Airi on the beach on her birthday. Tommy was blocked long before; she reflects and has her cake.
+// Every path that reaches END_TOMMY_TRUE now plays this scene first.
+(function(){
+  const SCENE='tommy_true_beach';
+  const copy={
+    en:['True Ending · The Beach','Narration',"The beach is nearly empty this early.\n\nA man walking his dog. Two kids chasing gulls they will never catch. Me, on the sand, with a white bakery box on my knees and my shoes off.\n\nIt is my birthday.\n\nMy phone sits beside me, quiet.\n\nI blocked him months ago. No speech. No last message. I just pressed the button one ordinary Tuesday and went back to my life.\n\nIf he's trying to reach me today, I wouldn't know. That's the point.\n\nThe waves come in. The waves go out.\n\nAnd because it's my birthday, and the sea is loud enough to think over, I let myself remember all of it.\n\nTrips he planned like dates and called something else. Strangers who saw a couple, and the way he let them. A dinner table where everyone already knew my name. Songs he played instead of saying anything. A hand held in the dark and let go in the light. A man who made everything mean something except the one thing I asked.\n\nAll of it happened. None of it was a lie.\n\nIt just never became something I could stand on.\n\nI used to think the ending would hurt more than this.\n\nI open the box.\n\nA whole strawberry shortcake. Not a slice. The whole thing, my name piped across the top in pink.\n\nThe woman at the counter asked if it was for a party.\n\nI said yes.\n\nI push one candle into the cream and light it on the third try, cupping the flame against the wind.\n\nNobody sings.\n\nI close my eyes and make a wish.\n\nIt's mine.\n\nThen I blow it out, take the first bite straight from the middle, and watch the tide come in.",[['Stay a little longer.','END_TOMMY_TRUE',{}]]],
+    ja:['トゥルーエンド・海辺','Narration',"浜辺には、この時間ほとんど人がいない。\n\n犬の散歩をしている男の人。絶対に捕まえられないカモメを追いかける子どもたち。そして、砂の上に座る私。膝の上には白いケーキの箱。靴は脱いである。\n\n今日は私の誕生日。\n\nスマホは隣で静かにしている。\n\n彼をブロックしたのは、もう何か月も前のことだ。長い言葉も、最後のメッセージもない。ある普通の火曜日にボタンを押して、そのまま自分の生活に戻った。\n\nもし今日、彼が連絡しようとしていても、私には分からない。それでいい。\n\n波が寄せて、波が引く。\n\n誕生日だから。そして海の音が、考えごとをするのにちょうどいい大きさだから。私は全部を思い出すことにする。\n\nデートみたいに計画して、別の名前で呼んだ旅行。私たちを恋人だと思った知らない人たちと、それを訂正しなかった彼。みんながもう私の名前を知っていた食卓。言葉の代わりに弾いてくれた曲。暗闇では握られて、明るい場所では離された手。何もかもに意味を持たせるくせに、私が聞いたたったひとつのことにだけは答えをくれなかった人。\n\n全部、本当にあったこと。嘘はひとつもなかった。\n\nただ、それが私の立てる場所になることは、一度もなかった。\n\n終わりは、もっと痛いものだと思っていた。\n\n私は箱を開ける。\n\nいちごのショートケーキ。ひと切れじゃない。ホールまるごと。上には、ピンクのクリームで私の名前。\n\nお店の人に「パーティー用ですか？」と聞かれた。\n\n私は「はい」と答えた。\n\nクリームにろうそくを一本立てて、三回目でやっと火がつく。風から炎を手で守る。\n\n誰も歌わない。\n\n目を閉じて、願いごとをする。\n\nそれは、私だけのもの。\n\nそれから火を吹き消して、真ん中からひと口食べて、潮が満ちてくるのを眺める。",[['もう少しここにいる。','END_TOMMY_TRUE',{}]]]
+  };
+  [[DATA_EN,'en'],[DATA_JA,'ja']].forEach(([D,L])=>{
+    if(!D||!D.tommy)return;const sc=D.tommy.scenes;sc[SCENE]=copy[L];
+    ['tommy_spiral','tommy_planetarium','tommy_festival_walk'].forEach(k=>{(sc[k]&&sc[k][3]||[]).forEach(c=>{if(c[1]==='END_TOMMY_TRUE')c[1]=SCENE;});});
+  });
+})();
 function activeData(){return currentLang()==='ja'?DATA_JA:DATA_EN;}
 function ui(k){const L=currentLang();return (UI_TEXT[L]&&UI_TEXT[L][k])||UI_TEXT.en[k]||k;}
 function setLanguage(lang){store('lang',lang==='ja'?'ja':'en');applyLanguageUI();renderRoutes();if(document.getElementById('saveGrid'))renderSaves();if(route&&scene)redrawGameInPlace();}
