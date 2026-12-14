@@ -50,7 +50,7 @@ h1,h2,h3{margin:0 0 10px;color:#ffd7ec}p{line-height:1.55}.small{font-family:Ari
 .choices{display:grid;gap:10px;padding:0 18px 18px;background:rgba(20,10,28,.78)}
 .choice{width:100%;text-align:left;border-radius:16px;background:rgba(255,255,255,.09);box-shadow:none;color:var(--light)}
 .advance-row{padding:0 18px 18px;background:rgba(20,10,28,.78);display:flex;justify-content:flex-end}
-.advance-row button{min-width:130px}.text.typing::after{content:'▋';animation:blink .85s infinite;color:var(--pink)}
+.advance-row button{min-width:130px}.advance-row{gap:8px;align-items:center}.advance-row{flex-wrap:wrap;row-gap:8px}.advance-row .vn-tool{min-width:0!important;width:auto!important;flex:0 0 auto;padding:9px 11px!important;font-size:.8rem;line-height:1.1;white-space:nowrap}.advance-row #nextBtn{min-width:88px;flex:0 1 auto}.advance-row .vn-tool[aria-pressed='true']{background:var(--pink);color:#1a0d22}#nextBtn{margin-left:auto}#logOverlay{position:fixed;inset:0;z-index:9999;background:rgba(10,5,16,.88);display:none;align-items:center;justify-content:center;padding:16px}#logOverlay.open{display:flex}#logPanel{background:#1d0f27;border:1px solid rgba(255,170,220,.35);border-radius:16px;max-width:720px;width:100%;max-height:86vh;display:flex;flex-direction:column}#logPanel h3{margin:0;padding:16px 18px 8px}#logList{overflow-y:auto;padding:0 18px 12px;flex:1}#logList p{margin:0 0 12px;line-height:1.5}#logList b{color:var(--pink);display:block;font-size:.85rem}#logList .log-choice{color:var(--soft);font-style:italic}#logPanel .log-foot{padding:10px 18px 16px;display:flex;justify-content:flex-end}.text.typing::after{content:'▋';animation:blink .85s infinite;color:var(--pink)}
 @keyframes blink{50%{opacity:0}}
 .cg-thumb{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,186,223,.45);display:block;margin-bottom:10px;background:#0d0712}
 .cg-thumb.locked{display:grid;place-items:center;min-height:150px;color:#f9d7ea;font-size:14px;letter-spacing:.04em;filter:grayscale(1);opacity:.45;background:linear-gradient(135deg,#34203f,#1f1527,#4c3057)}
@@ -491,7 +491,7 @@ body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,
     <button class='hotspot' data-menu='tommy' title='Tommy Route' aria-label='Tommy Route' onclick="startRoute('tommy')" style='left:69.6%;top:45.7%;width:13.6%;height:33.5%;'></button>
     <button class='hotspot' data-menu='secret' title='Secret Route' aria-label='Secret Route' onclick="kenjiMenuClick()" style='left:83.9%;top:45.7%;width:13.7%;height:33.5%;'></button>
     <button class='hotspot' data-menu='trueEnding' title='True Ending' aria-label='True Ending' onclick="openTrueEnding()" style='left:54.0%;top:93.0%;width:13.0%;height:6.0%;'></button>
-    <button class='hotspot' data-menu='continue' title='Continue Last Save' aria-label='Continue Last Save' onclick="show('saves');renderSaves()" style='left:67.7%;top:93.0%;width:15.3%;height:6.0%;'></button>
+    <button class='hotspot' data-menu='continue' title='Continue Last Save' aria-label='Continue Last Save' onclick="continueLastSave()" style='left:67.7%;top:93.0%;width:15.3%;height:6.0%;'></button>
     <button class='hotspot' data-menu='prologue' title='Prologue Recap' aria-label='Prologue Recap' onclick="show('about')" style='left:83.9%;top:93.0%;width:13.7%;height:6.0%;'></button>
   
     <div class='menu-live' id='menuLiveTrue' aria-hidden='true' style='left:58.3%;top:93.75%;width:7.9%;height:4.45%;--bg:rgb(30,15,24)'><b></b><span></span></div>
@@ -522,7 +522,7 @@ body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,
 <button id='settingsBackBtn' class='secondary' onclick="show('menu')">Back to Main Menu</button></div></section>
 <section id='kenjiReveal' class='screen'><div class='panel'><h1 id='kenjiRevealTitle'>Secret Route Unlocked</h1><div class='route-grid'><div class='card'><img class='route-card-img' src='assets/kenji_character_card.jpg' alt='Kenji Sato character card'><h2 id='kenjiRevealName'>Kenji Sato</h2><p><b id='kenjiRevealTags'>Quiet • Familiar • Home</b></p><p id='kenjiRevealBody'>His picture is now viewable. The secret card will stay revealed on the main menu and route select from now on.</p><button id='kenjiRevealStartBtn' onclick="startRoute('kenji')">Start Kenji Route</button><button id='kenjiRevealBackBtn' class='secondary' onclick="show('routes');renderRoutes()">Back to Routes</button></div></div></div></section>
 
-<section id='game' class='screen'><details id='hudHelp' class='hud-help'><summary id='hudHelpSummary'>What do these mean?</summary><dl id='hudHelpBody'></dl></details><div class='status-row'><div class='stat'><b id='stat1name'>Affection</b><span id='stat1'>0</span></div><div class='stat'><b id='stat2name'>Route Stat</b><span id='stat2'>0</span></div><div class='stat'><b id='selfName'>Self Respect</b><span id='self'>0</span></div><div class='stat'><b id='gravityName'>Tommy Gravity</b><span id='gravity'>0</span></div><div class='stat'><b id='honestyName'>Tommy Honesty</b><span id='honesty'>0</span></div></div><div class='vn-stage'><div id='bg' class='bg'><img id='bgImg' class='bg-img' alt=''><div id='spriteLayer' class='sprite-layer'></div><img id='stageImg' class='stage-img' alt='Scene art'><div id='cg' class='cg-label'></div></div><div class='dialogue' onclick='advanceText()'><div id='speaker' class='name'></div><div id='line' class='text'></div></div><div id='advanceRow' class='advance-row'><button id='nextBtn' onclick='advanceText()'>Next ▸</button></div><div id='choices' class='choices'></div></div><div class='panel small'><span id='gameHint' class='small'>Tap the dialogue box or Next to advance text.</span><br><button id='gameSaveBtn' onclick="savesFromGame=true;show('saves');renderSaves()">Save / Load</button><button id='gameRouteBtn' class='secondary' onclick="show('routes');renderRoutes()">Route Select</button><button id='gameMenuBtn' class='secondary' onclick="show('menu')">Main Menu</button><button id='hudToggleBtn' class='secondary' onclick="toggleHud()" aria-pressed='false'>Show stats</button><div class='lang-toggle game-lang-toggle' aria-label='Language Toggle'><button id='gameLangEnBtn' onclick="setLanguage('en')">EN</button><button id='gameLangJaBtn' onclick="setLanguage('ja')">和</button></div></div></section>
+<div id='logOverlay' role='dialog' aria-modal='true' onclick="if(event.target===this)closeLog()"><div id='logPanel'><h3 id='logTitle'>Text Log</h3><div id='logList'></div><div class='log-foot'><button id='logCloseBtn' onclick='closeLog()'>Close</button></div></div></div><section id='game' class='screen'><details id='hudHelp' class='hud-help'><summary id='hudHelpSummary'>What do these mean?</summary><dl id='hudHelpBody'></dl></details><div class='status-row'><div class='stat'><b id='stat1name'>Affection</b><span id='stat1'>0</span></div><div class='stat'><b id='stat2name'>Route Stat</b><span id='stat2'>0</span></div><div class='stat'><b id='selfName'>Self Respect</b><span id='self'>0</span></div><div class='stat'><b id='gravityName'>Tommy Gravity</b><span id='gravity'>0</span></div><div class='stat'><b id='honestyName'>Tommy Honesty</b><span id='honesty'>0</span></div></div><div class='vn-stage'><div id='bg' class='bg'><img id='bgImg' class='bg-img' alt=''><div id='spriteLayer' class='sprite-layer'></div><img id='stageImg' class='stage-img' alt='Scene art'><div id='cg' class='cg-label'></div></div><div class='dialogue' onclick='advanceText()'><div id='speaker' class='name'></div><div id='line' class='text'></div></div><div id='advanceRow' class='advance-row'><button id='logBtn' class='secondary vn-tool' onclick='openLog()'>Log</button><button id='autoBtn' class='secondary vn-tool' onclick="toggleVnMode('auto')" aria-pressed='false'>Auto</button><button id='skipBtn' class='secondary vn-tool' onclick="toggleVnMode('skip')" aria-pressed='false'>Skip</button><button id='nextBtn' onclick='advanceText()'>Next ▸</button></div><div id='choices' class='choices'></div></div><div class='panel small'><span id='gameHint' class='small'>Tap the dialogue box or Next to advance text.</span><br><button id='gameSaveBtn' onclick="savesFromGame=true;show('saves');renderSaves()">Save / Load</button><button id='gameRouteBtn' class='secondary' onclick="show('routes');renderRoutes()">Route Select</button><button id='gameMenuBtn' class='secondary' onclick="show('menu')">Main Menu</button><button id='hudToggleBtn' class='secondary' onclick="toggleHud()" aria-pressed='false'>Show stats</button><div class='lang-toggle game-lang-toggle' aria-label='Language Toggle'><button id='gameLangEnBtn' onclick="setLanguage('en')">EN</button><button id='gameLangJaBtn' onclick="setLanguage('ja')">和</button></div></div></section>
 <section id='ending' class='screen'><div class='panel'><p id='endingUnlockedLabel'>Ending Unlocked</p><h1 id='endingTitle'></h1><div id='endingArt' class='ending-art'></div><div id='endingText' class='ending-copy'></div><button id='endingChooseRouteBtn' onclick="show('routes');renderRoutes()">Choose Another Route</button><button id='endingUnlockedEndingsBtn' onclick="showEndings()">Unlocked Endings</button><button id='endingUnlockedCgsBtn' onclick="showCGs()">Unlocked CGs</button><button id='endingMainMenuBtn' class='secondary' onclick="show('menu')">Main Menu</button></div></section>
 
 <script>
@@ -11646,6 +11646,51 @@ function currentLang(){return read('lang','en');}
     }
   });
 })();
+// === QUIET FRIENDSHIP SCENES (Dec 14) ===
+// The friendship was real: he showed up, and he took care of her without making it about him.
+(function(){
+  const add={en:{sick:["Tommy Route · Soup and Milk Tea", "Narration", "The week after karaoke, Airi gets sick.\n\nNot dramatic sick. Just the kind that turns her apartment into a nest of tissues and makes answering messages feel like a part-time job.\n\nShe stops replying. To everyone. Tommy included.\n\nOn the third day, she finally types something.\n\nAiri: Sorry I disappeared. I've been sick, and I kind of needed to not talk to anyone.\n\nThe typing bubble appears almost right away.\n\nTommy: You don't need to apologize for taking care of yourself.\n\nTommy: Are you eating?\n\nAiri: Define eating.\n\nAn hour later, the doorbell rings. Nobody is there.\n\nJust a convenience-store bag hanging from the doorknob. Soup, still warm. A bottle of royal milk tea. A box of tissues, the soft kind.\n\nHer phone buzzes.\n\nTommy: I didn't want to make you talk. Feel better.\n\nNarration: This was the part nobody understood when I tried to explain him. He was never just the almost. He was also the soup on the doorknob. That is what made him so hard to put down.", [["Send him a picture of the empty soup.", "tommy_mie_drive", {"a": 6, "gravity": 6}], ["Thank him and mean it.", "tommy_mie_drive", {"honesty": 6, "a": 4}], ["Remind yourself kindness is not a promise.", "tommy_mie_drive", {"self": 8}]]],castle:"Airi gets to the station early, half expecting a text that says something came up.\n\nIt never comes. Tommy is already by the ticket gate, holding two bottles of tea like he has been waiting a while.\n\n"},ja:{sick:["トミールート・スープとミルクティー", "Narration", "カラオケの翌週、アイリは体調を崩す。\n\n大げさな病気じゃない。ただ、部屋がティッシュの巣になって、メッセージに返信するのがバイトみたいに感じるくらいの。\n\n彼女は返信をやめる。誰にも。トミーにも。\n\n三日目、やっと文字を打つ。\n\nアイリ：急に連絡しなくなってごめん。体調崩してて、ちょっと誰とも話したくなかった。\n\n入力中の吹き出しが、すぐに現れる。\n\nトミー：自分のことを大事にしてただけでしょ。謝らなくていいよ。\n\nトミー：ちゃんと食べてる？\n\nアイリ：「食べる」の定義による。\n\n一時間後、インターホンが鳴る。誰もいない。\n\nドアノブに、コンビニの袋がかかっているだけ。まだ温かいスープ。ロイヤルミルクティーのペットボトル。柔らかいほうのティッシュ。\n\nスマホが震える。\n\nトミー：話させたくなかったから。お大事に。\n\nナレーション：彼のことを説明しようとしても、誰もこの部分をわかってくれなかった。彼はただの「あと少し」じゃなかった。ドアノブにかかったスープでもあった。だから、手放すのがあんなに難しかった。", [["空になったスープの写真を送る。", "tommy_mie_drive", {"a": 6, "gravity": 6}], ["心から感謝を伝える。", "tommy_mie_drive", {"honesty": 6, "a": 4}], ["優しさは約束じゃないと自分に言い聞かせる。", "tommy_mie_drive", {"self": 8}]]],castle:"アイリは早めに駅に着く。「急用ができた」というメッセージが来るのを、半分覚悟しながら。\n\nそんなメッセージは来ない。トミーはもう改札のそばにいて、お茶を二本持っている。しばらく待っていたみたいに。\n\n"}};
+  [[DATA_EN,'en'],[DATA_JA,'ja']].forEach(([D,L])=>{
+    if(!D||!D.tommy)return;const sc=D.tommy.scenes,A=add[L];
+    sc.tommy_sick_day=A.sick;
+    ['tommy_karaoke_romantic','tommy_karaoke_silly','tommy_karaoke_safe'].forEach(k=>{(sc[k]&&sc[k][3]||[]).forEach(c=>{if(c[1]==='tommy_mie_drive')c[1]='tommy_sick_day';});});
+    if(sc.tommy_osaka_castle)sc.tommy_osaka_castle[2]=A.castle+sc.tommy_osaka_castle[2];
+  });
+})();
+// === VN CONVENIENCES (Dec 14): text log, Auto, Skip, and a fixed per-scene choice order ===
+// Choice order is shuffled once per scene (seeded by the scene key), so it is stable across
+// language switches, saves and replays, but the "good" answer is no longer always first.
+function choiceOrder(key,n){const idx=[...Array(n).keys()];let h=2166136261;for(const ch of String(key)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
+  const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296;};
+  for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}return idx;}
+let vnLog=[];let vnMode=null;let vnTypedAt=0;let vnLastAdvance=0;
+function pushLog(entry){const last=vnLog[vnLog.length-1];if(last&&last.text===entry.text&&!!last.choice===!!entry.choice)return;vnLog.push(entry);if(vnLog.length>300)vnLog.shift();}
+function openLog(){const L=document.getElementById('logList');L.innerHTML='';
+  if(!vnLog.length)L.innerHTML='<p>'+escapeHtml(ui('logEmpty'))+'</p>';
+  vnLog.forEach(e=>{const p=document.createElement('p');if(e.choice){p.className='log-choice';p.textContent='▸ '+e.text;}else{if(e.speaker){const b=document.createElement('b');b.textContent=e.speaker;p.appendChild(b);}p.appendChild(document.createTextNode(e.text));}L.appendChild(p);});
+  setVnMode(null);document.getElementById('logOverlay').classList.add('open');L.scrollTop=L.scrollHeight;}
+function closeLog(){document.getElementById('logOverlay').classList.remove('open');}
+function setVnMode(m){vnMode=m;['auto','skip'].forEach(k=>{const b=document.getElementById(k+'Btn');if(b)b.setAttribute('aria-pressed',String(vnMode===k));});vnLastAdvance=0;}
+function toggleVnMode(m){setVnMode(vnMode===m?null:m);}
+(function(){
+  const _startType=startType;startType=function(text,opts){_startType(text,opts);const p=resolveLinePresentation(text);pushLog({speaker:isNarrationSpeaker(p.speaker)?'':displayText(p.speaker),text:currentFullText});vnTypedAt=0;};
+  const _go=go;go=function(next,d,idx){try{const c=activeData()[route].scenes[scene][3][idx];if(c)pushLog({choice:true,text:displayText(c[0])});}catch(e){}return _go(next,d,idx);};
+  const _startRoute=startRoute;startRoute=function(r){vnLog=[];setVnMode(null);return _startRoute(r);};
+  const _loadSlot=loadSlot;loadSlot=function(i){vnLog=[];setVnMode(null);return _loadSlot(i);};
+  const _show=show;show=function(id){if(id!=='game')setVnMode(null);closeLog();return _show(id);};
+  const _alu=applyLanguageUI;applyLanguageUI=function(){const r=_alu.apply(this,arguments);try{setTextById('logBtn',ui('logBtn'));setTextById('autoBtn',ui('autoBtn'));setTextById('skipBtn',ui('skipBtn'));setTextById('logTitle',ui('logTitle'));setTextById('logCloseBtn',ui('logClose'));}catch(e){}return r;};
+  Object.assign(UI_TEXT.en,{logBtn:'Log',autoBtn:'Auto',skipBtn:'Skip',logTitle:'Text Log',logClose:'Close',logEmpty:'Nothing yet.'});
+  Object.assign(UI_TEXT.ja,{logBtn:'ログ',autoBtn:'オート',skipBtn:'スキップ',logTitle:'テキストログ',logClose:'閉じる',logEmpty:'まだ何もありません。'});
+  setInterval(function(){
+    if(!vnMode)return;const game=document.getElementById('game');if(!game||!game.classList.contains('active')){setVnMode(null);return;}
+    if(awaitingChoice||sceneTransitioning||!route||!scene)return;const now=Date.now();
+    if(vnMode==='skip'){if(now-vnLastAdvance<110)return;vnLastAdvance=now;if(!typingDone)completeTyping();advanceText();return;}
+    if(!typingDone){vnTypedAt=0;return;}
+    if(!vnTypedAt){vnTypedAt=now;return;}
+    const wait=1000+Math.min(3500,currentFullText.length*28);
+    if(now-vnTypedAt>=wait){vnTypedAt=0;advanceText();}
+  },80);
+})();
 function activeData(){return currentLang()==='ja'?DATA_JA:DATA_EN;}
 function ui(k){const L=currentLang();return (UI_TEXT[L]&&UI_TEXT[L][k])||UI_TEXT.en[k]||k;}
 function setLanguage(lang){store('lang',lang==='ja'?'ja':'en');applyLanguageUI();renderRoutes();if(document.getElementById('saveGrid'))renderSaves();if(route&&scene)redrawGameInPlace();}
@@ -11702,109 +11747,41 @@ const CG_ART = {
   "tommy_route_opening_piano": "assets/tommy_route_opening_piano.jpg",
   "harrison_good_ending_couch_reading": "assets/harrison_good_ending_couch_reading.jpg",
   "tommy_festival_handhold_walk": "assets/tommy_festival_handhold_walk.jpg",
-  "a_cozy_bistro_evening_atmosphere": "assets/a_cozy_bistro_evening_atmosphere.jpg",
-  "a_cozy_evening_offering_sukiyaki_dinner": "assets/a_cozy_evening_offering_sukiyaki_dinner.jpg",
-  "a_large_collage_grid_of_portrait_style_illustrat": "assets/a_large_collage_grid_of_portrait_style_illustrat.jpg",
-  "a_romantic_afternoon_walk_through_the_park": "assets/a_romantic_afternoon_walk_through_the_park.jpg",
   "a_romantic_moment_in_a_mall": "assets/a_romantic_moment_in_a_mall.jpg",
   "a_tense_dinner_in_the_city": "assets/a_tense_dinner_in_the_city.jpg",
-  "a_warm_moment_in_the_city": "assets/a_warm_moment_in_the_city.jpg",
   "aquarium_tunnel_stroll_with_a_serene_gaze": "assets/aquarium_tunnel_stroll_with_a_serene_gaze.jpg",
-  "calm_professional_in_hospital_corridor": "assets/calm_professional_in_hospital_corridor.jpg",
-  "campus_festival_invitation_on_a_sunny_day": "assets/campus_festival_invitation_on_a_sunny_day.jpg",
-  "candlelit_kiss_in_a_cozy_apartment": "assets/candlelit_kiss_in_a_cozy_apartment.jpg",
-  "casual_elegance_in_a_gallery_setting": "assets/casual_elegance_in_a_gallery_setting.jpg",
-  "casual_gamer_vibe_character_portrait": "assets/casual_gamer_vibe_character_portrait.jpg",
-  "cherry_blossoms_and_tender_hearts": "assets/cherry_blossoms_and_tender_hearts.jpg",
-  "chocolates_at_the_doorstep": "assets/chocolates_at_the_doorstep.jpg",
   "confident_elegance_in_neutral_tones": "assets/confident_elegance_in_neutral_tones.jpg",
   "confident_style_in_casual_streetwear": "assets/confident_style_in_casual_streetwear.jpg",
-  "contemplating_the_city_lights": "assets/contemplating_the_city_lights.jpg",
-  "contemplating_the_night_in_luxury": "assets/contemplating_the_night_in_luxury.jpg",
-  "contemplation_in_dark_elegance": "assets/contemplation_in_dark_elegance.jpg",
   "contemplative_evening_dinner_in_the_city": "assets/contemplative_evening_dinner_in_the_city.jpg",
   "contemplative_evening_in_a_modern_workspace": "assets/contemplative_evening_in_a_modern_workspace.jpg",
-  "contemplative_night_in_the_city": "assets/contemplative_night_in_the_city.jpg",
-  "contemplative_night_in_urban_solitude": "assets/contemplative_night_in_urban_solitude.jpg",
-  "contemplative_night_ride_in_the_city": "assets/contemplative_night_ride_in_the_city.jpg",
-  "cozy_dinner_under_city_lights": "assets/cozy_dinner_under_city_lights.jpg",
-  "cozy_evening_coffee_shop_moment": "assets/cozy_evening_coffee_shop_moment.jpg",
-  "cozy_evening_cuddle_in_soft_light": "assets/cozy_evening_cuddle_in_soft_light.jpg",
-  "cozy_evening_in_a_modern_apartment": "assets/cozy_evening_in_a_modern_apartment.jpg",
-  "cozy_evening_with_city_views": "assets/cozy_evening_with_city_views.jpg",
   "cozy_game_night_in_city_apartment": "assets/cozy_game_night_in_city_apartment.jpg",
   "cozy_game_night_in_city_lights": "assets/cozy_game_night_in_city_lights.jpg",
   "cozy_game_night_in_the_city": "assets/cozy_game_night_in_the_city.jpg",
   "cozy_game_night_with_a_city_view": "assets/cozy_game_night_with_a_city_view.jpg",
-  "cozy_night_in_a_warm_kitchen": "assets/cozy_night_in_a_warm_kitchen.jpg",
-  "cozy_portrait_of_a_relaxed_man": "assets/cozy_portrait_of_a_relaxed_man.jpg",
-  "cozy_study_date_in_warm_lights": "assets/cozy_study_date_in_warm_lights.jpg",
-  "doctor_in_hospital_corridor_at_night": "assets/doctor_in_hospital_corridor_at_night.jpg",
   "elegant_evening_shopping_ambiance": "assets/elegant_evening_shopping_ambiance.jpg",
-  "emotional_moment_at_minoo_station": "assets/emotional_moment_at_minoo_station.jpg",
-  "evening_conversation_on_the_veranda": "assets/evening_conversation_on_the_veranda.jpg",
   "festival_romance_by_the_motorcycle": "assets/festival_romance_by_the_motorcycle.jpg",
   "golden_hour_romance_in_the_mall": "assets/golden_hour_romance_in_the_mall.jpg",
-  "golden_hour_stroll_by_the_river": "assets/golden_hour_stroll_by_the_river.jpg",
-  "golden_hour_stroll_in_the_park": "assets/golden_hour_stroll_in_the_park.jpg",
-  "intimate_cafe_conversation_at_night": "assets/intimate_cafe_conversation_at_night.jpg",
   "intimate_dinner_with_city_view": "assets/intimate_dinner_with_city_view.jpg",
-  "inviting_sunset_in_a_music_room": "assets/inviting_sunset_in_a_music_room.jpg",
   "karaoke_vibes_in_a_cozy_lounge": "assets/karaoke_vibes_in_a_cozy_lounge.jpg",
-  "kyoto_station_vibes_with_motorcycle_rider": "assets/kyoto_station_vibes_with_motorcycle_rider.jpg",
   "lonely_night_in_the_city": "assets/lonely_night_in_the_city.jpg",
-  "melancholic_evening_in_a_cozy_room": "assets/melancholic_evening_in_a_cozy_room.jpg",
-  "modern_streetwear_portrait_in_digital_art": "assets/modern_streetwear_portrait_in_digital_art.jpg",
   "noir_vibes_in_osaka_alley": "assets/noir_vibes_in_osaka_alley.jpg",
-  "quiet_evening_by_the_veranda": "assets/quiet_evening_by_the_veranda.jpg",
   "quiet_study_in_warm_light": "assets/quiet_study_in_warm_light.jpg",
   "rainy_evening_at_the_train_station": "assets/rainy_evening_at_the_train_station.jpg",
   "rainy_night_at_kyoto_station": "assets/rainy_night_at_kyoto_station.jpg",
   "rainy_night_at_the_train_station": "assets/rainy_night_at_the_train_station.jpg",
-  "rainy_night_embrace_in_the_car": "assets/rainy_night_embrace_in_the_car.jpg",
   "rainy_night_in_the_city": "assets/rainy_night_in_the_city.jpg",
-  "rainy_night_romance_in_the_city": "assets/rainy_night_romance_in_the_city.jpg",
   "romantic_city_night_out": "assets/romantic_city_night_out.jpg",
-  "romantic_city_night_stroll": "assets/romantic_city_night_stroll.jpg",
   "romantic_dinner_with_city_lights": "assets/romantic_dinner_with_city_lights.jpg",
   "romantic_dinner_with_city_view": "assets/romantic_dinner_with_city_view.jpg",
-  "romantic_dinner_with_city_views": "assets/romantic_dinner_with_city_views.jpg",
-  "romantic_evening_at_the_doorstep": "assets/romantic_evening_at_the_doorstep.jpg",
   "romantic_evening_by_the_riverside": "assets/romantic_evening_by_the_riverside.jpg",
-  "romantic_evening_in_a_blooming_garden": "assets/romantic_evening_in_a_blooming_garden.jpg",
-  "romantic_evening_in_a_cozy_apartment": "assets/romantic_evening_in_a_cozy_apartment.jpg",
   "romantic_gaming_night_in_cozy_light": "assets/romantic_gaming_night_in_cozy_light.jpg",
   "romantic_gaming_night_in_the_city": "assets/romantic_gaming_night_in_the_city.jpg",
-  "romantic_garden_party_glow": "assets/romantic_garden_party_glow.jpg",
-  "romantic_kiss_under_cherry_blossoms": "assets/romantic_kiss_under_cherry_blossoms.jpg",
-  "romantic_night_drive_in_the_city": "assets/romantic_night_drive_in_the_city.jpg",
   "romantic_night_out_in_the_city": "assets/romantic_night_out_in_the_city.jpg",
-  "romantic_night_under_cherry_blossoms": "assets/romantic_night_under_cherry_blossoms.jpg",
-  "romantic_night_under_the_rain": "assets/romantic_night_under_the_rain.jpg",
-  "romantic_stroll_in_an_elegant_gallery": "assets/romantic_stroll_in_an_elegant_gallery.jpg",
-  "romantic_stroll_in_the_city_park": "assets/romantic_stroll_in_the_city_park.jpg",
-  "romantic_stroll_under_city_lights": "assets/romantic_stroll_under_city_lights.jpg",
-  "romantic_sunset_by_the_beach": "assets/romantic_sunset_by_the_beach.jpg",
-  "romantic_sunset_in_the_music_room": "assets/romantic_sunset_in_the_music_room.jpg",
-  "romantic_sunset_ride_on_the_ferris_wheel": "assets/romantic_sunset_ride_on_the_ferris_wheel.jpg",
-  "romantic_surprise_at_the_doorstep": "assets/romantic_surprise_at_the_doorstep.jpg",
-  "romantic_twilight_ferris_wheel_encounter": "assets/romantic_twilight_ferris_wheel_encounter.jpg",
-  "romantic_twilight_stroll_by_cherry_blossoms": "assets/romantic_twilight_stroll_by_cherry_blossoms.jpg",
-  "romantic_wedding_in_a_japanese_garden": "assets/romantic_wedding_in_a_japanese_garden.jpg",
   "seaside_sunset_and_shared_dango": "assets/seaside_sunset_and_shared_dango.jpg",
-  "serene_city_nightscape_portrait": "assets/serene_city_nightscape_portrait.jpg",
-  "serene_night_on_a_city_rooftop": "assets/serene_night_on_a_city_rooftop.jpg",
   "serene_sunset_riverside_reflection": "assets/serene_sunset_riverside_reflection.jpg",
   "stylish_young_man_in_upscale_mall": "assets/stylish_young_man_in_upscale_mall.jpg",
-  "sunset_stroll_by_the_harbor": "assets/sunset_stroll_by_the_harbor.jpg",
   "sunset_stroll_with_dango_at_sea": "assets/sunset_stroll_with_dango_at_sea.jpg",
   "tense_dinner_in_a_dimly_lit_city_apartment": "assets/tense_dinner_in_a_dimly_lit_city_apartment.jpg",
-  "tense_evening_in_the_city": "assets/tense_evening_in_the_city.jpg",
-  "unexpected_visitor_with_a_gift_bag": "assets/unexpected_visitor_with_a_gift_bag.jpg",
-  "urban_night_vibes_with_a_noir_twist": "assets/urban_night_vibes_with_a_noir_twist.jpg",
-  "warm_nighttime_portrait_in_cozy_apartment": "assets/warm_nighttime_portrait_in_cozy_apartment.jpg",
-  "house_in_hyogo_wedding": "assets/house_in_hyogo_wedding.jpg",
-  "house_in_hyogo_home": "assets/house_in_hyogo_home.jpg",
   "the_long_goodbye_main_menu": "assets/the_long_goodbye_main_menu.jpg",
   "secret_route_locked_card": "assets/secret_route_locked_card.jpg",
   "secret_route_locked_card_jp": "assets/secret_route_locked_card_jp.jpg",
@@ -11812,11 +11789,9 @@ const CG_ART = {
   "kenji_character_card": "assets/kenji_character_card.jpg",
   "menu_locked_secret": "assets/menu_locked_secret.jpg",
   "menu_unlocked_kenji": "assets/menu_unlocked_kenji.jpg",
-  "route_ren": "assets/route_ren.jpg",
   "route_harrison": "assets/route_harrison.jpg",
   "route_marcus": "assets/route_marcus.jpg",
   "route_hiroshi": "assets/route_hiroshi.jpg",
-  "route_tommy": "assets/route_tommy.jpg",
   "route_kenji": "assets/route_kenji.jpg",
   "route_hiroshi_card": "assets/route_hiroshi_card__webp.jpg",
   "route_harrison_card": "assets/route_harrison_card__webp.jpg",
@@ -11856,7 +11831,6 @@ const CG_ART = {
   "kenji_riverside_kiss_good_ending": "assets/kenji_riverside_kiss_good_ending.jpg",
   "tommy_music_room": "assets/tommy_music_room.jpg",
   "ren_sukiyaki_dinner": "assets/ren_sukiyaki_dinner.jpg",
-  "tommy_confession_riverside": "assets/tommy_confession_riverside.jpg",
   "tommy_confession_cozy_room": "assets/tommy_confession_cozy_room.jpg",
   "tommy_doorway_gift": "assets/tommy_doorway_gift.jpg",
   "tommy_true_ending_beach": "assets/tommy_true_ending_beach.jpg",
@@ -11908,7 +11882,6 @@ const CG_ART = {
   "tommy_hidden_after_festival_kiss": "assets/tommy_hidden_after_festival_kiss.jpg",
   "tommy_ise_jingu_entrance_latest": "assets/tommy_ise_jingu_entrance_latest.jpg",
   "harrison_white_roses_latest": "assets/harrison_white_roses_latest.jpg",
-  "ren_festival_girlfriend_latest": "assets/ren_festival_girlfriend_latest.jpg",
   "tommy_arcade_cheek_kiss_hidden": "assets/tommy_arcade_cheek_kiss_hidden.jpg",
   "tommy_festival_solo_yukata_awake": "assets/tommy_festival_solo_yukata_awake.jpg",
   "harrison_white_party_latest": "assets/harrison_white_party_latest.jpg",
@@ -11917,7 +11890,6 @@ const CG_ART = {
   "tommy_karaoke_lilac_latest": "assets/tommy_karaoke_lilac_latest.jpg",
   "harrison_job_offer_apartment_before_email": "assets/harrison_job_offer_apartment_before_email.jpg",
   "tommy_arcade_bull_bridal_ren_interruption": "assets/tommy_arcade_bull_bridal_ren_interruption.jpg",
-  "tommy_ise_jingu_solo_cream_sweater": "assets/tommy_ise_jingu_solo_cream_sweater.jpg",
   "tommy_hep5_arcade_buttons_couple": "assets/tommy_hep5_arcade_buttons_couple.jpg",
   "tommy_planetarium_bg": "assets/tommy_planetarium_bg.jpg",
   "ren_motorcycle_after_tommy_station": "assets/ren_motorcycle_after_tommy_station.jpg",
@@ -11943,7 +11915,6 @@ const CG_ART = {
   "kenji_final_kiss_cherry": "assets/kenji_final_kiss_cherry.jpg",
   "tommy_festival_yukata_solo_dark": "assets/tommy_festival_yukata_solo_dark.jpg",
   "tommy_hep5_game_fun": "assets/tommy_hep5_game_fun.jpg",
-  "kenji_tommy_shadow_cherry": "assets/kenji_tommy_shadow_cherry.jpg",
   "ren_apartment_exterior_night": "assets/ren_apartment_exterior_night.jpg",
   "tommy_festival_handhold_close_latest": "assets/tommy_festival_handhold_close_latest.jpg",
   "tommy_festival_secret_kiss": "assets/tommy_festival_secret_kiss.jpg",
@@ -11987,26 +11958,6 @@ const ASSET_META = {
     "route": "Tommy Route",
     "file": "tommy_festival_handhold_walk.jpg"
   },
-  "a_cozy_bistro_evening_atmosphere": {
-    "title": "A Cozy Bistro Evening Atmosphere",
-    "route": "Shared Route CG",
-    "file": "a_cozy_bistro_evening_atmosphere.jpg"
-  },
-  "a_cozy_evening_offering_sukiyaki_dinner": {
-    "title": "A Cozy Evening Offering Sukiyaki Dinner",
-    "route": "Shared Route CG",
-    "file": "a_cozy_evening_offering_sukiyaki_dinner.jpg"
-  },
-  "a_large_collage_grid_of_portrait_style_illustrat": {
-    "title": "A Large Collage Grid of Portrait Style Illustrat",
-    "route": "Shared Route CG",
-    "file": "a_large_collage_grid_of_portrait_style_illustrat.jpg"
-  },
-  "a_romantic_afternoon_walk_through_the_park": {
-    "title": "A Romantic Afternoon Walk Through the Park",
-    "route": "Harrison Route",
-    "file": "a_romantic_afternoon_walk_through_the_park.jpg"
-  },
   "a_romantic_moment_in_a_mall": {
     "title": "A Romantic Moment in a Mall",
     "route": "Marcus Route",
@@ -12017,50 +11968,10 @@ const ASSET_META = {
     "route": "Shared Route CG",
     "file": "a_tense_dinner_in_the_city.jpg"
   },
-  "a_warm_moment_in_the_city": {
-    "title": "A Warm Moment in the City",
-    "route": "Shared Route CG",
-    "file": "a_warm_moment_in_the_city.jpg"
-  },
   "aquarium_tunnel_stroll_with_a_serene_gaze": {
     "title": "Aquarium Tunnel Stroll With a Serene Gaze",
     "route": "Hiroshi Route",
     "file": "aquarium_tunnel_stroll_with_a_serene_gaze.jpg"
-  },
-  "calm_professional_in_hospital_corridor": {
-    "title": "Calm Professional in Hospital Corridor",
-    "route": "Shared Route CG",
-    "file": "calm_professional_in_hospital_corridor.jpg"
-  },
-  "campus_festival_invitation_on_a_sunny_day": {
-    "title": "Campus Festival Invitation On a Sunny Day",
-    "route": "Shared Route CG",
-    "file": "campus_festival_invitation_on_a_sunny_day.jpg"
-  },
-  "candlelit_kiss_in_a_cozy_apartment": {
-    "title": "Candlelit Kiss in a Cozy Apartment",
-    "route": "Shared Route CG",
-    "file": "candlelit_kiss_in_a_cozy_apartment.jpg"
-  },
-  "casual_elegance_in_a_gallery_setting": {
-    "title": "Casual Elegance in a Gallery Setting",
-    "route": "Shared Route CG",
-    "file": "casual_elegance_in_a_gallery_setting.jpg"
-  },
-  "casual_gamer_vibe_character_portrait": {
-    "title": "Casual Gamer Vibe Character Portrait",
-    "route": "Marcus Route",
-    "file": "casual_gamer_vibe_character_portrait.jpg"
-  },
-  "cherry_blossoms_and_tender_hearts": {
-    "title": "Cherry Blossoms And Tender Hearts",
-    "route": "Shared Route CG",
-    "file": "cherry_blossoms_and_tender_hearts.jpg"
-  },
-  "chocolates_at_the_doorstep": {
-    "title": "Chocolates at the Doorstep",
-    "route": "Shared Route CG",
-    "file": "chocolates_at_the_doorstep.jpg"
   },
   "confident_elegance_in_neutral_tones": {
     "title": "Confident Elegance in Neutral Tones",
@@ -12072,21 +11983,6 @@ const ASSET_META = {
     "route": "Shared Route CG",
     "file": "confident_style_in_casual_streetwear.jpg"
   },
-  "contemplating_the_city_lights": {
-    "title": "Contemplating the City Lights",
-    "route": "Shared Route CG",
-    "file": "contemplating_the_city_lights.jpg"
-  },
-  "contemplating_the_night_in_luxury": {
-    "title": "Contemplating the Night in Luxury",
-    "route": "Shared Route CG",
-    "file": "contemplating_the_night_in_luxury.jpg"
-  },
-  "contemplation_in_dark_elegance": {
-    "title": "Contemplation in Dark Elegance",
-    "route": "Shared Route CG",
-    "file": "contemplation_in_dark_elegance.jpg"
-  },
   "contemplative_evening_dinner_in_the_city": {
     "title": "Contemplative Evening Dinner in the City",
     "route": "Shared Route CG",
@@ -12096,46 +11992,6 @@ const ASSET_META = {
     "title": "Contemplative Evening in a Modern Workspace",
     "route": "Shared Route CG",
     "file": "contemplative_evening_in_a_modern_workspace.jpg"
-  },
-  "contemplative_night_in_the_city": {
-    "title": "Contemplative Night in the City",
-    "route": "Shared Route CG",
-    "file": "contemplative_night_in_the_city.jpg"
-  },
-  "contemplative_night_in_urban_solitude": {
-    "title": "Contemplative Night in Urban Solitude",
-    "route": "Shared Route CG",
-    "file": "contemplative_night_in_urban_solitude.jpg"
-  },
-  "contemplative_night_ride_in_the_city": {
-    "title": "Contemplative Night Ride in the City",
-    "route": "Shared Route CG",
-    "file": "contemplative_night_ride_in_the_city.jpg"
-  },
-  "cozy_dinner_under_city_lights": {
-    "title": "Cozy Dinner Under City Lights",
-    "route": "Shared Route CG",
-    "file": "cozy_dinner_under_city_lights.jpg"
-  },
-  "cozy_evening_coffee_shop_moment": {
-    "title": "Cozy Evening Coffee Shop Moment",
-    "route": "Shared Route CG",
-    "file": "cozy_evening_coffee_shop_moment.jpg"
-  },
-  "cozy_evening_cuddle_in_soft_light": {
-    "title": "Cozy Evening Cuddle in Soft Light",
-    "route": "Shared Route CG",
-    "file": "cozy_evening_cuddle_in_soft_light.jpg"
-  },
-  "cozy_evening_in_a_modern_apartment": {
-    "title": "Cozy Evening in a Modern Apartment",
-    "route": "Shared Route CG",
-    "file": "cozy_evening_in_a_modern_apartment.jpg"
-  },
-  "cozy_evening_with_city_views": {
-    "title": "Cozy Evening With City Views",
-    "route": "Shared Route CG",
-    "file": "cozy_evening_with_city_views.jpg"
   },
   "cozy_game_night_in_city_apartment": {
     "title": "Cozy Game Night in City Apartment",
@@ -12157,40 +12013,10 @@ const ASSET_META = {
     "route": "Marcus Route",
     "file": "cozy_game_night_with_a_city_view.jpg"
   },
-  "cozy_night_in_a_warm_kitchen": {
-    "title": "Cozy Night in a Warm Kitchen",
-    "route": "Shared Route CG",
-    "file": "cozy_night_in_a_warm_kitchen.jpg"
-  },
-  "cozy_portrait_of_a_relaxed_man": {
-    "title": "Cozy Portrait of a Relaxed Man",
-    "route": "Shared Route CG",
-    "file": "cozy_portrait_of_a_relaxed_man.jpg"
-  },
-  "cozy_study_date_in_warm_lights": {
-    "title": "Cozy Study Date in Warm Lights",
-    "route": "Kenji Route",
-    "file": "cozy_study_date_in_warm_lights.jpg"
-  },
-  "doctor_in_hospital_corridor_at_night": {
-    "title": "Doctor in Hospital Corridor at Night",
-    "route": "Ren Route",
-    "file": "doctor_in_hospital_corridor_at_night.jpg"
-  },
   "elegant_evening_shopping_ambiance": {
     "title": "Elegant Evening Shopping Ambiance",
     "route": "Shared Route CG",
     "file": "elegant_evening_shopping_ambiance.jpg"
-  },
-  "emotional_moment_at_minoo_station": {
-    "title": "Emotional Moment at Minoo Station",
-    "route": "Shared Route CG",
-    "file": "emotional_moment_at_minoo_station.jpg"
-  },
-  "evening_conversation_on_the_veranda": {
-    "title": "Evening Conversation On the Veranda",
-    "route": "Shared Route CG",
-    "file": "evening_conversation_on_the_veranda.jpg"
   },
   "festival_romance_by_the_motorcycle": {
     "title": "Festival Romance By the Motorcycle",
@@ -12202,65 +12028,25 @@ const ASSET_META = {
     "route": "Marcus Route",
     "file": "golden_hour_romance_in_the_mall.jpg"
   },
-  "golden_hour_stroll_by_the_river": {
-    "title": "Golden Hour Stroll By the River",
-    "route": "Shared Route CG",
-    "file": "golden_hour_stroll_by_the_river.jpg"
-  },
-  "golden_hour_stroll_in_the_park": {
-    "title": "Golden Hour Stroll in the Park",
-    "route": "Harrison Route",
-    "file": "golden_hour_stroll_in_the_park.jpg"
-  },
-  "intimate_cafe_conversation_at_night": {
-    "title": "Intimate Cafe Conversation at Night",
-    "route": "Shared Route CG",
-    "file": "intimate_cafe_conversation_at_night.jpg"
-  },
   "intimate_dinner_with_city_view": {
     "title": "Intimate Dinner With City View",
     "route": "Shared Route CG",
     "file": "intimate_dinner_with_city_view.jpg"
-  },
-  "inviting_sunset_in_a_music_room": {
-    "title": "Inviting Sunset in a Music Room",
-    "route": "Shared Route CG",
-    "file": "inviting_sunset_in_a_music_room.jpg"
   },
   "karaoke_vibes_in_a_cozy_lounge": {
     "title": "Karaoke Vibes in a Cozy Lounge",
     "route": "Shared Route CG",
     "file": "karaoke_vibes_in_a_cozy_lounge.jpg"
   },
-  "kyoto_station_vibes_with_motorcycle_rider": {
-    "title": "Kyoto Station Vibes With Motorcycle Rider",
-    "route": "Ren Route",
-    "file": "kyoto_station_vibes_with_motorcycle_rider.jpg"
-  },
   "lonely_night_in_the_city": {
     "title": "Lonely Night in the City",
     "route": "Shared Route CG",
     "file": "lonely_night_in_the_city.jpg"
   },
-  "melancholic_evening_in_a_cozy_room": {
-    "title": "Melancholic Evening in a Cozy Room",
-    "route": "Shared Route CG",
-    "file": "melancholic_evening_in_a_cozy_room.jpg"
-  },
-  "modern_streetwear_portrait_in_digital_art": {
-    "title": "Modern Streetwear Portrait in Digital Art",
-    "route": "Shared Route CG",
-    "file": "modern_streetwear_portrait_in_digital_art.jpg"
-  },
   "noir_vibes_in_osaka_alley": {
     "title": "Noir Vibes in Osaka Alley",
     "route": "Hiroshi Route",
     "file": "noir_vibes_in_osaka_alley.jpg"
-  },
-  "quiet_evening_by_the_veranda": {
-    "title": "Quiet Evening By the Veranda",
-    "route": "Shared Route CG",
-    "file": "quiet_evening_by_the_veranda.jpg"
   },
   "quiet_study_in_warm_light": {
     "title": "Quiet Study in Warm Light",
@@ -12282,30 +12068,15 @@ const ASSET_META = {
     "route": "Shared Route CG",
     "file": "rainy_night_at_the_train_station.jpg"
   },
-  "rainy_night_embrace_in_the_car": {
-    "title": "Rainy Night Embrace in the Car",
-    "route": "Shared Route CG",
-    "file": "rainy_night_embrace_in_the_car.jpg"
-  },
   "rainy_night_in_the_city": {
     "title": "Rainy Night in the City",
     "route": "Shared Route CG",
     "file": "rainy_night_in_the_city.jpg"
   },
-  "rainy_night_romance_in_the_city": {
-    "title": "Rainy Night Romance in the City",
-    "route": "Shared Route CG",
-    "file": "rainy_night_romance_in_the_city.jpg"
-  },
   "romantic_city_night_out": {
     "title": "Romantic City Night Out",
     "route": "Shared Route CG",
     "file": "romantic_city_night_out.jpg"
-  },
-  "romantic_city_night_stroll": {
-    "title": "Romantic City Night Stroll",
-    "route": "Shared Route CG",
-    "file": "romantic_city_night_stroll.jpg"
   },
   "romantic_dinner_with_city_lights": {
     "title": "Romantic Dinner With City Lights",
@@ -12317,30 +12088,10 @@ const ASSET_META = {
     "route": "Shared Route CG",
     "file": "romantic_dinner_with_city_view.jpg"
   },
-  "romantic_dinner_with_city_views": {
-    "title": "Romantic Dinner With City Views",
-    "route": "Shared Route CG",
-    "file": "romantic_dinner_with_city_views.jpg"
-  },
-  "romantic_evening_at_the_doorstep": {
-    "title": "Romantic Evening at the Doorstep",
-    "route": "Shared Route CG",
-    "file": "romantic_evening_at_the_doorstep.jpg"
-  },
   "romantic_evening_by_the_riverside": {
     "title": "Romantic Evening By the Riverside",
     "route": "Kenji Route",
     "file": "romantic_evening_by_the_riverside.jpg"
-  },
-  "romantic_evening_in_a_blooming_garden": {
-    "title": "Romantic Evening in a Blooming Garden",
-    "route": "Shared Route CG",
-    "file": "romantic_evening_in_a_blooming_garden.jpg"
-  },
-  "romantic_evening_in_a_cozy_apartment": {
-    "title": "Romantic Evening in a Cozy Apartment",
-    "route": "Shared Route CG",
-    "file": "romantic_evening_in_a_cozy_apartment.jpg"
   },
   "romantic_gaming_night_in_cozy_light": {
     "title": "Romantic Gaming Night in Cozy Light",
@@ -12352,100 +12103,15 @@ const ASSET_META = {
     "route": "Shared Route CG",
     "file": "romantic_gaming_night_in_the_city.jpg"
   },
-  "romantic_garden_party_glow": {
-    "title": "Romantic Garden Party Glow",
-    "route": "Harrison Route",
-    "file": "romantic_garden_party_glow.jpg"
-  },
-  "romantic_kiss_under_cherry_blossoms": {
-    "title": "Romantic Kiss Under Cherry Blossoms",
-    "route": "Shared Route CG",
-    "file": "romantic_kiss_under_cherry_blossoms.jpg"
-  },
-  "romantic_night_drive_in_the_city": {
-    "title": "Romantic Night Drive in the City",
-    "route": "Shared Route CG",
-    "file": "romantic_night_drive_in_the_city.jpg"
-  },
   "romantic_night_out_in_the_city": {
     "title": "Romantic Night Out in the City",
     "route": "Shared Route CG",
     "file": "romantic_night_out_in_the_city.jpg"
   },
-  "romantic_night_under_cherry_blossoms": {
-    "title": "Romantic Night Under Cherry Blossoms",
-    "route": "Shared Route CG",
-    "file": "romantic_night_under_cherry_blossoms.jpg"
-  },
-  "romantic_night_under_the_rain": {
-    "title": "Romantic Night Under the Rain",
-    "route": "Shared Route CG",
-    "file": "romantic_night_under_the_rain.jpg"
-  },
-  "romantic_stroll_in_an_elegant_gallery": {
-    "title": "Romantic Stroll in An Elegant Gallery",
-    "route": "Shared Route CG",
-    "file": "romantic_stroll_in_an_elegant_gallery.jpg"
-  },
-  "romantic_stroll_in_the_city_park": {
-    "title": "Romantic Stroll in the City Park",
-    "route": "Harrison Route",
-    "file": "romantic_stroll_in_the_city_park.jpg"
-  },
-  "romantic_stroll_under_city_lights": {
-    "title": "Romantic Stroll Under City Lights",
-    "route": "Shared Route CG",
-    "file": "romantic_stroll_under_city_lights.jpg"
-  },
-  "romantic_sunset_by_the_beach": {
-    "title": "Romantic Sunset By the Beach",
-    "route": "Shared Route CG",
-    "file": "romantic_sunset_by_the_beach.jpg"
-  },
-  "romantic_sunset_in_the_music_room": {
-    "title": "Romantic Sunset in the Music Room",
-    "route": "Shared Route CG",
-    "file": "romantic_sunset_in_the_music_room.jpg"
-  },
-  "romantic_sunset_ride_on_the_ferris_wheel": {
-    "title": "Romantic Sunset Ride On the Ferris Wheel",
-    "route": "Shared Route CG",
-    "file": "romantic_sunset_ride_on_the_ferris_wheel.jpg"
-  },
-  "romantic_surprise_at_the_doorstep": {
-    "title": "Romantic Surprise at the Doorstep",
-    "route": "Shared Route CG",
-    "file": "romantic_surprise_at_the_doorstep.jpg"
-  },
-  "romantic_twilight_ferris_wheel_encounter": {
-    "title": "Romantic Twilight Ferris Wheel Encounter",
-    "route": "Shared Route CG",
-    "file": "romantic_twilight_ferris_wheel_encounter.jpg"
-  },
-  "romantic_twilight_stroll_by_cherry_blossoms": {
-    "title": "Romantic Twilight Stroll By Cherry Blossoms",
-    "route": "Shared Route CG",
-    "file": "romantic_twilight_stroll_by_cherry_blossoms.jpg"
-  },
-  "romantic_wedding_in_a_japanese_garden": {
-    "title": "Romantic Wedding in a Japanese Garden",
-    "route": "Secret Ending",
-    "file": "romantic_wedding_in_a_japanese_garden.jpg"
-  },
   "seaside_sunset_and_shared_dango": {
     "title": "Seaside Sunset And Shared Dango",
     "route": "Shared Route CG",
     "file": "seaside_sunset_and_shared_dango.jpg"
-  },
-  "serene_city_nightscape_portrait": {
-    "title": "Serene City Nightscape Portrait",
-    "route": "Shared Route CG",
-    "file": "serene_city_nightscape_portrait.jpg"
-  },
-  "serene_night_on_a_city_rooftop": {
-    "title": "Serene Night On a City Rooftop",
-    "route": "Shared Route CG",
-    "file": "serene_night_on_a_city_rooftop.jpg"
   },
   "serene_sunset_riverside_reflection": {
     "title": "Serene Sunset Riverside Reflection",
@@ -12457,11 +12123,6 @@ const ASSET_META = {
     "route": "Marcus Route",
     "file": "stylish_young_man_in_upscale_mall.jpg"
   },
-  "sunset_stroll_by_the_harbor": {
-    "title": "Sunset Stroll By the Harbor",
-    "route": "Shared Route CG",
-    "file": "sunset_stroll_by_the_harbor.jpg"
-  },
   "sunset_stroll_with_dango_at_sea": {
     "title": "Sunset Stroll With Dango at Sea",
     "route": "Shared Route CG",
@@ -12471,36 +12132,6 @@ const ASSET_META = {
     "title": "Tense Dinner in a Dimly Lit City Apartment",
     "route": "Shared Route CG",
     "file": "tense_dinner_in_a_dimly_lit_city_apartment.jpg"
-  },
-  "tense_evening_in_the_city": {
-    "title": "Tense Evening in the City",
-    "route": "Shared Route CG",
-    "file": "tense_evening_in_the_city.jpg"
-  },
-  "unexpected_visitor_with_a_gift_bag": {
-    "title": "Unexpected Visitor With a Gift Bag",
-    "route": "Shared Route CG",
-    "file": "unexpected_visitor_with_a_gift_bag.jpg"
-  },
-  "urban_night_vibes_with_a_noir_twist": {
-    "title": "Urban Night Vibes With a Noir Twist",
-    "route": "Shared Route CG",
-    "file": "urban_night_vibes_with_a_noir_twist.jpg"
-  },
-  "warm_nighttime_portrait_in_cozy_apartment": {
-    "title": "Warm Nighttime Portrait in Cozy Apartment",
-    "route": "Shared Route CG",
-    "file": "warm_nighttime_portrait_in_cozy_apartment.jpg"
-  },
-  "house_in_hyogo_wedding": {
-    "title": "House in Hyogo Wedding",
-    "route": "Secret Ending",
-    "file": "house_in_hyogo_wedding.jpg"
-  },
-  "house_in_hyogo_home": {
-    "title": "House in Hyogo Home",
-    "route": "Secret Ending",
-    "file": "house_in_hyogo_home.jpg"
   },
   "the_long_goodbye_main_menu": {
     "title": "The Long Goodbye Main Menu",
@@ -12532,11 +12163,6 @@ const ASSET_META = {
     "route": "System/Menu",
     "file": "menu_unlocked_kenji.jpg"
   },
-  "route_ren": {
-    "title": "Route Ren",
-    "route": "System/Menu",
-    "file": "route_ren.jpg"
-  },
   "route_harrison": {
     "title": "Route Harrison",
     "route": "System/Menu",
@@ -12551,11 +12177,6 @@ const ASSET_META = {
     "title": "Route Hiroshi",
     "route": "System/Menu",
     "file": "route_hiroshi.jpg"
-  },
-  "route_tommy": {
-    "title": "Route Tommy",
-    "route": "System/Menu",
-    "file": "route_tommy.jpg"
   },
   "route_kenji": {
     "title": "Route Kenji",
@@ -12721,11 +12342,6 @@ const ASSET_META = {
     "title": "Ren Route · Sukiyaki dinner",
     "route": "Ren Route",
     "file": "ren_sukiyaki_dinner.jpg"
-  },
-  "tommy_confession_riverside": {
-    "title": "Tommy Confession Riverside",
-    "route": "Kenji Route",
-    "file": "tommy_confession_riverside.jpg"
   },
   "tommy_confession_cozy_room": {
     "title": "Tommy Confession Cozy Room",
@@ -13012,11 +12628,6 @@ const ASSET_META = {
     "route": "Harrison Route",
     "file": "harrison_white_roses_latest.jpg"
   },
-  "ren_festival_girlfriend_latest": {
-    "title": "Ren Festival Girlfriend Latest",
-    "route": "Ren Route",
-    "file": "ren_festival_girlfriend_latest.jpg"
-  },
   "tommy_arcade_cheek_kiss_hidden": {
     "title": "Tommy Arcade Cheek Kiss Hidden",
     "route": "Tommy / Cross-route",
@@ -13056,11 +12667,6 @@ const ASSET_META = {
     "title": "Tommy Arcade Bull Bridal Ren Interruption",
     "route": "Tommy / Cross-route",
     "file": "tommy_arcade_bull_bridal_ren_interruption.jpg"
-  },
-  "tommy_ise_jingu_solo_cream_sweater": {
-    "title": "Tommy Ise Jingu Solo Cream Sweater",
-    "route": "Tommy / Cross-route",
-    "file": "tommy_ise_jingu_solo_cream_sweater.jpg"
   },
   "tommy_hep5_arcade_buttons_couple": {
     "title": "Tommy Hep5 Arcade Buttons Couple",
@@ -13186,11 +12792,6 @@ const ASSET_META = {
     "title": "Tommy Hep5 Game Fun",
     "route": "Tommy / Cross-route",
     "file": "tommy_hep5_game_fun.jpg"
-  },
-  "kenji_tommy_shadow_cherry": {
-    "title": "Kenji Tommy Shadow Cherry",
-    "route": "Kenji Secret Route",
-    "file": "kenji_tommy_shadow_cherry.jpg"
   },
   "ren_apartment_exterior_night": {
     "title": "Ren Apartment Exterior Night",
@@ -13831,22 +13432,22 @@ const SCENE_ASSETS = {
     "tommy_festival_secret_kiss"
   ],
   "ren_route_opening": [
-    "route_ren_card"
+    "route_start_ren"
   ],
   "harrison_route_opening": [
-    "route_harrison_card"
+    "route_start_harrison"
   ],
   "marcus_route_opening": [
-    "route_marcus_card"
+    "route_start_marcus"
   ],
   "hiroshi_route_opening": [
-    "route_hiroshi_card"
+    "route_start_hiroshi"
   ],
   "tommy_route_opening": [
     "tommy_route_opening_piano"
   ],
   "kenji_route_opening": [
-    "route_kenji_card"
+    "route_start_kenji"
   ],
   "ren_family_text_after_gf": [
     "airi_phone_reflection"
@@ -14069,111 +13670,113 @@ const ROUTE_START_ART = {
 
 // === SPRITE SYSTEM CONFIG ===
 const BG_IMAGES = {
-  hospital_corridor: 'assets/bg/hospital_corridor.png',
-  airi_room: 'assets/bg/airi_room.png',
-  osaka_street: 'assets/bg/osaka_street.png',
-  cherry_park: 'assets/bg/cherry_park.png',
-  train_station: 'assets/bg/train_station.png',
-  festival_grounds: 'assets/bg/festival_grounds.png',
-  ren_apartment: 'assets/bg/ren_apartment.png',
-  train_interior: 'assets/bg/train_interior.png',
-  music_room: 'assets/bg/music_room.png',
-  osaka_castle: 'assets/bg/osaka_castle.png',
-  riverside: 'assets/bg/riverside.png',
-  arcade: 'assets/bg/arcade.png',
-  karaoke_room: 'assets/bg/karaoke_room.png',
-  car_interior: 'assets/bg/car_interior.png',
-  seaside: 'assets/bg/seaside.png',
-  cafe: 'assets/bg/cafe.png',
-  museum: 'assets/bg/museum.png',
-  city_night: 'assets/bg/city_night.png',
-  white_party: 'assets/bg/white_party.png',
-  mall: 'assets/bg/mall.png',
-  restaurant: 'assets/bg/restaurant.png',
-  apartment_night: 'assets/bg/apartment_night.png',
-  aquarium: 'assets/bg/aquarium.png',
-  university: 'assets/bg/university.png',
-  riverside_night: 'assets/bg/riverside_night.png',
+  hospital_corridor: 'assets/bg/hospital_corridor.jpg',
+  airi_room: 'assets/bg/airi_room.jpg',
+  osaka_street: 'assets/bg/osaka_street.jpg',
+  cherry_park: 'assets/bg/cherry_park.jpg',
+  train_station: 'assets/bg/train_station.jpg',
+  festival_grounds: 'assets/bg/festival_grounds.jpg',
+  ren_apartment: 'assets/bg/ren_apartment.jpg',
+  train_interior: 'assets/bg/train_interior.jpg',
+  music_room: 'assets/bg/music_room.jpg',
+  osaka_castle: 'assets/bg/osaka_castle.jpg',
+  riverside: 'assets/bg/riverside.jpg',
+  arcade: 'assets/bg/arcade.jpg',
+  karaoke_room: 'assets/bg/karaoke_room.jpg',
+  car_interior: 'assets/bg/car_interior.jpg',
+  seaside: 'assets/bg/seaside.jpg',
+  cafe: 'assets/bg/cafe.jpg',
+  museum: 'assets/bg/museum.jpg',
+  city_night: 'assets/bg/city_night.jpg',
+  white_party: 'assets/bg/white_party.jpg',
+  mall: 'assets/bg/mall.jpg',
+  restaurant: 'assets/bg/restaurant.jpg',
+  apartment_night: 'assets/bg/apartment_night.jpg',
+  aquarium: 'assets/bg/aquarium.jpg',
+  university: 'assets/bg/university.jpg',
+  riverside_night: 'assets/bg/riverside_night.jpg',
   // Establishing shot for the Osaka Castle boat ride. Drop the art at this path; until then it falls back to osaka_castle.
   osaka_castle_boat: 'assets/bg/osaka_castle_boat.jpg',
 };
 const SPRITE_IMAGES = {
   ren: {
-    neutral: 'assets/sprites/ren/ren_neutral.png',
-    smile: 'assets/sprites/ren/ren_smile.png',
-    soft: 'assets/sprites/ren/ren_soft.png',
-    surprised: 'assets/sprites/ren/ren_surprised.png',
-    serious: 'assets/sprites/ren/ren_serious.png',
-    sad: 'assets/sprites/ren/ren_sad.png',
-    casual_neutral: 'assets/sprites/ren/ren_casual_neutral.png',
-    casual_smile: 'assets/sprites/ren/ren_casual_smile.png',
-    casual_soft: 'assets/sprites/ren/ren_casual_soft.png',
-    casual_serious: 'assets/sprites/ren/ren_casual_serious.png',
-    home_neutral: 'assets/sprites/ren/ren_home_neutral.png',
-    home_serious: 'assets/sprites/ren/ren_home_serious.png',
-    casual_surprised: 'assets/sprites/ren/ren_casual_surprised.png',
-    home_soft: 'assets/sprites/ren/ren_home_soft.png',
-    home_sad: 'assets/sprites/ren/ren_home_sad.png',
+    neutral: 'assets/sprites/ren/ren_neutral.webp',
+    smile: 'assets/sprites/ren/ren_smile.webp',
+    soft: 'assets/sprites/ren/ren_soft.webp',
+    surprised: 'assets/sprites/ren/ren_surprised.webp',
+    serious: 'assets/sprites/ren/ren_serious.webp',
+    sad: 'assets/sprites/ren/ren_sad.webp',
+    casual_neutral: 'assets/sprites/ren/ren_casual_neutral.webp',
+    casual_smile: 'assets/sprites/ren/ren_casual_smile.webp',
+    casual_soft: 'assets/sprites/ren/ren_casual_soft.webp',
+    casual_serious: 'assets/sprites/ren/ren_casual_serious.webp',
+    home_neutral: 'assets/sprites/ren/ren_home_neutral.webp',
+    home_serious: 'assets/sprites/ren/ren_home_serious.webp',
+    casual_surprised: 'assets/sprites/ren/ren_casual_surprised.webp',
+    home_soft: 'assets/sprites/ren/ren_home_soft.webp',
+    home_sad: 'assets/sprites/ren/ren_home_sad.webp',
   },
   tommy: {
-    neutral: 'assets/sprites/tommy/tommy_neutral.png',
-    tense: 'assets/sprites/tommy/tommy_tense.png',
-    sad: 'assets/sprites/tommy/tommy_sad.png',
-    soft: 'assets/sprites/tommy/tommy_soft.png',
-    serious: 'assets/sprites/tommy/tommy_serious.png',
-    smile: 'assets/sprites/tommy/tommy_smile.png',
-    playful: 'assets/sprites/tommy/tommy_playful.png',
-    flustered: 'assets/sprites/tommy/tommy_flustered.png',
-    nice_neutral: 'assets/sprites/tommy/tommy_nice_neutral.png',
-    nice_smile: 'assets/sprites/tommy/tommy_nice_smile.png',
-    nice_soft: 'assets/sprites/tommy/tommy_nice_soft.png',
-    nice_playful: 'assets/sprites/tommy/tommy_nice_playful.png',
-    nice_flustered: 'assets/sprites/tommy/tommy_nice_flustered.png',
-    nice_tense: 'assets/sprites/tommy/tommy_nice_tense.png',
-    nice_sad: 'assets/sprites/tommy/tommy_nice_sad.png',
+    neutral: 'assets/sprites/tommy/tommy_neutral.webp',
+    tense: 'assets/sprites/tommy/tommy_tense.webp',
+    sad: 'assets/sprites/tommy/tommy_sad.webp',
+    soft: 'assets/sprites/tommy/tommy_soft.webp',
+    serious: 'assets/sprites/tommy/tommy_serious.webp',
+    smile: 'assets/sprites/tommy/tommy_smile.webp',
+    playful: 'assets/sprites/tommy/tommy_playful.webp',
+    flustered: 'assets/sprites/tommy/tommy_flustered.webp',
+    nice_neutral: 'assets/sprites/tommy/tommy_nice_neutral.webp',
+    nice_smile: 'assets/sprites/tommy/tommy_nice_smile.webp',
+    nice_soft: 'assets/sprites/tommy/tommy_nice_soft.webp',
+    nice_playful: 'assets/sprites/tommy/tommy_nice_playful.webp',
+    nice_flustered: 'assets/sprites/tommy/tommy_nice_flustered.webp',
+    nice_tense: 'assets/sprites/tommy/tommy_nice_tense.webp',
+    nice_sad: 'assets/sprites/tommy/tommy_nice_sad.webp',
   },
   harrison: {
-    neutral: 'assets/sprites/harrison/harrison_neutral.png',
-    smile: 'assets/sprites/harrison/harrison_smile.png',
-    soft: 'assets/sprites/harrison/harrison_soft.png',
-    serious: 'assets/sprites/harrison/harrison_serious.png',
-    party_smile: 'assets/sprites/harrison/harrison_party_smile.png',
-    party_serious: 'assets/sprites/harrison/harrison_party_serious.png',
+    neutral: 'assets/sprites/harrison/harrison_neutral.webp',
+    smile: 'assets/sprites/harrison/harrison_smile.webp',
+    soft: 'assets/sprites/harrison/harrison_soft.webp',
+    serious: 'assets/sprites/harrison/harrison_serious.webp',
+    party_smile: 'assets/sprites/harrison/harrison_party_smile.webp',
+    party_serious: 'assets/sprites/harrison/harrison_party_serious.webp',
   },
   marcus: {
-    neutral: 'assets/sprites/marcus/marcus_neutral.png',
-    smile: 'assets/sprites/marcus/marcus_smile.png',
-    serious: 'assets/sprites/marcus/marcus_serious.png',
-    tense: 'assets/sprites/marcus/marcus_tense.png',
-    dinner_smile: 'assets/sprites/marcus/marcus_dinner_smile.png',
-    dinner_serious: 'assets/sprites/marcus/marcus_dinner_serious.png',
-    dinner_tense: 'assets/sprites/marcus/marcus_dinner_tense.png',
+    neutral: 'assets/sprites/marcus/marcus_neutral.webp',
+    smile: 'assets/sprites/marcus/marcus_smile.webp',
+    serious: 'assets/sprites/marcus/marcus_serious.webp',
+    tense: 'assets/sprites/marcus/marcus_tense.webp',
+    dinner_smile: 'assets/sprites/marcus/marcus_dinner_smile.webp',
+    dinner_serious: 'assets/sprites/marcus/marcus_dinner_serious.webp',
+    dinner_tense: 'assets/sprites/marcus/marcus_dinner_tense.webp',
   },
   hiroshi: {
-    neutral: 'assets/sprites/hiroshi/hiroshi_neutral.png',
-    smile: 'assets/sprites/hiroshi/hiroshi_smile.png',
-    serious: 'assets/sprites/hiroshi/hiroshi_serious.png',
-    sad: 'assets/sprites/hiroshi/hiroshi_sad.png',
+    neutral: 'assets/sprites/hiroshi/hiroshi_neutral.webp',
+    smile: 'assets/sprites/hiroshi/hiroshi_smile.webp',
+    serious: 'assets/sprites/hiroshi/hiroshi_serious.webp',
+    sad: 'assets/sprites/hiroshi/hiroshi_sad.webp',
   },
   kenji: {
-    neutral: 'assets/sprites/kenji/kenji_neutral.png',
-    smile: 'assets/sprites/kenji/kenji_smile.png',
-    soft: 'assets/sprites/kenji/kenji_soft.png',
-    serious: 'assets/sprites/kenji/kenji_serious.png',
-    casual_neutral: 'assets/sprites/kenji/kenji_casual_neutral.png',
+    neutral: 'assets/sprites/kenji/kenji_neutral.webp',
+    smile: 'assets/sprites/kenji/kenji_smile.webp',
+    soft: 'assets/sprites/kenji/kenji_soft.webp',
+    serious: 'assets/sprites/kenji/kenji_serious.webp',
+    casual_neutral: 'assets/sprites/kenji/kenji_casual_neutral.webp',
   },
   friends: {
-    tessa_neutral: 'assets/sprites/friends/tessa_neutral.png',
-    tessa_smile: 'assets/sprites/friends/tessa_smile.png',
-    camille_neutral: 'assets/sprites/friends/camille_neutral.png',
-    camille_smile: 'assets/sprites/friends/camille_smile.png',
-    jade_neutral: 'assets/sprites/friends/jade_neutral.png',
-    jade_smile: 'assets/sprites/friends/jade_smile.png',
+    tessa_neutral: 'assets/sprites/friends/tessa_neutral.webp',
+    tessa_smile: 'assets/sprites/friends/tessa_smile.webp',
+    camille_neutral: 'assets/sprites/friends/camille_neutral.webp',
+    camille_smile: 'assets/sprites/friends/camille_smile.webp',
+    jade_neutral: 'assets/sprites/friends/jade_neutral.webp',
+    jade_smile: 'assets/sprites/friends/jade_smile.webp',
   },
 };
 // Map scene names to background + sprite configuration
 // Scenes not listed here use the existing CG system
 const SCENE_PRESENTATION = {
+  'tommy_sick_day': { bg: 'apartment_night', sprites: [] },
+  'harrison_bow': { bg: 'apartment_night', sprites: [{id:'tommy',expr:'neutral',pos:'center'}] },
   'ren_intro': { bg: 'hospital_corridor', sprites: [{id:'ren',expr:'neutral',pos:'center'}] },
   'ren_text': { bg: 'airi_room', sprites: [{id:'ren',expr:'neutral',outfit:'casual',pos:'center'}] },
   'ren_text_maybe': { bg: 'airi_room', sprites: [{id:'ren',expr:'neutral',outfit:'casual',pos:'center'}] },
@@ -14396,7 +13999,7 @@ const SCENE_LINE_SPRITES = {
   // === TOMMY ROUTE per-line changes ===
   // Osaka Castle - Tommy starts neutral, then smiles when enjoying the day
   'tommy_osaka_castle': {
-    '3': [{id:'tommy',expr:'neutral',outfit:'nice',pos:'center'}],
+    '5': [{id:'tommy',expr:'neutral',outfit:'nice',pos:'center'}],
     '6': [{id:'tommy',expr:'smile',outfit:'nice',pos:'center'}],
   },
   // Boat tease - playful then soft
@@ -14481,7 +14084,7 @@ const SCENE_LINE_SPRITES = {
 };
 
 // === SPRITE ENGINE FUNCTIONS ===
-const SPRITE_FRAMING = {"assets/sprites/friends/camille_neutral.png":[1086,941,0.3561,0.75,0.488],"assets/sprites/friends/camille_smile.png":[1086,941,0.3542,0.75,0.4871],"assets/sprites/friends/jade_neutral.png":[1086,941,0.3859,0.66,0.4843],"assets/sprites/friends/jade_smile.png":[1086,941,0.3862,0.66,0.4876],"assets/sprites/friends/tessa_neutral.png":[1086,941,0.5203,0.85,0.4328],"assets/sprites/friends/tessa_smile.png":[1086,941,0.5203,0.85,0.4273],"assets/sprites/harrison/harrison_neutral.png":[941,1086,0.1354,0.1548,0.4649],"assets/sprites/harrison/harrison_party_serious.png":[1086,941,0.3583,0.6,0.4572],"assets/sprites/harrison/harrison_party_smile.png":[1086,941,0.3262,0.6,0.4319],"assets/sprites/harrison/harrison_serious.png":[941,1086,0.1177,0.1576,0.4607],"assets/sprites/harrison/harrison_smile.png":[941,1086,0.1263,0.1683,0.4522],"assets/sprites/harrison/harrison_soft.png":[941,1086,0.1313,0.1755,0.4644],"assets/sprites/hiroshi/hiroshi_neutral.png":[941,1086,0.1157,0.1596,0.4851],"assets/sprites/hiroshi/hiroshi_sad.png":[1024,998,0.1336,0.1701,0.4683],"assets/sprites/hiroshi/hiroshi_serious.png":[1024,998,0.1218,0.1559,0.479],"assets/sprites/hiroshi/hiroshi_smile.png":[940,1086,0.1126,0.1564,0.4702],"assets/sprites/kenji/kenji_casual_neutral.png":[1086,941,0.3284,0.66,0.4498],"assets/sprites/kenji/kenji_neutral.png":[941,1086,0.1328,0.1764,0.4655],"assets/sprites/kenji/kenji_serious.png":[941,1086,0.1348,0.1683,0.4756],"assets/sprites/kenji/kenji_smile.png":[941,1086,0.1336,0.171,0.4655],"assets/sprites/kenji/kenji_soft.png":[940,1086,0.1256,0.1674,0.475],"assets/sprites/marcus/marcus_dinner_serious.png":[1086,941,0.3498,0.6,0.512],"assets/sprites/marcus/marcus_dinner_smile.png":[1086,941,0.3274,0.6,0.5285],"assets/sprites/marcus/marcus_dinner_tense.png":[1086,941,0.288,0.6,0.5092],"assets/sprites/marcus/marcus_neutral.png":[1024,998,0.1235,0.1723,0.5176],"assets/sprites/marcus/marcus_serious.png":[941,1086,0.112,0.163,0.5414],"assets/sprites/marcus/marcus_smile.png":[1024,998,0.1173,0.1643,0.5039],"assets/sprites/marcus/marcus_tense.png":[1024,998,0.0985,0.1373,0.5479],"assets/sprites/ren/ren_casual_neutral.png":[1086,941,0.3619,0.62,0.4595],"assets/sprites/ren/ren_casual_serious.png":[1086,941,0.35,0.62,0.4797],"assets/sprites/ren/ren_casual_smile.png":[1086,941,0.3437,0.62,0.4622],"assets/sprites/ren/ren_casual_soft.png":[1086,941,0.3683,0.62,0.4733],"assets/sprites/ren/ren_home_neutral.png":[1086,941,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_serious.png":[1086,941,0.3744,0.5,0.4825],"assets/sprites/ren/ren_neutral.png":[1024,998,0.2142,0.2835,0.4731],"assets/sprites/ren/ren_sad.png":[1024,998,0.221,0.2845,0.4785],"assets/sprites/ren/ren_serious.png":[1024,998,0.2335,0.2796,0.4771],"assets/sprites/ren/ren_smile.png":[1024,998,0.2047,0.2845,0.4673],"assets/sprites/ren/ren_soft.png":[1024,998,0.2118,0.2816,0.458],"assets/sprites/ren/ren_surprised.png":[1024,998,0.2266,0.2825,0.4731],"assets/sprites/tommy/tommy_flustered.png":[940,1086,0.1321,0.1444,0.4803],"assets/sprites/tommy/tommy_neutral.png":[940,1086,0.1111,0.1368,0.4729],"assets/sprites/tommy/tommy_nice_neutral.png":[1086,941,0.2185,0.42,0.448],"assets/sprites/tommy/tommy_nice_playful.png":[1086,941,0.2489,0.42,0.4494],"assets/sprites/tommy/tommy_nice_smile.png":[1086,941,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_soft.png":[1086,941,0.2442,0.42,0.4544],"assets/sprites/tommy/tommy_playful.png":[941,1086,0.1097,0.1713,0.4309],"assets/sprites/tommy/tommy_sad.png":[941,1086,0.1327,0.1666,0.4575],"assets/sprites/tommy/tommy_serious.png":[941,1086,0.1359,0.1703,0.4825],"assets/sprites/tommy/tommy_smile.png":[941,1086,0.117,0.159,0.4586],"assets/sprites/tommy/tommy_soft.png":[941,1086,0.1229,0.1619,0.4485],"assets/sprites/tommy/tommy_tense.png":[941,1086,0.1189,0.1476,0.4559],"assets/sprites/ren/ren_casual_surprised.png":[1347,1167,0.3437,0.62,0.4622],"assets/sprites/ren/ren_home_soft.png":[1347,1167,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_sad.png":[1347,1167,0.3803,0.5,0.4779],"assets/sprites/tommy/tommy_nice_flustered.png":[1347,1167,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_tense.png":[1347,1167,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_sad.png":[1347,1167,0.2371,0.42,0.4609]}; // [width,height,eyeLine,headHeight,headCenterX]: measured per sprite, verified against the eye-line target
+const SPRITE_FRAMING = {"assets/sprites/friends/camille_neutral.webp":[1086,941,0.3561,0.75,0.488],"assets/sprites/friends/camille_smile.webp":[1086,941,0.3542,0.75,0.4871],"assets/sprites/friends/jade_neutral.webp":[1086,941,0.3859,0.66,0.4843],"assets/sprites/friends/jade_smile.webp":[1086,941,0.3862,0.66,0.4876],"assets/sprites/friends/tessa_neutral.webp":[1086,941,0.5203,0.85,0.4328],"assets/sprites/friends/tessa_smile.webp":[1086,941,0.5203,0.85,0.4273],"assets/sprites/harrison/harrison_neutral.webp":[941,1086,0.1354,0.1548,0.4649],"assets/sprites/harrison/harrison_party_serious.webp":[1086,941,0.3583,0.6,0.4572],"assets/sprites/harrison/harrison_party_smile.webp":[1086,941,0.3262,0.6,0.4319],"assets/sprites/harrison/harrison_serious.webp":[941,1086,0.1177,0.1576,0.4607],"assets/sprites/harrison/harrison_smile.webp":[941,1086,0.1263,0.1683,0.4522],"assets/sprites/harrison/harrison_soft.webp":[941,1086,0.1313,0.1755,0.4644],"assets/sprites/hiroshi/hiroshi_neutral.webp":[941,1086,0.1157,0.1596,0.4851],"assets/sprites/hiroshi/hiroshi_sad.webp":[1024,998,0.1336,0.1701,0.4683],"assets/sprites/hiroshi/hiroshi_serious.webp":[1024,998,0.1218,0.1559,0.479],"assets/sprites/hiroshi/hiroshi_smile.webp":[940,1086,0.1126,0.1564,0.4702],"assets/sprites/kenji/kenji_casual_neutral.webp":[1086,941,0.3284,0.66,0.4498],"assets/sprites/kenji/kenji_neutral.webp":[941,1086,0.1328,0.1764,0.4655],"assets/sprites/kenji/kenji_serious.webp":[941,1086,0.1348,0.1683,0.4756],"assets/sprites/kenji/kenji_smile.webp":[941,1086,0.1336,0.171,0.4655],"assets/sprites/kenji/kenji_soft.webp":[940,1086,0.1256,0.1674,0.475],"assets/sprites/marcus/marcus_dinner_serious.webp":[1086,941,0.3498,0.6,0.512],"assets/sprites/marcus/marcus_dinner_smile.webp":[1086,941,0.3274,0.6,0.5285],"assets/sprites/marcus/marcus_dinner_tense.webp":[1086,941,0.288,0.6,0.5092],"assets/sprites/marcus/marcus_neutral.webp":[1024,998,0.1235,0.1723,0.5176],"assets/sprites/marcus/marcus_serious.webp":[941,1086,0.112,0.163,0.5414],"assets/sprites/marcus/marcus_smile.webp":[1024,998,0.1173,0.1643,0.5039],"assets/sprites/marcus/marcus_tense.webp":[1024,998,0.0985,0.1373,0.5479],"assets/sprites/ren/ren_casual_neutral.webp":[1086,941,0.3619,0.62,0.4595],"assets/sprites/ren/ren_casual_serious.webp":[1086,941,0.35,0.62,0.4797],"assets/sprites/ren/ren_casual_smile.webp":[1086,941,0.3437,0.62,0.4622],"assets/sprites/ren/ren_casual_soft.webp":[1086,941,0.3683,0.62,0.4733],"assets/sprites/ren/ren_home_neutral.webp":[1086,941,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_serious.webp":[1086,941,0.3744,0.5,0.4825],"assets/sprites/ren/ren_neutral.webp":[1024,998,0.2142,0.2835,0.4731],"assets/sprites/ren/ren_sad.webp":[1024,998,0.221,0.2845,0.4785],"assets/sprites/ren/ren_serious.webp":[1024,998,0.2335,0.2796,0.4771],"assets/sprites/ren/ren_smile.webp":[1024,998,0.2047,0.2845,0.4673],"assets/sprites/ren/ren_soft.webp":[1024,998,0.2118,0.2816,0.458],"assets/sprites/ren/ren_surprised.webp":[1024,998,0.2266,0.2825,0.4731],"assets/sprites/tommy/tommy_flustered.webp":[940,1086,0.1321,0.1444,0.4803],"assets/sprites/tommy/tommy_neutral.webp":[940,1086,0.1111,0.1368,0.4729],"assets/sprites/tommy/tommy_nice_neutral.webp":[1086,941,0.2185,0.42,0.448],"assets/sprites/tommy/tommy_nice_playful.webp":[1086,941,0.2489,0.42,0.4494],"assets/sprites/tommy/tommy_nice_smile.webp":[1086,941,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_soft.webp":[1086,941,0.2442,0.42,0.4544],"assets/sprites/tommy/tommy_playful.webp":[941,1086,0.1097,0.1713,0.4309],"assets/sprites/tommy/tommy_sad.webp":[941,1086,0.1327,0.1666,0.4575],"assets/sprites/tommy/tommy_serious.webp":[941,1086,0.1359,0.1703,0.4825],"assets/sprites/tommy/tommy_smile.webp":[941,1086,0.117,0.159,0.4586],"assets/sprites/tommy/tommy_soft.webp":[941,1086,0.1229,0.1619,0.4485],"assets/sprites/tommy/tommy_tense.webp":[941,1086,0.1189,0.1476,0.4559],"assets/sprites/ren/ren_casual_surprised.webp":[1347,1167,0.3437,0.62,0.4622],"assets/sprites/ren/ren_home_soft.webp":[1347,1167,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_sad.webp":[1347,1167,0.3803,0.5,0.4779],"assets/sprites/tommy/tommy_nice_flustered.webp":[1347,1167,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_tense.webp":[1347,1167,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_sad.webp":[1347,1167,0.2371,0.42,0.4609]}; // [width,height,eyeLine,headHeight,headCenterX]: measured per sprite, verified against the eye-line target
 // === FRAMING MODES ===
 // torso:        dialogue default. Per-sprite crop so every face sits on the same eye line at the same size.
 // wide:         establishing shot. Full figure (or no figure) so the place reads.
@@ -14497,7 +14100,8 @@ const SCENE_FRAMING = {};
 // Establishing shots: the listed lines show the background wide with nobody posed in it, then the
 // scene drops back to torso-up for the conversation.
 const SCENE_ESTABLISHING = {
-  tommy_castle_boat: {bg:'osaka_castle_boat', fallbackBg:'osaka_castle', lines:[0]}
+  tommy_castle_boat: {bg:'osaka_castle_boat', fallbackBg:'osaka_castle', lines:[0]},
+  tommy_osaka_castle: {bg:'train_station', fallbackBg:'osaka_castle', lines:[0,1]}
 };
 let currentStagingSig = '';
 function stagingFor(sc, idx){
@@ -14650,103 +14254,8 @@ const GALLERY_ORDER = [
     "route": "Tommy Route"
   },
   {
-    "key": "a_cozy_bistro_evening_atmosphere",
-    "title": "A Cozy Bistro Evening Atmosphere",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "a_cozy_evening_offering_sukiyaki_dinner",
-    "title": "A Cozy Evening Offering Sukiyaki Dinner",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "a_large_collage_grid_of_portrait_style_illustrat",
-    "title": "A Large Collage Grid of Portrait Style Illustrat",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "a_romantic_afternoon_walk_through_the_park",
-    "title": "A Romantic Afternoon Walk Through the Park",
-    "route": "Harrison Route"
-  },
-  {
-    "key": "a_romantic_moment_in_a_mall",
-    "title": "A Romantic Moment in a Mall",
-    "route": "Marcus Route"
-  },
-  {
     "key": "a_tense_dinner_in_the_city",
     "title": "A Tense Dinner in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "a_warm_moment_in_the_city",
-    "title": "A Warm Moment in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "aquarium_tunnel_stroll_with_a_serene_gaze",
-    "title": "Aquarium Tunnel Stroll With a Serene Gaze",
-    "route": "Hiroshi Route"
-  },
-  {
-    "key": "calm_professional_in_hospital_corridor",
-    "title": "Calm Professional in Hospital Corridor",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "campus_festival_invitation_on_a_sunny_day",
-    "title": "Campus Festival Invitation On a Sunny Day",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "candlelit_kiss_in_a_cozy_apartment",
-    "title": "Candlelit Kiss in a Cozy Apartment",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "casual_elegance_in_a_gallery_setting",
-    "title": "Casual Elegance in a Gallery Setting",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "casual_gamer_vibe_character_portrait",
-    "title": "Casual Gamer Vibe Character Portrait",
-    "route": "Marcus Route"
-  },
-  {
-    "key": "cherry_blossoms_and_tender_hearts",
-    "title": "Cherry Blossoms And Tender Hearts",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "chocolates_at_the_doorstep",
-    "title": "Chocolates at the Doorstep",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "confident_elegance_in_neutral_tones",
-    "title": "Confident Elegance in Neutral Tones",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "confident_style_in_casual_streetwear",
-    "title": "Confident Style in Casual Streetwear",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "contemplating_the_city_lights",
-    "title": "Contemplating the City Lights",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "contemplating_the_night_in_luxury",
-    "title": "Contemplating the Night in Luxury",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "contemplation_in_dark_elegance",
-    "title": "Contemplation in Dark Elegance",
     "route": "Shared Route CG"
   },
   {
@@ -14755,58 +14264,8 @@ const GALLERY_ORDER = [
     "route": "Shared Route CG"
   },
   {
-    "key": "contemplative_evening_in_a_modern_workspace",
-    "title": "Contemplative Evening in a Modern Workspace",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "contemplative_night_in_the_city",
-    "title": "Contemplative Night in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "contemplative_night_in_urban_solitude",
-    "title": "Contemplative Night in Urban Solitude",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "contemplative_night_ride_in_the_city",
-    "title": "Contemplative Night Ride in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_dinner_under_city_lights",
-    "title": "Cozy Dinner Under City Lights",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_evening_coffee_shop_moment",
-    "title": "Cozy Evening Coffee Shop Moment",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_evening_cuddle_in_soft_light",
-    "title": "Cozy Evening Cuddle in Soft Light",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_evening_in_a_modern_apartment",
-    "title": "Cozy Evening in a Modern Apartment",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_evening_with_city_views",
-    "title": "Cozy Evening With City Views",
-    "route": "Shared Route CG"
-  },
-  {
     "key": "cozy_game_night_in_city_apartment",
     "title": "Cozy Game Night in City Apartment",
-    "route": "Marcus Route"
-  },
-  {
-    "key": "cozy_game_night_in_city_lights",
-    "title": "Cozy Game Night in City Lights",
     "route": "Marcus Route"
   },
   {
@@ -14820,73 +14279,8 @@ const GALLERY_ORDER = [
     "route": "Marcus Route"
   },
   {
-    "key": "cozy_night_in_a_warm_kitchen",
-    "title": "Cozy Night in a Warm Kitchen",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_portrait_of_a_relaxed_man",
-    "title": "Cozy Portrait of a Relaxed Man",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "cozy_study_date_in_warm_lights",
-    "title": "Cozy Study Date in Warm Lights",
-    "route": "Kenji Route"
-  },
-  {
-    "key": "doctor_in_hospital_corridor_at_night",
-    "title": "Doctor in Hospital Corridor at Night",
-    "route": "Ren Route"
-  },
-  {
-    "key": "elegant_evening_shopping_ambiance",
-    "title": "Elegant Evening Shopping Ambiance",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "emotional_moment_at_minoo_station",
-    "title": "Emotional Moment at Minoo Station",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "evening_conversation_on_the_veranda",
-    "title": "Evening Conversation On the Veranda",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "festival_romance_by_the_motorcycle",
-    "title": "Festival Romance By the Motorcycle",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "golden_hour_romance_in_the_mall",
-    "title": "Golden Hour Romance in the Mall",
-    "route": "Marcus Route"
-  },
-  {
-    "key": "golden_hour_stroll_by_the_river",
-    "title": "Golden Hour Stroll By the River",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "golden_hour_stroll_in_the_park",
-    "title": "Golden Hour Stroll in the Park",
-    "route": "Harrison Route"
-  },
-  {
-    "key": "intimate_cafe_conversation_at_night",
-    "title": "Intimate Cafe Conversation at Night",
-    "route": "Shared Route CG"
-  },
-  {
     "key": "intimate_dinner_with_city_view",
     "title": "Intimate Dinner With City View",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "inviting_sunset_in_a_music_room",
-    "title": "Inviting Sunset in a Music Room",
     "route": "Shared Route CG"
   },
   {
@@ -14895,39 +14289,9 @@ const GALLERY_ORDER = [
     "route": "Shared Route CG"
   },
   {
-    "key": "kyoto_station_vibes_with_motorcycle_rider",
-    "title": "Kyoto Station Vibes With Motorcycle Rider",
-    "route": "Ren Route"
-  },
-  {
     "key": "lonely_night_in_the_city",
     "title": "Lonely Night in the City",
     "route": "Shared Route CG"
-  },
-  {
-    "key": "melancholic_evening_in_a_cozy_room",
-    "title": "Melancholic Evening in a Cozy Room",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "modern_streetwear_portrait_in_digital_art",
-    "title": "Modern Streetwear Portrait in Digital Art",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "noir_vibes_in_osaka_alley",
-    "title": "Noir Vibes in Osaka Alley",
-    "route": "Hiroshi Route"
-  },
-  {
-    "key": "quiet_evening_by_the_veranda",
-    "title": "Quiet Evening By the Veranda",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "quiet_study_in_warm_light",
-    "title": "Quiet Study in Warm Light",
-    "route": "Kenji Route"
   },
   {
     "key": "rainy_evening_at_the_train_station",
@@ -14940,38 +14304,8 @@ const GALLERY_ORDER = [
     "route": "Ren Route"
   },
   {
-    "key": "rainy_night_at_the_train_station",
-    "title": "Rainy Night at the Train Station",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "rainy_night_embrace_in_the_car",
-    "title": "Rainy Night Embrace in the Car",
-    "route": "Shared Route CG"
-  },
-  {
     "key": "rainy_night_in_the_city",
     "title": "Rainy Night in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "rainy_night_romance_in_the_city",
-    "title": "Rainy Night Romance in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_city_night_out",
-    "title": "Romantic City Night Out",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_city_night_stroll",
-    "title": "Romantic City Night Stroll",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_dinner_with_city_lights",
-    "title": "Romantic Dinner With City Lights",
     "route": "Shared Route CG"
   },
   {
@@ -14980,54 +14314,9 @@ const GALLERY_ORDER = [
     "route": "Shared Route CG"
   },
   {
-    "key": "romantic_dinner_with_city_views",
-    "title": "Romantic Dinner With City Views",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_evening_at_the_doorstep",
-    "title": "Romantic Evening at the Doorstep",
-    "route": "Shared Route CG"
-  },
-  {
     "key": "romantic_evening_by_the_riverside",
     "title": "Romantic Evening By the Riverside",
     "route": "Kenji Route"
-  },
-  {
-    "key": "romantic_evening_in_a_blooming_garden",
-    "title": "Romantic Evening in a Blooming Garden",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_evening_in_a_cozy_apartment",
-    "title": "Romantic Evening in a Cozy Apartment",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_gaming_night_in_cozy_light",
-    "title": "Romantic Gaming Night in Cozy Light",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_gaming_night_in_the_city",
-    "title": "Romantic Gaming Night in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_garden_party_glow",
-    "title": "Romantic Garden Party Glow",
-    "route": "Harrison Route"
-  },
-  {
-    "key": "romantic_kiss_under_cherry_blossoms",
-    "title": "Romantic Kiss Under Cherry Blossoms",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_night_drive_in_the_city",
-    "title": "Romantic Night Drive in the City",
-    "route": "Shared Route CG"
   },
   {
     "key": "romantic_night_out_in_the_city",
@@ -15035,94 +14324,14 @@ const GALLERY_ORDER = [
     "route": "Shared Route CG"
   },
   {
-    "key": "romantic_night_under_cherry_blossoms",
-    "title": "Romantic Night Under Cherry Blossoms",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_night_under_the_rain",
-    "title": "Romantic Night Under the Rain",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_stroll_in_an_elegant_gallery",
-    "title": "Romantic Stroll in An Elegant Gallery",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_stroll_in_the_city_park",
-    "title": "Romantic Stroll in the City Park",
-    "route": "Harrison Route"
-  },
-  {
-    "key": "romantic_stroll_under_city_lights",
-    "title": "Romantic Stroll Under City Lights",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_sunset_by_the_beach",
-    "title": "Romantic Sunset By the Beach",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_sunset_in_the_music_room",
-    "title": "Romantic Sunset in the Music Room",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_sunset_ride_on_the_ferris_wheel",
-    "title": "Romantic Sunset Ride On the Ferris Wheel",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_surprise_at_the_doorstep",
-    "title": "Romantic Surprise at the Doorstep",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_twilight_ferris_wheel_encounter",
-    "title": "Romantic Twilight Ferris Wheel Encounter",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_twilight_stroll_by_cherry_blossoms",
-    "title": "Romantic Twilight Stroll By Cherry Blossoms",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "romantic_wedding_in_a_japanese_garden",
-    "title": "Romantic Wedding in a Japanese Garden",
-    "route": "Secret Ending"
-  },
-  {
     "key": "seaside_sunset_and_shared_dango",
     "title": "Seaside Sunset And Shared Dango",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "serene_city_nightscape_portrait",
-    "title": "Serene City Nightscape Portrait",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "serene_night_on_a_city_rooftop",
-    "title": "Serene Night On a City Rooftop",
     "route": "Shared Route CG"
   },
   {
     "key": "serene_sunset_riverside_reflection",
     "title": "Serene Sunset Riverside Reflection",
     "route": "Kenji Route"
-  },
-  {
-    "key": "stylish_young_man_in_upscale_mall",
-    "title": "Stylish Young Man in Upscale Mall",
-    "route": "Marcus Route"
-  },
-  {
-    "key": "sunset_stroll_by_the_harbor",
-    "title": "Sunset Stroll By the Harbor",
-    "route": "Shared Route CG"
   },
   {
     "key": "sunset_stroll_with_dango_at_sea",
@@ -15135,89 +14344,9 @@ const GALLERY_ORDER = [
     "route": "Shared Route CG"
   },
   {
-    "key": "tense_evening_in_the_city",
-    "title": "Tense Evening in the City",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "unexpected_visitor_with_a_gift_bag",
-    "title": "Unexpected Visitor With a Gift Bag",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "urban_night_vibes_with_a_noir_twist",
-    "title": "Urban Night Vibes With a Noir Twist",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "warm_nighttime_portrait_in_cozy_apartment",
-    "title": "Warm Nighttime Portrait in Cozy Apartment",
-    "route": "Shared Route CG"
-  },
-  {
-    "key": "house_in_hyogo_wedding",
-    "title": "House in Hyogo Wedding",
-    "route": "Secret Ending"
-  },
-  {
-    "key": "house_in_hyogo_home",
-    "title": "House in Hyogo Home",
-    "route": "Secret Ending"
-  },
-  {
-    "key": "the_long_goodbye_main_menu",
-    "title": "The Long Goodbye Main Menu",
-    "route": "System/Menu"
-  },
-  {
     "key": "secret_route_locked_card",
     "title": "Secret Route · Locked Kenji Cover",
     "route": "Secret Ending"
-  },
-  {
-    "key": "hiroshi_character_card",
-    "title": "Hiroshi Tanaka · Character Card",
-    "route": "Hiroshi Route"
-  },
-  {
-    "key": "kenji_character_card",
-    "title": "Kenji Sato · Character Card",
-    "route": "Kenji Route"
-  },
-  {
-    "key": "menu_locked_secret",
-    "title": "Main Menu · Secret Route Locked",
-    "route": "System/Menu"
-  },
-  {
-    "key": "menu_unlocked_kenji",
-    "title": "Main Menu · Kenji Unlocked",
-    "route": "System/Menu"
-  },
-  {
-    "key": "route_ren",
-    "title": "Route Ren",
-    "route": "System/Menu"
-  },
-  {
-    "key": "route_harrison",
-    "title": "Route Harrison",
-    "route": "System/Menu"
-  },
-  {
-    "key": "route_marcus",
-    "title": "Route Marcus",
-    "route": "System/Menu"
-  },
-  {
-    "key": "route_hiroshi",
-    "title": "Route Hiroshi",
-    "route": "System/Menu"
-  },
-  {
-    "key": "route_tommy",
-    "title": "Route Tommy",
-    "route": "System/Menu"
   },
   {
     "key": "route_kenji",
@@ -15245,11 +14374,6 @@ const GALLERY_ORDER = [
     "route": "Ren Route"
   },
   {
-    "key": "ren_motorcycle_festival",
-    "title": "Ren Motorcycle Festival",
-    "route": "Ren Route"
-  },
-  {
     "key": "ren_cherry_blossom_kiss",
     "title": "Ren Route · Cherry blossom kiss",
     "route": "Ren Route"
@@ -15258,21 +14382,6 @@ const GALLERY_ORDER = [
     "key": "tommy_interrupt_dont_go_train_station",
     "title": "Tommy Interruption · Don’t go at the train station",
     "route": "Tommy Route"
-  },
-  {
-    "key": "harrison_park_walk",
-    "title": "Harrison Park Walk",
-    "route": "Harrison Route"
-  },
-  {
-    "key": "harrison_city_dinner",
-    "title": "Harrison City Dinner",
-    "route": "Harrison Route"
-  },
-  {
-    "key": "harrison_domestic_good_ending",
-    "title": "Harrison Domestic Good Ending",
-    "route": "Harrison Route"
   },
   {
     "key": "marcus_city_night_out",
@@ -15300,26 +14409,6 @@ const GALLERY_ORDER = [
     "route": "Marcus Route"
   },
   {
-    "key": "hiroshi_osaka_city_stroll",
-    "title": "Hiroshi Osaka City Stroll",
-    "route": "Hiroshi Route"
-  },
-  {
-    "key": "hiroshi_aquarium",
-    "title": "Hiroshi Aquarium",
-    "route": "Hiroshi Route"
-  },
-  {
-    "key": "tommy_prince_text_gloomy",
-    "title": "Tommy Interruption · Send me a picture of your prince",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "hiroshi_hand_kiss_temporary",
-    "title": "Hiroshi Hand Kiss Temporary",
-    "route": "Hiroshi Route"
-  },
-  {
     "key": "kenji_quiet_study",
     "title": "Kenji Quiet Study",
     "route": "Kenji Route"
@@ -15327,11 +14416,6 @@ const GALLERY_ORDER = [
   {
     "key": "kenji_cafe_warmth",
     "title": "Kenji Cafe Warmth",
-    "route": "Kenji Route"
-  },
-  {
-    "key": "kenji_riverside_date",
-    "title": "Kenji Riverside Date",
     "route": "Kenji Route"
   },
   {
@@ -15348,11 +14432,6 @@ const GALLERY_ORDER = [
     "key": "ren_sukiyaki_dinner",
     "title": "Ren Route · Sukiyaki dinner",
     "route": "Ren Route"
-  },
-  {
-    "key": "tommy_confession_riverside",
-    "title": "Tommy Confession Riverside",
-    "route": "Kenji Route"
   },
   {
     "key": "tommy_confession_cozy_room",
@@ -15405,24 +14484,9 @@ const GALLERY_ORDER = [
     "route": "Transition / Airi"
   },
   {
-    "key": "empty_osaka_alley",
-    "title": "Empty Osaka Alley",
-    "route": "Hiroshi Route"
-  },
-  {
     "key": "riverside_transition_sunset",
     "title": "Riverside Transition Sunset",
     "route": "Kenji Route"
-  },
-  {
-    "key": "campus_courtyard_transition",
-    "title": "Campus Courtyard Transition",
-    "route": "Transition / Airi"
-  },
-  {
-    "key": "living_room_reflection",
-    "title": "Living Room Reflection",
-    "route": "Transition / Airi"
   },
   {
     "key": "korean_restaurant_transition",
@@ -15475,11 +14539,6 @@ const GALLERY_ORDER = [
     "route": "Ren Route"
   },
   {
-    "key": "ren_after_tommy_fight_motorcycle",
-    "title": "Ren Route · After the Tommy fight, motorcycle confrontation",
-    "route": "Ren Route"
-  },
-  {
     "key": "ren_serious_after_tommy_fight",
     "title": "Ren Route · Ren notices she is shaken",
     "route": "Ren Route"
@@ -15510,11 +14569,6 @@ const GALLERY_ORDER = [
     "route": "Harrison Route"
   },
   {
-    "key": "harrison_white_roses",
-    "title": "Harrison Route · White roses at the door",
-    "route": "Harrison Route"
-  },
-  {
     "key": "harrison_white_party",
     "title": "Harrison Route · White party glow",
     "route": "Harrison Route"
@@ -15525,53 +14579,13 @@ const GALLERY_ORDER = [
     "route": "Harrison Route"
   },
   {
-    "key": "tommy_parents_sukiyaki_actual",
-    "title": "Tommy Route · Sukiyaki with his parents",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "tommy_festival_yukata_walk",
-    "title": "Tommy Route · Festival yukata walk",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "tommy_festival_handhold_close",
-    "title": "Tommy Route · Festival hand-holding close-up",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "tommy_festival_tommy_solo",
-    "title": "Tommy Route · Festival portrait",
-    "route": "Tommy Route"
-  },
-  {
     "key": "tommy_planetarium_tommy_solo",
     "title": "Tommy Route · Planetarium portrait",
     "route": "Tommy Route"
   },
   {
-    "key": "tommy_planetarium_couple_wide",
-    "title": "Tommy Route · Planetarium seated together",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "tommy_planetarium_handhold_close",
-    "title": "Tommy Route · Planetarium hand-holding close-up",
-    "route": "Tommy Route"
-  },
-  {
     "key": "tommy_piano_living_room_actual",
     "title": "Tommy Route · Piano in the living room",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "tommy_ise_jingu_entrance",
-    "title": "Tommy Route · Ise Jingu entrance",
-    "route": "Tommy Route"
-  },
-  {
-    "key": "tommy_ise_jingu_path_sunset",
-    "title": "Tommy Route · Ise shrine path at sunset",
     "route": "Tommy Route"
   },
   {
@@ -15610,16 +14624,6 @@ const GALLERY_ORDER = [
     "route": "Harrison Route"
   },
   {
-    "key": "ren_festival_girlfriend_latest",
-    "title": "Ren Festival Girlfriend Latest",
-    "route": "Ren Route"
-  },
-  {
-    "key": "tommy_arcade_cheek_kiss_hidden",
-    "title": "Tommy Arcade Cheek Kiss Hidden",
-    "route": "Tommy / Cross-route"
-  },
-  {
     "key": "tommy_festival_solo_yukata_awake",
     "title": "Tommy Festival Solo Yukata Awake",
     "route": "Tommy / Cross-route"
@@ -15655,11 +14659,6 @@ const GALLERY_ORDER = [
     "route": "Tommy / Cross-route"
   },
   {
-    "key": "tommy_ise_jingu_solo_cream_sweater",
-    "title": "Tommy Ise Jingu Solo Cream Sweater",
-    "route": "Tommy / Cross-route"
-  },
-  {
     "key": "tommy_hep5_arcade_buttons_couple",
     "title": "Tommy Hep5 Arcade Buttons Couple",
     "route": "Tommy / Cross-route"
@@ -15680,24 +14679,9 @@ const GALLERY_ORDER = [
     "route": "Harrison Route"
   },
   {
-    "key": "tommy_arcade_cheek_kiss_ren_interruption",
-    "title": "Tommy Arcade Cheek Kiss Ren Interruption",
-    "route": "Tommy / Cross-route"
-  },
-  {
-    "key": "harrison_cafe_conversation_latest",
-    "title": "Harrison Cafe Conversation Latest",
-    "route": "Harrison Route"
-  },
-  {
     "key": "kenji_final_walk_good_friends",
     "title": "Kenji Final Walk Good Friends",
     "route": "Kenji Secret Route"
-  },
-  {
-    "key": "tommy_hep5_arcade_solo_latest",
-    "title": "Tommy Hep5 Arcade Solo Latest",
-    "route": "Tommy / Cross-route"
   },
   {
     "key": "ren_cherry_blossom_kiss_new",
@@ -15710,24 +14694,9 @@ const GALLERY_ORDER = [
     "route": "Tommy / Cross-route"
   },
   {
-    "key": "tommy_arcade_solo_awkward_confession",
-    "title": "Tommy Arcade Solo Awkward Confession",
-    "route": "Tommy / Cross-route"
-  },
-  {
-    "key": "ren_sukiyaki_dinner_latest",
-    "title": "Ren Sukiyaki Dinner Latest",
-    "route": "Ren Route"
-  },
-  {
     "key": "ren_waiting_rainy_street_after_tommy",
     "title": "Ren Waiting Rainy Street After Tommy",
     "route": "Ren Route"
-  },
-  {
-    "key": "tommy_arcade_solo_hep5_neon",
-    "title": "Tommy Arcade Solo Hep5 Neon",
-    "route": "Tommy / Cross-route"
   },
   {
     "key": "tommy_family_sukiyaki_pov",
@@ -15747,11 +14716,6 @@ const GALLERY_ORDER = [
   {
     "key": "tommy_family_dinner_pov_latest",
     "title": "Tommy Family Dinner Pov Latest",
-    "route": "Tommy / Cross-route"
-  },
-  {
-    "key": "tommy_arcade_kiss_cheek_latest",
-    "title": "Tommy Arcade Kiss Cheek Latest",
     "route": "Tommy / Cross-route"
   },
   {
@@ -15775,11 +14739,6 @@ const GALLERY_ORDER = [
     "route": "Tommy / Cross-route"
   },
   {
-    "key": "kenji_tommy_shadow_cherry",
-    "title": "Kenji Tommy Shadow Cherry",
-    "route": "Kenji Secret Route"
-  },
-  {
     "key": "ren_apartment_exterior_night",
     "title": "Ren Apartment Exterior Night",
     "route": "Ren Route"
@@ -15795,19 +14754,9 @@ const GALLERY_ORDER = [
     "route": "Tommy / Cross-route"
   },
   {
-    "key": "kenji_last_scene_talking_cherry",
-    "title": "Kenji Last Scene Talking Cherry",
-    "route": "Kenji Secret Route"
-  },
-  {
     "key": "harrison_museum_date_latest",
     "title": "Harrison Museum Date Latest",
     "route": "Harrison Route"
-  },
-  {
-    "key": "kenji_cherry_riverside_walk_couple",
-    "title": "Kenji Cherry Riverside Walk Couple",
-    "route": "Kenji Secret Route"
   },
   {
     "key": "airi_train_phone_rain_night",
@@ -15853,11 +14802,6 @@ const GALLERY_ORDER = [
     "key": "marcus_first_date_mall_gift",
     "title": "Marcus First Date Mall Gift",
     "route": "Marcus Route"
-  },
-  {
-    "key": "tommy_family_sukiyaki_wide_latest",
-    "title": "Tommy Family Sukiyaki Wide Latest",
-    "route": "Tommy / Cross-route"
   },
   {
     "key": "ren_cherry_blossom_date_new",
@@ -16007,7 +14951,8 @@ function isNarrationSpeaker(s){return ['Narration','System','ナレーション'
 function normalizeSpeakerToken(raw){let s=String(raw||'').trim().replace(/^[:：]\s*/,'');if(!s||s===':'||s==='：')s='Narration';return displayText(s);}
 function resolveLinePresentation(text){
   const s=activeData()[route]?.scenes[scene]||['','Narration','',[]];
-  let speaker=normalizeSpeakerToken(s[1]||'Narration');
+  // Lines without a 'Name:' prefix are narration; the scene's speaker field is only a default label for the scene.
+  let speaker='Narration';
   let cleaned=String(text||'').trim();
   const m=cleaned.match(/^(Camille|Tessa|Jade|Airi|Ren|Harrison|Marcus|Hiroshi|Kenji|Tommy|System|Narration|カミーユ|テッサ|ジェイド|アイリ|蓮|ハリソン|マーカス|ひろし|健司|トミー|システム|ナレーション)[:：]\s*([\s\S]*)$/);
   let hadExplicitSpeaker=false;
@@ -16076,7 +15021,8 @@ function showChoices(opts){
   awaitingChoice=true;
   if(!opts.silent)GameAudio.playSFX('choice');
   const s=activeData()[route].scenes[scene];const box=document.getElementById('choices');box.innerHTML='';
-  (s[3]||[]).forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=displayText(c[0]);b.onclick=()=>go(c[1],c[2]||{},i);box.appendChild(b);});
+  const list=s[3]||[];choiceOrder(scene,list.length).forEach(i=>{const c=list[i];const b=document.createElement('button');b.className='choice';b.textContent=displayText(c[0]);b.onclick=()=>go(c[1],c[2]||{},i);box.appendChild(b);});
+  if(vnMode==='skip')setVnMode(null);
   document.getElementById('advanceRow').style.display='none';
   const img=document.getElementById('stageImg');if(img&&img.getAttribute('src'))img.style.display='block';
   keepControlsInView();
@@ -16388,6 +15334,8 @@ function renderRoutes(){
 }
 function renderSaves(){let saves=read('saves',Array(20).fill(null));let g=document.getElementById('saveGrid');if(!g)return;g.innerHTML='';for(let i=0;i<20;i++){let s=saves[i];let d=document.createElement('div');d.className='slot '+(!s?'empty':'');d.innerHTML=s?'<b>'+ui('slotLabel')+' '+(i+1)+'</b><p>'+escapeHtml(routeDisplayName(s.route))+'<br>'+ui('playerLabel')+': '+escapeHtml(s.playerName||'Airi')+'<br>'+escapeHtml(s.scene)+'<br>'+escapeHtml(s.date)+'</p>':'<b>'+ui('slotLabel')+' '+(i+1)+'</b><p>'+ui('emptySlot')+'</p>';d.innerHTML+='<button onclick="saveSlot('+i+')">'+ui('saveButton')+'</button>'+(s?'<button onclick="loadSlot('+i+')">'+ui('loadButton')+'</button><button class="secondary" onclick="clearSlot('+i+')">'+ui('clearButton')+'</button>':'');g.appendChild(d);}}
 let savesFromGame=false;
+// Continue = load the most recent save. With no saves yet, open the save list.
+function continueLastSave(){const saves=read('saves',[]);let best=-1,bestTs=-1;(saves||[]).forEach((x,i)=>{if(x&&(x.ts||0)>=bestTs){bestTs=x.ts||0;best=i;}});if(best<0){show('saves');renderSaves();return;}loadSlot(best);}
 function savesBack(){const back=savesFromGame&&route&&scene;savesFromGame=false;show(back?'game':'menu');}
 function saveSlot(i){if(!route||!scene){alert(ui('startBeforeSave'));return}let saves=read('saves',Array(20).fill(null));saves[i]={v:2,route,scene,lineIndex,awaitingChoice,stats:{...stats},playerName:playerName(),date:new Date().toLocaleString(),ts:Date.now()};store('saves',saves);renderSaves();}
 function loadSlot(i){let s=read('saves',Array(20).fill(null))[i];if(!s)return;savesFromGame=false;route=s.route;scene=s.scene;stats=s.stats||{a:0,b:0,self:0,gravity:0,honesty:0,tommyRisk:0};if(s.playerName)store('playerName',s.playerName);show('game');if(typeof s.lineIndex==='number')render({restore:true,lineIndex:s.lineIndex,awaitingChoice:!!s.awaitingChoice});else render();}
@@ -16440,13 +15388,13 @@ const GameAudio={
     ],
     cheerful:[
       {src:'assets/audio/bgm/just_saying_tho.ogg',name:'Just Saying Tho',artist:'hernandack',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/short-loops-background-music-pack'},
-      {src:'assets/audio/bgm/happy_clappy.wav',name:'Happy Clappy',artist:'CC (OpenGameArt)',license:'Free (OpenGameArt)',url:'https://opengameart.org/content/happy-clappy-loop'},
+      {src:'assets/audio/bgm/happy_clappy.mp3',name:'Happy Clappy',artist:'CC (OpenGameArt)',license:'Free (OpenGameArt)',url:'https://opengameart.org/content/happy-clappy-loop'},
       {src:'assets/audio/bgm/chill_loopable.mp3',name:'Chill Loopable',artist:'Alex McCulloch',license:'Public Domain (OpenGameArt)',url:'https://opengameart.org/content/chill-loopable'},
       {src:'assets/audio/bgm/jrpg_piano.mp3',name:'JRPG Piano',artist:'CC (OpenGameArt)',license:'CC (OpenGameArt)',url:'https://opengameart.org/content/jrpg-piano'},
     ],
     sad:[
       {src:'assets/audio/bgm/emotional_piano.ogg',name:'Emotional Piano',artist:'extenz',license:'CC-BY (OpenGameArt)',url:'https://opengameart.org/content/emotional-piano-loop'},
-      {src:'assets/audio/bgm/wintery_loop.wav',name:'Wintery',artist:'Emma MA',license:'Public Domain (OpenGameArt)',url:'https://opengameart.org/content/wintery-loop'},
+      {src:'assets/audio/bgm/wintery_loop.mp3',name:'Wintery',artist:'Emma MA',license:'Public Domain (OpenGameArt)',url:'https://opengameart.org/content/wintery-loop'},
       {src:'assets/audio/bgm/peaceful_intro.ogg',name:'Peaceful Intro',artist:'Eric Matyas',license:'CC-BY (soundimage.org)',url:'https://opengameart.org/content/peaceful-intro-looping'},
     ],
     calm:[
@@ -16509,11 +15457,11 @@ const GameAudio={
   },
   resume(){if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
   save(){try{localStorage.setItem('tlg_audio',JSON.stringify({bgmVol:this.bgmVolume,sfxVol:this.sfxVolume,bgmMuted:this.bgmMuted,sfxMuted:this.sfxMuted}));}catch(e){}},
-  playBGM(mood,sceneName){
+  playBGM(mood,sceneName,forcedTrack){
     if(!this.ctx)this.init();
     if(!this.ctx)return;
     this.resume();
-    const track=this.pickTrack(mood,sceneName);
+    const track=forcedTrack||this.pickTrack(mood,sceneName);
     if(!track)return;
     const trackKey=track.src||track.name;
     if(this.currentBGM&&this.currentBGM.mood===mood&&this.currentBGM.trackKey===trackKey)return;
@@ -16663,8 +15611,9 @@ const GameAudio={
     const track=this.ALL_TRACKS[idx];
     if(!track)return;
     const trackKey=track.src||track.name;
-    if(this.currentBGM&&this.currentBGM.trackKey===trackKey){this.stopBGM();return;}
-    this.playBGM(track.mood,'__preview_'+track.name);
+    if(this.currentBGM&&this.currentBGM.trackKey===trackKey)this.stopBGM();
+    else this.playBGM(track.mood,'__preview_'+track.name,track);
+    this.showMusicRoom();
   }
 };
 
