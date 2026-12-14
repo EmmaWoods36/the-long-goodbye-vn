@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Goodbye · Manga Reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16131c;color:#f9f1fc;font:16px/1.55 system-ui,sans-serif}a{color:#f7c5ed}a:focus-visible,select:focus-visible{outline:3px solid #ffcae9;outline-offset:4px}header,main,footer{width:min(100%,980px);margin:auto;padding:18px 20px}header{display:flex;flex-wrap:wrap;gap:5px 20px;justify-content:space-between;border-bottom:1px solid #4a4053}h1{font:600 clamp(30px,6vw,56px)/1.08 Georgia,serif;margin:9px 0}p{margin:8px 0}.kicker{color:#e3add5;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}.meta{color:#d6bfde}.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0}.controls a,.controls .unavailable,select{border:1px solid #705e7b;border-radius:9px;padding:9px 12px;min-height:44px;color:#f9f1fc;background:#282031;text-decoration:none;display:inline-flex;align-items:center}.controls a:hover{background:#583852}.controls .unavailable{opacity:.55}label{display:flex;align-items:center;gap:8px}select{font:inherit}.sheet{margin:0 auto;width:min(100%,790px);background:#282031}.sheet img{display:block;width:100%;height:auto}footer{color:#dac7e1;padding-top:0}.error{background:#332133;border-radius:10px;padding:18px}.controls .end{color:#e5b8d8}@media(max-width:550px){header,main,footer{padding-left:12px;padding-right:12px}.sheet{margin-left:-12px;width:calc(100% + 24px)}.controls{justify-content:space-between;gap:6px}.controls a,.controls .unavailable,select{padding:8px}.controls label{gap:5px}}
+</style></head><body>
+<header><a href="../">The Long Goodbye</a><a href="../#chapters">← Chapter list</a></header>
+<main id="reader"><p id="status" role="status">Loading reader…</p><noscript>This reader needs JavaScript to load its chapter index. <a href="../#chapters">Return to the chapter list</a>.</noscript></main>
+<footer id="foot" hidden><p>Use the left and right arrow keys to turn pages.</p></footer>
+<script src="../chapters.js"></script>
+<script>
+(() => {
+ const query=new URLSearchParams(location.search), catalog=window.TLG_CHAPTERS||[];
+ const supplied=query.get('chapter'), c=supplied===null ? catalog.find(x=>x.pages.length) : catalog.find(x=>x.id===supplied && x.pages.length);
+ const main=document.getElementById('reader'), foot=document.getElementById('foot');
+ const make=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
+ const link=(txt,href)=>{const a=make('a',txt);a.href=href;return a};
+ function error(message){main.replaceChildren(make('h1','Page unavailable'),make('p',message,'error'),link('Back to chapters','../#chapters'))}
+ if(!c){error('That chapter does not have any published pages yet.');return}
+ const raw=query.get('page')||'1', i=/^[1-9][0-9]*$/.test(raw)?Number(raw):0, count=c.pages.length;
+ const url=(n)=>'?'+new URLSearchParams({chapter:c.id,page:String(n)});
+ if(i<1||i>count){error('This page number is not available.');main.append(' ',link('Start at page 1',url(1)));return}
+ if(!query.has('chapter')||!query.has('page'))history.replaceState(null,'',url(i));
+ const page=c.pages[i-1], prev=i>1?url(i-1):null, next=i<count?url(i+1):null;
+ function controls(top){
+   const nav=make('nav','','controls');
+   nav.setAttribute('aria-label',top?'Page controls before artwork':'Page controls after artwork');
+   nav.append(prev?link('← Previous',prev):make('span','← Previous','unavailable'));
+   if(top){
+     const label=make('label','Page'); const select=make('select'); select.setAttribute('aria-label','Select page'); 
+     for(let n=1;n<=count;n++){const option=make('option',n+' / '+count);option.value=n;select.append(option)} select.value=i;
+     select.addEventListener('change',()=> location.assign(url(select.value))); label.append(select); nav.append(label)
+   }else{nav.append(make('span','Page '+i+' of '+count,'meta'))}
+   nav.append(next?link('Next →',next):make('span','Next →','unavailable'));
+   return nav;
+ }
+ const h=make('h1',c.title), fig=make('figure','','sheet'), pic=make('img');pic.alt=page.alt;pic.src=new URL('../'+page.file,location.href);pic.fetchPriority='high';
+ const fail=make('p','This image could not load. Try refreshing or choose another page.','error'); fail.hidden=true;
+ pic.addEventListener('error',()=>{pic.hidden=true;fail.hidden=false});fig.append(pic,fail);
+ main.replaceChildren(make('p','The Long Goodbye · Chapter '+(c.number||'')+' · '+c.state,'kicker'),h,make('p','Page '+i+' of '+count+(c.state==='Preview'?' · Preview, not the complete chapter':''),'meta'),controls(true),fig,controls(false));
+ if(!next && c.state==='Preview'){main.append(make('p','End of this preview. More pages are not yet published.','meta'),link('Back to chapter list','../#chapters'))}
+ document.title=c.title+' · Page '+i+' | The Long Goodbye';
+ foot.hidden=false;
+ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest('select,input,textarea,[contenteditable]'))return;const target=e.key==='ArrowLeft'?prev:e.key==='ArrowRight'?next:null;if(target){e.preventDefault();location.assign(target)}});
+})();
+</script></body></html>
