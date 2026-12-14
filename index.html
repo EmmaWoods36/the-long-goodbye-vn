@@ -4958,7 +4958,7 @@ const DATA = {
       "tommy_intro": [
         "Tommy Route · Forever Maybe",
         "Narration",
-        "Tommy’s route is not a reward route.\n\nIt is the emotional core route — the one that asks whether intimacy without clarity is still love, or just another way to stay trapped.\n\nHe defines the relationship as friendship, but every scene behaves like a loaded confession that never quite reaches the air.\n\nNo rival forcing his hand.\n\nNo clean excuse.\n\nJust Airi trying to stay cordial after he broke her heart, and Tommy acting like friendship is a safe word for something much messier.\n\nNarration: This is the route where intimacy is not the prize. It is the trap.",
+        "Years after Tommy turned her down, his name shows up on Airi’s phone again.\n\nHe calls what they have friendship. Every time they are together, it behaves like a confession that never quite reaches the air.\n\nAiri has spent a long time trying to be cordial about it.\n\nNarration: With Tommy, closeness was never the prize. It was the trap.",
         [
           [
             "Reconnect carefully.",
@@ -10487,7 +10487,7 @@ const DATA_JA = {
       "tommy_intro": [
         "トミールート・永遠の「たぶん」",
         "ナレーション",
-        "トミーのルートは、ご褒美ルートではない。\n\n問題児ルートだ。\n\n彼はこの関係を「友情」と定義する。でも、どの場面も、空気に届く直前で止まってしまう、重すぎる告白みたいに振る舞う。\n\n彼の背中を押すライバルはいない。\n\nきれいな言い訳もない。\n\nただ、彼に失恋したあとも礼儀正しくいようとするアイリと、友情という言葉を、もっと厄介な何かの安全装置みたいに使うトミーがいるだけ。\n\nナレーション：これは、親密さがご褒美ではないルートだ。罠だ。",
+        "トミーに断られてから何年も経って、彼の名前がまたアイリのスマホに表示される。\n\n彼は二人の関係を「友情」と呼ぶ。でも一緒にいるたびに、それは空気に届く直前で止まる告白みたいに振る舞う。\n\nアイリは長いあいだ、そのことに大人の対応をしようとしてきた。\n\nナレーション：トミーとの近さは、ご褒美じゃなかった。罠だった。",
         [
           [
             "慎重に再びつながる。",
@@ -12904,9 +12904,7 @@ const ASSET_META = {
   }
 };
 const SCENE_ASSETS = {
-  "tommy_mie_night": [
-    "tommy_ren_confession_station"
-  ],
+  "tommy_mie_night": [],
   "tommy_true_beach": [
     "tommy_true_ending_beach"
   ],
@@ -14097,6 +14095,7 @@ const SPRITE_IMAGES = {
 // Map scene names to background + sprite configuration
 // Scenes not listed here use the existing CG system
 const SCENE_PRESENTATION = {
+  'tommy_mie_night': { bg: 'apartment_night', sprites: [{id:'tommy',expr:'neutral',pos:'center'}] },
   'ren_cherry_kiss': { bg: 'cherry_park', sprites: [{id:'ren',expr:'soft',pos:'center'}] },
   'tommy_sick_day': { bg: 'apartment_night', sprites: [] },
   'harrison_bow': { bg: 'apartment_night', sprites: [{id:'tommy',expr:'neutral',pos:'center'}] },
