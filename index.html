@@ -11625,6 +11625,27 @@ function currentLang(){return read('lang','en');}
     ['tommy_spiral','tommy_planetarium','tommy_festival_walk'].forEach(k=>{(sc[k]&&sc[k][3]||[]).forEach(c=>{if(c[1]==='END_TOMMY_TRUE')c[1]=SCENE;});});
   });
 })();
+// === REAL-MOMENT SCENES (Dec 13) ===
+// Small beats from Emma's notes, kept vague: the Korean-word question at karaoke,
+// the shared chocolate, the question game in the dark, and the bow at the door.
+(function(){
+  const add={
+    en:{karaoke:"\n\nHalfway through his song, a Korean line scrolls across the screen.\n\nTommy points at it.\n\nTommy: What does 좋아 mean?\n\nHe has picked up enough Korean from dramas to know exactly what it means.\n\nAiri: It means I like you.\n\nTommy: Hm.\n\nHe goes back to singing like she did not just say it out loud.\n\nNarration: He only ever asked questions he already knew the answers to. Maybe he just wanted to hear me say it.",snoopy:"\n\nThen he orders a chocolate parfait and slides it to the middle of the table with two spoons.\n\nAiri: You don't even like chocolate.\n\nTommy: Well, you do.\n\nNarration: Three words. I have heard longer speeches mean less.",night:["Tommy Route · Lights Off", "Narration", "The hotel room has two beds and a small couch by the window. Separate beds. Nobody says anything about it, which somehow says everything.\n\nAiri suggests a card game. Something normal. Something with rules.\n\nTommy has a different game on his phone. Questions.\n\nThen he gets up and turns off the light.\n\nAiri: Why is the light off?\n\nTommy: It's easier.\n\nHe does not say easier than what.\n\nTommy: What's your ideal first date?\n\nAiri: We've known each other for years.\n\nTommy: It's the game.\n\nAiri: Somewhere pretty. Good food. Someone who listens when I say what I like.\n\nTommy: Hm.\n\nThe questions keep coming in the dark. What would you wear. How would you want someone to confess. What would your dream proposal look like.\n\nHe asks every one of them like it is just the next card.\n\nThen it goes quiet.\n\nTommy: There are things I want to ask you.\n\nAiri: So ask.\n\nTommy: You'd punch me.\n\nAiri: Try me.\n\nHe does not.\n\nNarration: I lay there in the dark for a long time, listening to the air conditioner, wondering what question was worth being afraid of. I never found out.", [["Tell him you won't punch him.", "tommy_family_text", {"honesty": 10, "self": 6, "gravity": 8}], ["Let the question stay in the dark.", "tommy_family_text", {"gravity": 12, "a": 6}], ["Say goodnight before you say something.", "tommy_family_text", {"self": 10, "gravity": -2}]]],bow:["Harrison Route · The Bow", "Narration", "The night of the white party, Tommy is still at Airi's apartment when she finishes getting ready.\n\nHe came by to drop something off. That was forty minutes ago.\n\nHe looks at her outfit. Then at the bow.\n\nTommy: It's crooked.\n\nAiri: It's fine.\n\nHe fixes it anyway. Unties it. Ties it again. Steps back. Steps in and adjusts one loop by a centimeter.\n\nAiri: Tommy.\n\nTommy: One second.\n\nThe doorbell rings.\n\nTommy's hands stop. He looks at the bow like he is checking his work, then puts his hands in his pockets and steps back toward the wall.\n\nAiri grabs her purse and does not look back to see his face.\n\nNarration: I still don't know what he wanted. I just know whose hands were on my bow when the doorbell rang.", [["Thank him for fixing it.", "harrison_white_party", {"gravity": 6}], ["Tell him he should go home.", "harrison_white_party", {"self": 8, "b": 4, "gravity": -3}]]],famFrom:'That night, Tommy texts.',famTo:'A few days after Mie, Tommy texts.'},
+    ja:{karaoke:"\n\n彼の曲の途中で、韓国語の歌詞が画面に流れる。\n\nトミーがそれを指さす。\n\nトミー：「좋아」ってどういう意味？\n\nドラマで韓国語を覚えている彼が、意味を知らないはずがない。\n\nアイリ：「好き」って意味だよ。\n\nトミー：ふーん。\n\n彼は、彼女が今それを声に出して言ったことなんてなかったみたいに、また歌い始める。\n\nナレーション：彼は、答えを知っている質問しかしなかった。たぶん、私の口から聞きたかっただけ。",snoopy:"\n\nそれから彼はチョコレートパフェを頼んで、スプーンを二本添えてテーブルの真ん中に置く。\n\nアイリ：チョコ好きじゃないくせに。\n\nトミー：でも、君は好きでしょ。\n\nナレーション：たった一言。もっと長いスピーチでも、これほど意味のあるものは聞いたことがない。",night:["トミールート・電気を消して", "Narration", "ホテルの部屋には、ベッドが二つと、窓際に小さなソファ。別々のベッド。誰もそれについて何も言わない。それが、かえってすべてを物語っていた。\n\nアイリはカードゲームを提案する。普通のもの。ルールがあるもの。\n\nトミーは、スマホに別のゲームを入れていた。質問ゲーム。\n\nそれから彼は立ち上がって、電気を消す。\n\nアイリ：なんで電気消すの？\n\nトミー：そのほうが楽だから。\n\n何より楽なのかは、言わない。\n\nトミー：理想の初デートは？\n\nアイリ：私たち、何年の付き合いだと思ってるの。\n\nトミー：ゲームだから。\n\nアイリ：綺麗な場所。美味しいご飯。私の好きなものを、ちゃんと聞いてくれる人。\n\nトミー：ふーん。\n\n暗闇の中で、質問は続く。何を着ていく？どんな告白をされたい？夢のプロポーズは？\n\n彼はどの質問も、ただ次のカードをめくるみたいに聞く。\n\nそれから、静かになる。\n\nトミー：本当は、聞きたいことがある。\n\nアイリ：じゃあ聞けば。\n\nトミー：殴られそう。\n\nアイリ：聞いてみなよ。\n\n彼は聞かなかった。\n\nナレーション：暗闇の中で、私は長いあいだエアコンの音を聞いていた。怖がるほどの質問って、何だったんだろう。結局、わからないままだった。", [["殴らないって言う。", "tommy_family_text", {"honesty": 10, "self": 6, "gravity": 8}], ["質問を暗闇に置いたままにする。", "tommy_family_text", {"gravity": 12, "a": 6}], ["何か言ってしまう前に、おやすみと言う。", "tommy_family_text", {"self": 10, "gravity": -2}]]],bow:["ハリソンルート・リボン", "Narration", "ホワイトパーティーの夜。アイリが支度を終えても、トミーはまだ彼女の部屋にいた。\n\n何かを届けに来ただけ。それが四十分前。\n\n彼は彼女の服を見る。それからリボンを見る。\n\nトミー：曲がってる。\n\nアイリ：大丈夫だって。\n\nそれでも彼は直す。ほどいて、結び直す。一歩下がる。また近づいて、輪の片方を一センチだけ整える。\n\nアイリ：トミー。\n\nトミー：ちょっと待って。\n\nインターホンが鳴る。\n\nトミーの手が止まる。出来を確かめるようにリボンを見てから、両手をポケットに入れて、壁のほうへ下がる。\n\nアイリはバッグを取って、振り返らない。トミーがどんな顔をしているか、見ないように。\n\nナレーション：彼が何を望んでいたのか、今でもわからない。わかるのは、インターホンが鳴ったとき、私のリボンに触れていたのが誰の手だったかということだけ。", [["直してくれてありがとうと言う。", "harrison_white_party", {"gravity": 6}], ["もう帰ったほうがいいと言う。", "harrison_white_party", {"self": 8, "b": 4, "gravity": -3}]]],famFrom:'その夜、トミーからメッセージが来る。',famTo:'三重から帰って数日後、トミーからメッセージが来る。'}
+  };
+  [[DATA_EN,'en'],[DATA_JA,'ja']].forEach(([D,L])=>{
+    const A=add[L];
+    if(D&&D.tommy){const sc=D.tommy.scenes;
+      if(sc.tommy_karaoke)sc.tommy_karaoke[2]+=A.karaoke;
+      if(sc.tommy_snoopy_cafe){sc.tommy_snoopy_cafe[2]+=A.snoopy;(sc.tommy_snoopy_cafe[3]||[]).forEach(c=>{if(c[1]==='tommy_family_text')c[1]='tommy_mie_night';});}
+      sc.tommy_mie_night=A.night;
+      if(sc.tommy_family_text)sc.tommy_family_text[2]=sc.tommy_family_text[2].replace(A.famFrom,A.famTo);
+    }
+    if(D&&D.harrison){const sc=D.harrison.scenes;sc.harrison_bow=A.bow;
+      (sc.harrison_camille_call&&sc.harrison_camille_call[3]||[]).forEach(c=>{if(c[1]==='harrison_white_party')c[1]='harrison_bow';});
+    }
+  });
+})();
 function activeData(){return currentLang()==='ja'?DATA_JA:DATA_EN;}
 function ui(k){const L=currentLang();return (UI_TEXT[L]&&UI_TEXT[L][k])||UI_TEXT.en[k]||k;}
 function setLanguage(lang){store('lang',lang==='ja'?'ja':'en');applyLanguageUI();renderRoutes();if(document.getElementById('saveGrid'))renderSaves();if(route&&scene)redrawGameInPlace();}
@@ -13248,6 +13269,7 @@ const ASSET_META = {
   }
 };
 const SCENE_ASSETS = {
+  "tommy_mie_night": ["tommy_ren_confession_station"],
   "tommy_true_beach": ["tommy_true_ending_beach"],
   "ren_intro": [
     "ren_doctor_hallway"
