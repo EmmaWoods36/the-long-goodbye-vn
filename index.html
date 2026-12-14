@@ -14048,6 +14048,9 @@ const SPRITE_IMAGES = {
     casual_serious: 'assets/sprites/ren/ren_casual_serious.png',
     home_neutral: 'assets/sprites/ren/ren_home_neutral.png',
     home_serious: 'assets/sprites/ren/ren_home_serious.png',
+    casual_surprised: 'assets/sprites/ren/ren_casual_surprised.png',
+    home_soft: 'assets/sprites/ren/ren_home_soft.png',
+    home_sad: 'assets/sprites/ren/ren_home_sad.png',
   },
   tommy: {
     neutral: 'assets/sprites/tommy/tommy_neutral.png',
@@ -14062,6 +14065,9 @@ const SPRITE_IMAGES = {
     nice_smile: 'assets/sprites/tommy/tommy_nice_smile.png',
     nice_soft: 'assets/sprites/tommy/tommy_nice_soft.png',
     nice_playful: 'assets/sprites/tommy/tommy_nice_playful.png',
+    nice_flustered: 'assets/sprites/tommy/tommy_nice_flustered.png',
+    nice_tense: 'assets/sprites/tommy/tommy_nice_tense.png',
+    nice_sad: 'assets/sprites/tommy/tommy_nice_sad.png',
   },
   harrison: {
     neutral: 'assets/sprites/harrison/harrison_neutral.png',
@@ -14412,7 +14418,7 @@ const SCENE_LINE_SPRITES = {
 };
 
 // === SPRITE ENGINE FUNCTIONS ===
-const SPRITE_FRAMING = {"assets/sprites/friends/camille_neutral.png":[1086,941,0.3561,0.75,0.488],"assets/sprites/friends/camille_smile.png":[1086,941,0.3542,0.75,0.4871],"assets/sprites/friends/jade_neutral.png":[1086,941,0.3859,0.66,0.4843],"assets/sprites/friends/jade_smile.png":[1086,941,0.3862,0.66,0.4876],"assets/sprites/friends/tessa_neutral.png":[1086,941,0.5203,0.85,0.4328],"assets/sprites/friends/tessa_smile.png":[1086,941,0.5203,0.85,0.4273],"assets/sprites/harrison/harrison_neutral.png":[941,1086,0.1354,0.1548,0.4649],"assets/sprites/harrison/harrison_party_serious.png":[1086,941,0.3583,0.6,0.4572],"assets/sprites/harrison/harrison_party_smile.png":[1086,941,0.3262,0.6,0.4319],"assets/sprites/harrison/harrison_serious.png":[941,1086,0.1177,0.1576,0.4607],"assets/sprites/harrison/harrison_smile.png":[941,1086,0.1263,0.1683,0.4522],"assets/sprites/harrison/harrison_soft.png":[941,1086,0.1313,0.1755,0.4644],"assets/sprites/hiroshi/hiroshi_neutral.png":[941,1086,0.1157,0.1596,0.4851],"assets/sprites/hiroshi/hiroshi_sad.png":[1024,998,0.1336,0.1701,0.4683],"assets/sprites/hiroshi/hiroshi_serious.png":[1024,998,0.1218,0.1559,0.479],"assets/sprites/hiroshi/hiroshi_smile.png":[940,1086,0.1126,0.1564,0.4702],"assets/sprites/kenji/kenji_casual_neutral.png":[1086,941,0.3284,0.66,0.4498],"assets/sprites/kenji/kenji_neutral.png":[941,1086,0.1328,0.1764,0.4655],"assets/sprites/kenji/kenji_serious.png":[941,1086,0.1348,0.1683,0.4756],"assets/sprites/kenji/kenji_smile.png":[941,1086,0.1336,0.171,0.4655],"assets/sprites/kenji/kenji_soft.png":[940,1086,0.1256,0.1674,0.475],"assets/sprites/marcus/marcus_dinner_serious.png":[1086,941,0.3498,0.6,0.512],"assets/sprites/marcus/marcus_dinner_smile.png":[1086,941,0.3274,0.6,0.5285],"assets/sprites/marcus/marcus_dinner_tense.png":[1086,941,0.288,0.6,0.5092],"assets/sprites/marcus/marcus_neutral.png":[1024,998,0.1235,0.1723,0.5176],"assets/sprites/marcus/marcus_serious.png":[941,1086,0.112,0.163,0.5414],"assets/sprites/marcus/marcus_smile.png":[1024,998,0.1173,0.1643,0.5039],"assets/sprites/marcus/marcus_tense.png":[1024,998,0.0985,0.1373,0.5479],"assets/sprites/ren/ren_casual_neutral.png":[1086,941,0.3619,0.62,0.4595],"assets/sprites/ren/ren_casual_serious.png":[1086,941,0.35,0.62,0.4797],"assets/sprites/ren/ren_casual_smile.png":[1086,941,0.3437,0.62,0.4622],"assets/sprites/ren/ren_casual_soft.png":[1086,941,0.3683,0.62,0.4733],"assets/sprites/ren/ren_home_neutral.png":[1086,941,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_serious.png":[1086,941,0.3744,0.5,0.4825],"assets/sprites/ren/ren_neutral.png":[1024,998,0.2142,0.2835,0.4731],"assets/sprites/ren/ren_sad.png":[1024,998,0.221,0.2845,0.4785],"assets/sprites/ren/ren_serious.png":[1024,998,0.2335,0.2796,0.4771],"assets/sprites/ren/ren_smile.png":[1024,998,0.2047,0.2845,0.4673],"assets/sprites/ren/ren_soft.png":[1024,998,0.2118,0.2816,0.458],"assets/sprites/ren/ren_surprised.png":[1024,998,0.2266,0.2825,0.4731],"assets/sprites/tommy/tommy_flustered.png":[940,1086,0.1321,0.1444,0.4803],"assets/sprites/tommy/tommy_neutral.png":[940,1086,0.1111,0.1368,0.4729],"assets/sprites/tommy/tommy_nice_neutral.png":[1086,941,0.2185,0.42,0.448],"assets/sprites/tommy/tommy_nice_playful.png":[1086,941,0.2489,0.42,0.4494],"assets/sprites/tommy/tommy_nice_smile.png":[1086,941,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_soft.png":[1086,941,0.2442,0.42,0.4544],"assets/sprites/tommy/tommy_playful.png":[941,1086,0.1097,0.1713,0.4309],"assets/sprites/tommy/tommy_sad.png":[941,1086,0.1327,0.1666,0.4575],"assets/sprites/tommy/tommy_serious.png":[941,1086,0.1359,0.1703,0.4825],"assets/sprites/tommy/tommy_smile.png":[941,1086,0.117,0.159,0.4586],"assets/sprites/tommy/tommy_soft.png":[941,1086,0.1229,0.1619,0.4485],"assets/sprites/tommy/tommy_tense.png":[941,1086,0.1189,0.1476,0.4559]}; // [width,height,eyeLine,headHeight,headCenterX]: measured per sprite, verified against the eye-line target
+const SPRITE_FRAMING = {"assets/sprites/friends/camille_neutral.png":[1086,941,0.3561,0.75,0.488],"assets/sprites/friends/camille_smile.png":[1086,941,0.3542,0.75,0.4871],"assets/sprites/friends/jade_neutral.png":[1086,941,0.3859,0.66,0.4843],"assets/sprites/friends/jade_smile.png":[1086,941,0.3862,0.66,0.4876],"assets/sprites/friends/tessa_neutral.png":[1086,941,0.5203,0.85,0.4328],"assets/sprites/friends/tessa_smile.png":[1086,941,0.5203,0.85,0.4273],"assets/sprites/harrison/harrison_neutral.png":[941,1086,0.1354,0.1548,0.4649],"assets/sprites/harrison/harrison_party_serious.png":[1086,941,0.3583,0.6,0.4572],"assets/sprites/harrison/harrison_party_smile.png":[1086,941,0.3262,0.6,0.4319],"assets/sprites/harrison/harrison_serious.png":[941,1086,0.1177,0.1576,0.4607],"assets/sprites/harrison/harrison_smile.png":[941,1086,0.1263,0.1683,0.4522],"assets/sprites/harrison/harrison_soft.png":[941,1086,0.1313,0.1755,0.4644],"assets/sprites/hiroshi/hiroshi_neutral.png":[941,1086,0.1157,0.1596,0.4851],"assets/sprites/hiroshi/hiroshi_sad.png":[1024,998,0.1336,0.1701,0.4683],"assets/sprites/hiroshi/hiroshi_serious.png":[1024,998,0.1218,0.1559,0.479],"assets/sprites/hiroshi/hiroshi_smile.png":[940,1086,0.1126,0.1564,0.4702],"assets/sprites/kenji/kenji_casual_neutral.png":[1086,941,0.3284,0.66,0.4498],"assets/sprites/kenji/kenji_neutral.png":[941,1086,0.1328,0.1764,0.4655],"assets/sprites/kenji/kenji_serious.png":[941,1086,0.1348,0.1683,0.4756],"assets/sprites/kenji/kenji_smile.png":[941,1086,0.1336,0.171,0.4655],"assets/sprites/kenji/kenji_soft.png":[940,1086,0.1256,0.1674,0.475],"assets/sprites/marcus/marcus_dinner_serious.png":[1086,941,0.3498,0.6,0.512],"assets/sprites/marcus/marcus_dinner_smile.png":[1086,941,0.3274,0.6,0.5285],"assets/sprites/marcus/marcus_dinner_tense.png":[1086,941,0.288,0.6,0.5092],"assets/sprites/marcus/marcus_neutral.png":[1024,998,0.1235,0.1723,0.5176],"assets/sprites/marcus/marcus_serious.png":[941,1086,0.112,0.163,0.5414],"assets/sprites/marcus/marcus_smile.png":[1024,998,0.1173,0.1643,0.5039],"assets/sprites/marcus/marcus_tense.png":[1024,998,0.0985,0.1373,0.5479],"assets/sprites/ren/ren_casual_neutral.png":[1086,941,0.3619,0.62,0.4595],"assets/sprites/ren/ren_casual_serious.png":[1086,941,0.35,0.62,0.4797],"assets/sprites/ren/ren_casual_smile.png":[1086,941,0.3437,0.62,0.4622],"assets/sprites/ren/ren_casual_soft.png":[1086,941,0.3683,0.62,0.4733],"assets/sprites/ren/ren_home_neutral.png":[1086,941,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_serious.png":[1086,941,0.3744,0.5,0.4825],"assets/sprites/ren/ren_neutral.png":[1024,998,0.2142,0.2835,0.4731],"assets/sprites/ren/ren_sad.png":[1024,998,0.221,0.2845,0.4785],"assets/sprites/ren/ren_serious.png":[1024,998,0.2335,0.2796,0.4771],"assets/sprites/ren/ren_smile.png":[1024,998,0.2047,0.2845,0.4673],"assets/sprites/ren/ren_soft.png":[1024,998,0.2118,0.2816,0.458],"assets/sprites/ren/ren_surprised.png":[1024,998,0.2266,0.2825,0.4731],"assets/sprites/tommy/tommy_flustered.png":[940,1086,0.1321,0.1444,0.4803],"assets/sprites/tommy/tommy_neutral.png":[940,1086,0.1111,0.1368,0.4729],"assets/sprites/tommy/tommy_nice_neutral.png":[1086,941,0.2185,0.42,0.448],"assets/sprites/tommy/tommy_nice_playful.png":[1086,941,0.2489,0.42,0.4494],"assets/sprites/tommy/tommy_nice_smile.png":[1086,941,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_soft.png":[1086,941,0.2442,0.42,0.4544],"assets/sprites/tommy/tommy_playful.png":[941,1086,0.1097,0.1713,0.4309],"assets/sprites/tommy/tommy_sad.png":[941,1086,0.1327,0.1666,0.4575],"assets/sprites/tommy/tommy_serious.png":[941,1086,0.1359,0.1703,0.4825],"assets/sprites/tommy/tommy_smile.png":[941,1086,0.117,0.159,0.4586],"assets/sprites/tommy/tommy_soft.png":[941,1086,0.1229,0.1619,0.4485],"assets/sprites/tommy/tommy_tense.png":[941,1086,0.1189,0.1476,0.4559],"assets/sprites/ren/ren_casual_surprised.png":[1347,1167,0.3437,0.62,0.4622],"assets/sprites/ren/ren_home_soft.png":[1347,1167,0.3803,0.5,0.4779],"assets/sprites/ren/ren_home_sad.png":[1347,1167,0.3803,0.5,0.4779],"assets/sprites/tommy/tommy_nice_flustered.png":[1347,1167,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_tense.png":[1347,1167,0.2371,0.42,0.4609],"assets/sprites/tommy/tommy_nice_sad.png":[1347,1167,0.2371,0.42,0.4609]}; // [width,height,eyeLine,headHeight,headCenterX]: measured per sprite, verified against the eye-line target
 // === FRAMING MODES ===
 // torso:        dialogue default. Per-sprite crop so every face sits on the same eye line at the same size.
 // wide:         establishing shot. Full figure (or no figure) so the place reads.
@@ -14538,6 +14544,7 @@ function setScenePresentation(sceneName) {
   // Sprite mode: hide CG layer, show bg + sprites framed for the current line
   const stageImg = document.getElementById('stageImg');
   if (stageImg) { stageImg.removeAttribute('src'); stageImg.style.display='none'; }
+  lineCGActive=false;
   applyStaging(stagingFor(sceneName, lineIndex), true);
   return true;
 }
@@ -15850,7 +15857,8 @@ let lineIndex = 0;
 let typingDone = true;
 let typingTimer = null;
 let currentFullText = "";
-let awaitingChoice = false; // true while the choice buttons for the current scene are on screen
+let awaitingChoice = false;
+let sceneTransitioning = false; // true while a new scene fades in; input waits until its first line is up // true while the choice buttons for the current scene are on screen
 
 function store(k,v){localStorage.setItem('tlg_clean_'+k,JSON.stringify(v));}
 function read(k,d){try{const v=localStorage.getItem('tlg_clean_'+k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -15911,7 +15919,7 @@ function displayText(t){
   }
   return s;
 }
-function splitVNText(t){const raw=displayText(t||'');const chunks=raw.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);return chunks.length?chunks:[raw];}
+function splitVNText(t){const raw=String(t||''); /* raw on purpose: speaker parsing needs canonical names; displayText runs per line */const chunks=raw.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);return chunks.length?chunks:[raw];}
 function isNarrationSpeaker(s){return ['Narration','System','ナレーション','システム',''].includes(String(s||'').trim());}
 function normalizeSpeakerToken(raw){let s=String(raw||'').trim().replace(/^[:：]\s*/,'');if(!s||s===':'||s==='：')s='Narration';return displayText(s);}
 function resolveLinePresentation(text){
@@ -15942,10 +15950,16 @@ function setStageArt(key){
   if(key&&CG_ART[key]){img.src=CG_ART[key];img.style.display='block';img.alt=assetTitle(key);img.onerror=function(){this.style.display='none';};}
   else{img.removeAttribute('src');img.style.display='none';img.alt='';}
 }
+let lineCGActive=false;
 function updateStageForLine(){
   // Check for per-line sprite expression changes first
   const hasSprites = getScenePresentation(scene);
   if(hasSprites){
+    // An authored line CG always wins over sprites; sprites come back on the next normal line.
+    const lineCG=(SCENE_LINE_ASSETS[scene]||{})[String(lineIndex)];
+    const layer=document.getElementById('spriteLayer');
+    if(lineCG&&CG_ART[lineCG]){setStageArt(lineCG);unlockCG(assetTitle(lineCG));if(layer)layer.style.display='none';lineCGActive=true;return;}
+    if(lineCGActive){lineCGActive=false;setStageArt('');if(layer)layer.style.display='';applyStaging(stagingFor(scene,lineIndex),true);return;}
     updateSpritesForLine();
     // If no line-specific sprites, keep the scene default sprites
     return;
@@ -15995,7 +16009,7 @@ function keepControlsInView(){
     if(r.bottom>window.innerHeight-8||r.top<0)target.scrollIntoView({block:'end',behavior:'smooth'});
   });
 }
-function advanceText(){if(!route||!scene)return;if(awaitingChoice)return;if(!typingDone){completeTyping();return;}lineIndex++;if(lineIndex<lineParts.length)startType(lineParts[lineIndex]);else showChoices();}
+function advanceText(){if(!route||!scene)return;if(awaitingChoice||sceneTransitioning)return;if(!typingDone){completeTyping();return;}lineIndex++;if(lineIndex<lineParts.length)startType(lineParts[lineIndex]);else showChoices();}
 
 function fadeOutStage(callback){
   const bg=document.getElementById('bg');
@@ -16012,7 +16026,7 @@ function fadeInStage(){
 function render(opts){
   opts=opts||{};
   const D=activeData();const s=D[route].scenes[scene];if(!s){alert('Missing scene: '+scene);return;}
-  awaitingChoice=false;clearTimeout(typingTimer);
+  awaitingChoice=false;sceneTransitioning=true;clearTimeout(typingTimer);
   GameAudio.playSFX('transition');
   const mood=GameAudio.getSceneMood(scene,route);GameAudio.playBGM(mood,scene);
   unlockCG(s[0]);
@@ -16034,6 +16048,7 @@ function render(opts){
       if(restoring)restoreCGForLine();
     }
     startType(lineParts[lineIndex],{instant:restoring});
+    sceneTransitioning=false;
     if(restoring&&opts.awaitingChoice)showChoices({silent:true});
     fadeInStage();
   });
