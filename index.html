@@ -11677,6 +11677,10 @@ function updateMenuArt(){
 }
 
 const CG_ART = {
+  "marcus_bittersweet_apart": "assets/marcus_bittersweet_apart.jpg",
+  "tommy_route_opening_piano": "assets/tommy_route_opening_piano.jpg",
+  "harrison_good_ending_couch_reading": "assets/harrison_good_ending_couch_reading.jpg",
+  "tommy_festival_handhold_walk": "assets/tommy_festival_handhold_walk.jpg",
   "a_cozy_bistro_evening_atmosphere": "assets/a_cozy_bistro_evening_atmosphere.jpg",
   "a_cozy_evening_offering_sukiyaki_dinner": "assets/a_cozy_evening_offering_sukiyaki_dinner.jpg",
   "a_large_collage_grid_of_portrait_style_illustrat": "assets/a_large_collage_grid_of_portrait_style_illustrat.jpg",
@@ -11942,6 +11946,26 @@ const CG_ART = {
   "route_start_kenji": "assets/route_start_kenji.jpg"
 };
 const ASSET_META = {
+  "marcus_bittersweet_apart": {
+    "title": "Marcus Bittersweet · Walking apart",
+    "route": "Marcus Route",
+    "file": "marcus_bittersweet_apart.jpg"
+  },
+  "tommy_route_opening_piano": {
+    "title": "Tommy Route · Piano room opening",
+    "route": "Tommy Route",
+    "file": "tommy_route_opening_piano.jpg"
+  },
+  "harrison_good_ending_couch_reading": {
+    "title": "Harrison Good Ending · Reading together",
+    "route": "Harrison Route",
+    "file": "harrison_good_ending_couch_reading.jpg"
+  },
+  "tommy_festival_handhold_walk": {
+    "title": "Tommy Route · Festival walk, holding hands",
+    "route": "Tommy Route",
+    "file": "tommy_festival_handhold_walk.jpg"
+  },
   "a_cozy_bistro_evening_atmosphere": {
     "title": "A Cozy Bistro Evening Atmosphere",
     "route": "Shared Route CG",
@@ -13651,6 +13675,7 @@ const SCENE_ASSETS = {
     "tommy_festival_solo_yukata_awake"
   ],
   "tommy_festival_walk": [
+    "tommy_festival_handhold_walk",
     "tommy_festival_yukata_walk",
     "tommy_festival_handhold_close_latest"
   ],
@@ -13797,7 +13822,7 @@ const SCENE_ASSETS = {
     "route_hiroshi_card"
   ],
   "tommy_route_opening": [
-    "route_tommy_card"
+    "tommy_route_opening_piano"
   ],
   "kenji_route_opening": [
     "route_kenji_card"
@@ -13889,7 +13914,8 @@ const SCENE_LINE_ASSETS = {
     "9": "tommy_festival_solo_yukata_awake"
   },
   "tommy_festival_walk": {
-    "0": "tommy_festival_yukata_walk",
+    "0": "tommy_festival_handhold_walk",
+    "2": "tommy_festival_yukata_walk",
     "16": "tommy_festival_handhold_close_latest"
   },
   "tommy_festival_rejection": {
@@ -13931,7 +13957,8 @@ const END_ASSETS = {
   ],
   "Harrison Good Ending: Home Felt Like a Choice": [
     "harrison_good_ending_kitchen_morning",
-    "harrison_good_ending_couch_kiss"
+    "harrison_good_ending_couch_kiss",
+    "harrison_good_ending_couch_reading"
   ],
   "Harrison Bittersweet Ending: Loved Her Enough to Let Her Go": [
     "harrison_bittersweet_airport_goodbye"
@@ -13946,10 +13973,10 @@ const END_ASSETS = {
     "marcus_city_night_out"
   ],
   "Marcus Bittersweet Ending: They Both Grew": [
-    "marcus_bittersweet_growth"
+    "marcus_bittersweet_apart"
   ],
   "Marcus Bittersweet Ending: Almost Enough Fire": [
-    "marcus_bittersweet_growth"
+    "marcus_bittersweet_apart"
   ],
   "Marcus Bad Ending: Chemistry Is Not a Home": [
     "a_tense_dinner_in_the_city"
@@ -14016,7 +14043,7 @@ const ROUTE_START_ART = {
   "harrison": "route_start_harrison",
   "marcus": "route_start_marcus",
   "hiroshi": "route_start_hiroshi",
-  "tommy": "route_start_tommy",
+  "tommy": "tommy_route_opening_piano",
   "kenji": "route_start_kenji"
 };
 
@@ -14582,6 +14609,26 @@ function dimSpritesForSpeaker(speakerName) {
 }
 
 const GALLERY_ORDER = [
+  {
+    "key": "marcus_bittersweet_apart",
+    "title": "Marcus Bittersweet · Walking apart",
+    "route": "Marcus Route"
+  },
+  {
+    "key": "tommy_route_opening_piano",
+    "title": "Tommy Route · Piano room opening",
+    "route": "Tommy Route"
+  },
+  {
+    "key": "harrison_good_ending_couch_reading",
+    "title": "Harrison Good Ending · Reading together",
+    "route": "Harrison Route"
+  },
+  {
+    "key": "tommy_festival_handhold_walk",
+    "title": "Tommy Route · Festival walk, holding hands",
+    "route": "Tommy Route"
+  },
   {
     "key": "a_cozy_bistro_evening_atmosphere",
     "title": "A Cozy Bistro Evening Atmosphere",
