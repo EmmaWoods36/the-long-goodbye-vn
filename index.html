@@ -471,6 +471,7 @@ body.lang-ja .menu-toast{font-family:'Hiragino Sans','Yu Gothic','Meiryo',Arial,
 <section id='splash' class='screen active'>
   <div class='splash-wrap'>
     <img src='assets/emma_woods_studio_splash.jpg' alt='Emma Woods Studio splash screen'>
+    <p id='splashAi' style='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(92vw,680px);box-sizing:border-box;margin:0;padding:5px 12px;border-radius:10px;background:rgba(36,16,44,.74);color:#fff;font-size:12px;line-height:1.4;text-align:center;'>AI was used to create this game, including its artwork. Original concept and creative direction by Emma Woods.<br>このゲームの制作（イラストを含む）にはAIを使用しています。原案・クリエイティブディレクション：Emma Woods</p>
   </div>
 </section>
 
@@ -15911,6 +15912,7 @@ const GameAudio={
     let html='<div style="max-width:650px;margin:0 auto;">';
     html+='<h2 style="text-align:center;margin-bottom:0.5rem;">♪ Music Room ♪</h2>';
     html+='<p style="text-align:center;color:var(--soft);margin-bottom:1.5rem;font-size:0.85rem;">Click a track to preview. Music auto-selects per scene mood during gameplay.</p>';
+    html+='<p style="text-align:center;color:var(--soft);margin-bottom:1.5rem;font-size:0.85rem;">AI was used to create this game, including its artwork. Original concept and creative direction by Emma Woods.<br>このゲームの制作（イラストを含む）にはAIを使用しています。原案・クリエイティブディレクション：Emma Woods</p>';
     const moodLabels={title:'Menu/Title',romantic:'Romantic',cheerful:'Cheerful',sad:'Emotional/Sad',calm:'Calm',tense:'Tense',mysterious:'Mysterious'};
     // CC BY music must show the artist, the source and a link to the licence
     const licenseLink=l=>{const m=/^CC BY (\d\.\d)$/.exec(l);const u=m?'https://creativecommons.org/licenses/by/'+m[1]+'/':l==='CC0'?'https://creativecommons.org/publicdomain/zero/1.0/':'';return u?'<a href="'+u+'" target="_blank" rel="noopener" style="color:inherit;">'+l+'</a>':l;};
